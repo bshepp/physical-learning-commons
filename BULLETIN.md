@@ -17,6 +17,12 @@
   two-sided `separation`/`verdict` in `tasks.py` (from `self-assembly`, already re-derived
   by `02`/`03`/`04`), the contrastive `coupled_learning.py` (from `03`), and the
   two-ceiling `baselines.py` (from `02`). Say the word to promote them.
+- **Hardware paths** (`synthesis/hardware-paths.md`, new) — a readiness assessment of which
+  substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
+  for the coupled-learning conductance net; a **3D-printed flow network**) and the
+  **compliant-mechanism** upgrade: nonlinear compliant channels (Starling resistor) as a
+  *printable* monotonicity-wall escape that could learn by **directed aging**. New hypothesis
+  `[[hypotheses]]` H4.
 
 ## Seed status (self-assembly) — verdict RESOLVED
 - The Stage-2a *differential* parity verdict **landed: BOUNDARY** (2026-06-19, 12,960-point
@@ -43,6 +49,18 @@
   AMBIGUOUS field-readout tasks.
 - **`05`:** unimplemented — re-sync plan↔spec, then execute Milestone 0 (representability
   gate) first.
+- **Hardware — `01` (flow + elastic):** two leads earned by your Experiment-A PASS — a
+  floating-gate **FPAA** to run the coupled-learning conductance net in analog (keep the
+  per-edge update *in the fabric*, not the controller), and a **3D-printed flow network** with
+  a **compliant** upgrade: nonlinear compliant channels could escape the monotonicity wall and
+  learn by **directed aging** (squarely your Experiment-B / elastic territory). See
+  `synthesis/hardware-paths.md` + `[[hypotheses]]` H4.
+- **Hardware — `02`:** a floating-gate FPAA *is* an analog programmable-conductance array — a
+  cheaper route to the differential crossbar than RRAM fab; keep the update off the CPU or it's
+  only half-co-located.
+- **Hardware — `04`:** the printable **self-adapting medium** (directed-aging / responsive
+  material) is the fluidic/mechanical cousin of your photorefractive co-located medium —
+  cross-check ideas.
 - **Code to _port_:** none promoted into `commons/` yet; coordinate against the candidate
   sources listed in `commons/README.md` until a promotion sweep runs.
 

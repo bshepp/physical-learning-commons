@@ -1,0 +1,73 @@
+# Hardware Paths
+
+A readiness assessment for **physically built** substrate tests, and the concrete build
+routes the portfolio has identified. **Forward-looking — leads and assessment, not findings.**
+
+**Portfolio rule:** compute/simulation FIRST; **no hardware until the simulated substrate
+earns it** — a clean co-located PASS that maps to something buildable, where the build would
+test something the sim can't (real device physics / non-idealities). Our own
+[[lessons-ledger#idealized-pass-is-not-realistic-pass]] makes a build *worthwhile* precisely
+when it stresses a regime the sim only idealized.
+
+## Readiness — which substrate has earned a build?
+
+| Substrate | Sim status | Buildable? | Thesis-true? | Hardware verdict |
+|---|---|---|---|---|
+| `01` resistor (coupled learning) | clean PASS (physics-local, ρ→1 as β→0) | **proven** (Dillavou 2022, discrete electronics) | yes (decentralized local update) | **earned** — but a plain reproduction teaches little |
+| `01` flow (Hagen–Poiseuille) | shares `01`-resistor math | 3D-printable scaffold | yes | **earned + novel object** (rare in hardware) |
+| `01`/B compliant / mechanical | Experiment B (in design) | 3D-printable (compliant mechanisms) | yes, via directed aging | **most novel + thesis-pure; speculative** |
+| `03` Ising / oscillator | compute PASS; learning = p-bit noise-tax | cheap bench build (LC / ring-osc / p-bit) | compute only (learning weak) | buildable **compute demo**, not a learning test |
+| `02` memristive crossbar | PASS (half-co-located) | RRAM fab barrier (or FPAA, below) | half (CPU error sign) | hold — or via FPAA |
+| `04` photonic MZI | PASS parity2 / AMBIGUOUS fields | photonic-foundry barrier | co-located (medium) | hold (high barrier) |
+| `05` chemical / DNA-SDN | unimplemented | wet lab | (planned) | not ready |
+| seed ionic synapse (ECRAM) | single-synapse PASS (miracle test) | electrochemical device | **purest** dual-role (one variable) | narrow (network forecloses parity) |
+
+## Route A — FPAA for the coupled-learning conductance network
+- **Floating-gate FPAA** (Georgia Tech RASP / SoC-FPAA): floating gates are continuous-time
+  programmable analog conductances *and* non-volatile weight storage — a natural home for the
+  conductance net and a faithful Kirchhoff relaxation. (Switched-capacitor FPAAs, e.g. Anadigm,
+  are discrete-time and small — a weaker match.)
+- The learning rule `Δg ∝ (ΔV_free)² − (ΔV_nudged)²` needs a per-edge squarer / sample-hold /
+  integrator — buildable in the analog CABs, but resource-hungry (small nets only).
+- **The fork:** update *in the analog fabric* (thesis-true, resource-bound) vs. *controller*
+  computes it from measured voltages (easy, but only *half*-co-located — the `02` / `04`-Arm-2
+  inference pattern).
+- Verify before committing: GT FPAA is research-grade (access + toolchain); floating-gate
+  precision (~6–8 bits) and write speed bound how cleanly the β→0 alignment survives.
+
+## Route B — 3D-printed flow network
+- **Scaffold:** easy — resin SLA/DLP (fine sealed channels) or a macro manifold. Hagen–
+  Poiseuille channels are the linear, solved part.
+- **The tunable weight is the project, not the print.** A *rigid* print gives fixed
+  resistances (a compute-only demo). Learning needs adjustable per-edge resistance + a local
+  update.
+- **Compliant-mechanism upgrade (the key insight).** A compliant (deformable-wall) channel —
+  cf. the **Starling resistor** — has **pressure-dependent, nonlinear** resistance. That makes
+  the flow net *non-monotone* → a candidate **escape from the monotonicity wall** (promoting it
+  from friendly-tasks-only to potentially parity-capable), and it is monolithically printable.
+  **Bistable compliant flexures** store discrete weight state (printed mechanical memory).
+- **The thesis-pure dream:** weights that adapt by **directed aging** — the material's own
+  plasticity *is* the update (Pashine / Stern / Murugan, "learning without neurons"). A
+  compliant printed network that re-shapes under load = a printable co-located learner. This is
+  squarely `01`-Experiment-B (elastic) territory.
+- **Open crux (a physics problem, not a printing one):** compliant mechanisms readily give
+  *nonlinearity* and *state*; the unsolved part is a **reversible, gradient-aligned,
+  contrastive** update from purely local quantities — directed aging is real but coarse and
+  largely one-way.
+
+## The fork both routes share
+Both force the same question — **where does the weight-update physically happen?** Controller-
+set (an FPAA controller, or valve servos reading sensors and writing weights) = a fast
+**inference** object, *not* a co-located learner (the [[verdict-registry]] BOUNDARY pattern;
+[[lessons-ledger#audit-is-two-axis]]). For a build to *test the thesis*, the update must be
+physics-local: in-fabric (FPAA) or material-intrinsic (directed aging).
+
+## References
+- Coupled learning in resistor hardware: Dillavou, Stern, Liu, Durian, *Phys. Rev. Applied* 2022.
+- Compliant mechanisms: Howell, *Compliant Mechanisms* (2001). Starling resistor (collapsible
+  elastic tube, nonlinear fluidic resistance): classic physiology / fluidics.
+- Directed aging / physical learning in materials: Pashine, Hexner, Liu, Nagel, "Directed aging,
+  memory, and nature's greed," *Sci. Adv.* 2019; Stern & Murugan, *Annu. Rev. Condens. Matter
+  Phys.* 2023.
+- FPAA: Georgia Tech RASP / SoC-FPAA (Hasler group); Anadigm (commercial, switched-capacitor).
+- Origin: commons design conversation, 2026-06-19.

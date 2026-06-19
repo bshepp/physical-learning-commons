@@ -10,6 +10,7 @@ The living, hand-curated synthesis of cross-project lessons. Updated during a
 | `pattern-catalog.md` | Recurring mechanisms abstracted across substrates |
 | `glossary.md` | Shared vocabulary so all six repos use terms identically |
 | `hypotheses.md` | Cross-project open questions the commons is positioned to spot |
+| `hardware-paths.md` | Physical-build readiness per substrate + concrete routes (FPAA, 3D-printed flow, compliant / directed-aging) |
 
 **Discipline:** keep *Observed* separate from *Interpretation*. A clean "no" is a
 valid result — record foreclosures as carefully as passes.

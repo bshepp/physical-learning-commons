@@ -12,3 +12,12 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
 - **H3 (the two-phase rule needs a unique equilibrium):** substrates with
   multistability (e.g. buckling elastic networks, 01-Experiment-B) may break the
   contrastive difference. Watch for it anywhere relaxation has multiple basins.
+- **H4 (compliant flow/mechanical nets escape the wall and are printable):** a *rigid*
+  Hagen–Poiseuille flow network is linear → it shares the monotonicity wall. A **compliant**
+  channel (deformable wall; cf. the Starling resistor) is **pressure-dependent → nonlinear**, a
+  candidate escape from the wall — and monolithically 3D-printable. If its weights adapt by
+  **directed aging** (the material's own plasticity *is* the update; Pashine/Stern/Murugan),
+  it is a *thesis-pure, printable* co-located learner — squarely `01`-Experiment-B (elastic)
+  territory. Open crux: can a compliant structure implement a *reversible, gradient-aligned,
+  contrastive* update from local quantities (directed aging is coarse and largely one-way)?
+  See [[hardware-paths]].
