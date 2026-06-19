@@ -43,6 +43,16 @@ def test_scan_repo_categorizes_docs_and_modules(tmp_path):
     assert "README.md" not in result["docs"]
 
 
+def test_scan_repo_detects_findings_dir_without_marker_filename(tmp_path):
+    # Regression: a doc under a findings/ dir whose NAME lacks a marker word
+    # (e.g. 04's docs/findings/2026-06-18-initial-verdict.md) must still be found.
+    repo = _make_repo(str(tmp_path), "04-foo", {
+        "docs/findings/2026-06-18-initial-verdict.md": "# verdict\n",
+    })
+    result = harvest.scan_repo(repo)
+    assert os.path.join("docs", "findings", "2026-06-18-initial-verdict.md") in result["docs"]
+
+
 def test_scan_repo_ignores_skip_dirs(tmp_path):
     files = {
         "stage2_solver.py": "\n",

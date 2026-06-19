@@ -21,7 +21,7 @@ import os
 # Substrings in a .md filename that flag a lesson-bearing document.
 _DOC_MARKERS = ("findings", "devlog", "design")
 # A .md file whose immediate parent directory is one of these is lesson-bearing.
-_DOC_DIRS = ("specs", "plans")
+_DOC_DIRS = ("specs", "plans", "findings")
 # Directories never worth scanning / never a sibling repo.
 _SKIP = {".git", "__pycache__", ".pytest_cache", ".venv", "venv", "env", ".idea", ".vscode"}
 

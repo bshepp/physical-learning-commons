@@ -2,21 +2,30 @@
 
 The portfolio scoreboard. Each project pre-registers PASS / BOUNDARY / FORECLOSE
 conditions; this table tracks them and their resolution. Status is one of
-`initializing` / `in-progress` / `PENDING` / `PASS` / `BOUNDARY` / `FORECLOSE`
-(a verdict may be *theorem*-backed or *empirical*).
+`initializing` / `in-progress` / `design-only` / `PENDING` / `PASS` / `AMBIGUOUS` /
+`BOUNDARY` / `FORECLOSE` (a verdict may be *theorem*-backed or *empirical*, and is
+qualified by the non-ideality regime it holds in).
 
 | Project | Task | PASS condition | BOUNDARY / FORECLOSE condition | Status |
 |---|---|---|---|---|
 | **seed · self-assembly** (co-located ionic) | parity-3 (dual-role ionic net) | a passive dual-role network learns parity-3 | passive monotone single-rail forecloses (maximum-principle *theorem*); signed/differential rescue sat at a cusp, 6× dynamic range inert | **FORECLOSE** single-rail (theorem) · differential **PENDING** (AWS sweep) |
-| 01 coupled-learning-networks | allostery + regression | local rule ≤ baseline×(1+tol) AND grad-alignment high as β→0 | learns but misses baseline / can't reduce error locally | initializing |
-| 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | initializing |
-| 03 energy-based-ising | parity-3 | relaxation solves parity AND a physical rule learns couplings | computes (hand-set J) but no physical rule learns them | initializing |
-| 04 photonic-mzi-mesh | task TBD by its spec | in-situ/medium-driven rule trains; update on-chip-realizable | computes well but training needs CPU gradients | initializing |
-| 05 chemical-reaction-network | parity-3 / friendlier | CRN dynamics compute AND a chemical rule adapts rates | computes (hand-set rates) but no chemical rule learns / unreachable dynamics | initializing |
+| 01 coupled-learning-networks | allostery + regression | local rule ≤ baseline×(1+tol) AND grad-alignment high as β→0 | learns but misses baseline / can't reduce error locally | **in-progress** (Experiment A run; Experiment B / elastic in design — not yet harvested) |
+| 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | **PASS** (Stage 2, *half*-co-located Manhattan: sep 0.126, 10/10 seeds, SNR 24.5×). Fully-co-located eqprop (St. 4) & binding-non-ideality (St. 3) deferred |
+| 03 energy-based-ising | parity-3 | relaxation solves parity AND a physical rule learns couplings | computes (hand-set J) but no physical rule learns them | **PASS** (mean-field, fully physics-local CD: 8/8, matches offline, 100% physics-local). Realistic **p-bit noise = soft boundary** (vanilla rule unreliable) |
+| 04 photonic-mzi-mesh | unitary-fit / regression / parity2 | in-situ/medium-driven rule trains; update on-chip-realizable | computes well but training needs CPU gradients | **PASS** (parity2, co-located medium) · **AMBIGUOUS** (field-readout tasks) · in-situ-adjoint arm = **BOUNDARY** (inference, not learner) |
+| 05 chemical-reaction-network | parity-3 / friendlier | CRN dynamics compute AND a chemical rule adapts rates | computes (hand-set rates) but no chemical rule learns / unreachable dynamics | **design-only** (full 12-task TDD plan, 0 code; plan/spec need re-sync) |
 
 **The recurring distinction:** an offline optimizer finding good weights is
 *representability*; a physics-native rule finding them is *learning*. The registry
 makes that distinction the portfolio's shared memory.
+
+**Regime caveat (2026-06-19 sweep).** Several PASSes hold in the *ideal or mild*
+non-ideality regime; the binding non-ideality is often deferred or unresolved — `02`'s
+Stage-3 ablation is unrun, `03` degrades under realistic p-bit noise, `04`'s field-readout
+tasks land AMBIGUOUS. An idealized PASS is not yet a hardware PASS — see
+[[lessons-ledger#idealized-pass-is-not-realistic-pass]]. And `02`'s PASS is only *half*
+co-located (the CPU still computes the error sign) — see
+[[lessons-ledger#audit-is-two-axis]].
 
 **The seed anchor.** `self-assembly` (the parent line) is the one node with a concluded
 result: it established *why* every escape project exists — the parity wall is a property

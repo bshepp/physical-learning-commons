@@ -4,16 +4,19 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-19 — first harvest of the seed project (`self-assembly`).
+**Last sweep:** 2026-06-19 — full harvest of the stopped siblings (`02`–`05`) + seed.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. Read the glossary so we share vocabulary. **New:** the
-  anchor lesson `[[lessons-ledger#parity-wall-is-passivity-not-co-location]]` and the
-  seed's row in the verdict registry.
-- **Code commons** (`commons/`) — interface **stubs** only; nothing promoted yet. But
-  `commons/README.md` now records the **candidate port source** in `self-assembly` for
-  each module (on branch `phase2b-stage2a`).
+  catalog, glossary, hypotheses. **New this sweep:** the verdict registry now scores
+  `02`–`05`; two new lessons — `[[lessons-ledger#audit-is-two-axis]]` and
+  `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`; and the
+  `[[lessons-ledger#noise-as-resource]]` resource-vs-tax refinement.
+- **Code commons** (`commons/`) — still interface **stubs**, but the sweep identified the
+  **first promotable assets** (not yet promoted): a two-axis `audit.py` (from `04`), the
+  two-sided `separation`/`verdict` in `tasks.py` (from `self-assembly`, already re-derived
+  by `02`/`03`/`04`), the contrastive `coupled_learning.py` (from `03`), and the
+  two-ceiling `baselines.py` (from `02`). Say the word to promote them.
 
 ## Seed status (self-assembly)
 - Published `docs/PORTFOLIO_SEED_MANIFEST.md` — its upstream contract into `00`. Reusable
@@ -25,12 +28,22 @@
   portfolio premise — watch for it.
 
 ## Recommended adoptions
-- **Escape projects (`03`/`04`/`05`):** read the anchor lesson — the parity wall is
-  *passivity/monotonicity*, the reason your signed / non-monotone substrate exists.
-- **Passive siblings (`01` flow/resistor, `02` single-rail):** you inherit the wall;
-  target friendly representable tasks (`01`) or the differential-pair escape (`02`).
-- **Code to _port_:** none yet (seed assets not promoted into `commons/`); coordinate
-  against `self-assembly@phase2b-stage2a` directly in the meantime.
+- **Everyone:** record the audit on **two axes** — *(gradient source) × (write
+  mechanism)* — per `[[lessons-ledger#audit-is-two-axis]]`. `04`'s `audit.py` is the
+  reference; a physical gradient + electronic write is *inference*, not learning.
+- **Everyone with a PASS (`02`, `03`, `04`):** qualify it by regime and report which
+  non-ideality binds — `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`.
+- **`02`:** your PASS is *half*-co-located (CPU computes the error sign). Run Stage 3
+  (non-ideality ablation) + Stage 4 (fully co-located eqprop); keep the odd-symmetry task
+  pre-check.
+- **`03`:** the vanilla CD rule struggles under p-bit noise — try annealing / variance
+  reduction before claiming a noisy-hardware PASS.
+- **`04`:** run the built-but-unused field-PDE backend + the β-sweep; resolve the
+  AMBIGUOUS field-readout tasks.
+- **`05`:** unimplemented — re-sync plan↔spec, then execute Milestone 0 (representability
+  gate) first.
+- **Code to _port_:** none promoted into `commons/` yet; coordinate against the candidate
+  sources listed in `commons/README.md` until a promotion sweep runs.
 
 ## How to wire your repo into the bulletin (one-time, per sibling)
 Paste this pointer into your project's `README.md` or session-start notes:

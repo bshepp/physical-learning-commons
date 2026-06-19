@@ -6,21 +6,33 @@ Recurring mechanisms abstracted across substrates.
 *Who computes the update?* Every project must state, per weight change, whether the
 substrate's own physics produced it (`physics-local`) or a CPU optimizer did
 (`offline-gradient`, allowed only as a baseline). See [[glossary]].
+**Two axes (2026-06-19 sweep):** record *(gradient/error source) × (weight-write
+mechanism)* separately — a physical gradient with an electronic write is *inference*,
+not co-located learning. See [[lessons-ledger#audit-is-two-axis]].
 
 ## two-phase-contrastive-family
 One family underlies the learning rules: clamp/observe a free state, perturb toward
 a target, update from the *local difference*. Instances: coupled learning (01),
 contrastive divergence (03), in-situ adjoint (02/04), chemical feedback (05). All
 are equilibrium-propagation-flavored and local.
+**Confirmed (sweep):** running in `03` (CD, with an exact-gradient keystone test), `04`
+(medium-contrastive + in-situ adjoint), and `02` (Manhattan; eqprop planned). `03`/`04`
+enforce *physical subtraction* — the free−nudged contrast is netted by the physics, never
+formed on the CPU.
 
 ## maximum-principle-wall
 Passive, monotone substrates obey a maximum principle → output monotone in every
 input → cannot do parity. **Escape routes:** signed/non-monotone by construction
 (03 spins, 04 amplitudes, 05 kinetics); differential pair (02); or demonstrate the
 mechanism on a friendly, representable task instead (01).
+**Sweep refinement (`02`):** a differential pair with an *even* read-nonlinearity makes
+the readout an **odd** function of the input → only **negation-antisymmetric** tasks
+(parity qualifies) are separable — a provable, topology-level pre-check before any
+training. Every escape project that ran (`02`/`03`/`04`) cleared representability.
 
 ## noise-as-resource
-Stochasticity can aid learning. See the ledger entry [[lessons-ledger#noise-as-resource]].
+Stochasticity can aid learning — but the role matters: a *resource for computation* can
+be a *tax on the learning signal* (`03` sweep). See [[lessons-ledger#noise-as-resource]].
 
 ## port-dont-import
 Each project is an independent repo; shared code is copied + adapted with
