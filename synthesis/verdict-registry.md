@@ -8,7 +8,7 @@ qualified by the non-ideality regime it holds in).
 
 | Project | Task | PASS condition | BOUNDARY / FORECLOSE condition | Status |
 |---|---|---|---|---|
-| **seed · self-assembly** (co-located ionic) | parity-3 (dual-role ionic net) | a passive dual-role network learns parity-3 | passive monotone single-rail forecloses (maximum-principle *theorem*); signed/differential rescue sat at a cusp, 6× dynamic range inert | **FORECLOSE** single-rail (theorem) · differential **PENDING** (AWS sweep) |
+| **seed · self-assembly** (co-located ionic) | parity-3 (dual-role ionic net) | a passive dual-role network learns parity-3 | passive monotone single-rail forecloses (maximum-principle *theorem*); signed/differential rescue sat at a cusp, 6× dynamic range inert | **FORECLOSE** single-rail (theorem) · differential **BOUNDARY** (12,960-pt sweep: best feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility) |
 | 01 coupled-learning-networks | allostery + regression | local rule ≤ baseline×(1+tol) AND grad-alignment high as β→0 | learns but misses baseline / can't reduce error locally | **in-progress** (Experiment A run; Experiment B / elastic in design — not yet harvested) |
 | 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | **PASS** (Stage 2, *half*-co-located Manhattan: sep 0.126, 10/10 seeds, SNR 24.5×). Fully-co-located eqprop (St. 4) & binding-non-ideality (St. 3) deferred |
 | 03 energy-based-ising | parity-3 | relaxation solves parity AND a physical rule learns couplings | computes (hand-set J) but no physical rule learns them | **PASS** (mean-field, fully physics-local CD: 8/8, matches offline, 100% physics-local). Realistic **p-bit noise = soft boundary** (vanilla rule unreliable) |
@@ -33,9 +33,11 @@ of **passive, monotone** substrates, not of co-located learning. Passive sibling
 flow/resistor, `02` single-rail) inherit it; `03`/`04`/`05` escape by construction. See
 [[lessons-ledger#parity-wall-is-passivity-not-co-location]].
 
-**Live dependency (tracked).** `self-assembly`'s Stage-2a *differential* verdict is
-**PENDING** (large AWS sweep over bend-strength `lam`, width `H`, 8-seed robustness). A
-`FORECLOSE` strengthens the premise (passive nets really can't); a `DEMONSTRATED` would
-*partly retract* it (a passive differential network suffices) and reshuffle priorities.
-The seed flags `00` via the user when it lands — see
-`self-assembly/docs/PORTFOLIO_SEED_MANIFEST.md` §3.
+**Resolved (2026-06-19).** `self-assembly`'s Stage-2a *differential* verdict **landed:
+BOUNDARY** — which **strengthens** the premise (not the feared retraction). The
+12,960-point sweep found the differential rescue real but useless: `full_diff` is the only
+escape from monotonicity, but the best *feasible* point is a cusp (separation 1.19e-5,
+SNR 1.39 < k=3) and larger separations are volatile-only; the binding constraint is
+**non-volatility / dynamic range**. The seed's reusable assets are now merged to **`main`**
+(no longer on the `phase2b-stage2a` branch). See `self-assembly/stage2_sweep_summary.json`
+and `docs/PORTFOLIO_SEED_MANIFEST.md` §3.

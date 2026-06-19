@@ -16,8 +16,9 @@ the other substrates.
   signed/differential ("two-cells-per-weight") rescue sat at a **cusp**; widening the
   weight box 6× (dynamic range) was inert.
 - **Interpretation:** the wall is **passivity / monotonicity**, *not* co-located learning
-  itself. (Single-rail is theorem-backed; the differential verdict is still PENDING — see
-  [[verdict-registry]].)
+  itself. (Single-rail is theorem-backed; the differential verdict **resolved BOUNDARY** on
+  2026-06-19 — the signed rescue is real but pinned to the noise floor by non-volatility —
+  which *strengthens* the wall. See [[verdict-registry]].)
 - **Adaptations:**
   - `01 coupled-learning-networks` — flow/resistor is passive → inherits the wall; hence
     Experiment A targets *friendly, representable* tasks, not parity.
@@ -92,3 +93,67 @@ the other substrates.
   **which non-ideality binds**; `02` run Stage 3; `03` try annealing / variance reduction
   for p-bits; `04` sweep the field-task non-ideality regime.
 - **Links:** [[verdict-registry]], [[pattern-catalog#noise-as-resource]]
+
+---
+
+## nudge-strength-is-task-scaled
+
+- **Source:** `self-assembly` — Phase 1.7→1.8 (gap-probe findings, 2026-06-12).
+- **Observed:** an apparent *intrinsic* gap between the honest contrastive rule and backprop
+  on parity-3 dissolved once the nudge strength β was tuned (β≈1.75–2.5 reached ~0.95–0.98 on
+  the ideal substrate). Carrying XOR's β onto parity-3 had manufactured the false gap.
+- **Interpretation:** β is a **task-dependent dynamical parameter**, not a hyperparameter to
+  freeze for "fair" cross-task comparison — and not a cheat. A "no per-task tuning" discipline
+  can *understate* a physical rule's capability.
+- **Adaptations:** every project in the two-phase family (`01` coupled learning, `02` eqprop,
+  `03` CD, `05` chemical EP) should treat β as task-scaled and **report the β used**; never
+  conclude "intrinsic gap" from a single carried-over β.
+- **Links:** [[pattern-catalog#two-phase-contrastive-family]]
+
+---
+
+## miracle-test-idiom
+
+- **Source:** `self-assembly` — Phase 2a / Stage-0 (`miracle_test.py`, `miracle2_test.py`).
+- **Observed:** the cleanest proof that *the physics computes the update* was a fixed protocol:
+  on an operating grid, compare the **emergent** Δ (from real transport) against the
+  coupled-learning **reference** Δ_ref, scored by **sign-match + correlation**, with a
+  **zero-nudge → Δ=0 control**. For a single synapse: sign-match 1.00, corr 1.000.
+- **Interpretation:** this is the canonical, substrate-agnostic *who-computes-the-update*
+  verification template — it turns the thesis claim into a measured fact, distinct from the
+  audit hook (which logs provenance) and the verdict (which scores the task).
+- **Adaptations:** promote as a shared verification idiom (maps to `commons/coupled_learning.py`
+  + `commons/audit.py`); reuse for any new substrate. The **counterfactual protocol** — settle
+  to a common pre-state, then branch free vs nudge — preserves the control even when
+  equilibrium erases the free/nudge distinction.
+- **Links:** [[pattern-catalog#the-audit-question]], [[pattern-catalog#two-phase-contrastive-family]]
+
+---
+
+## benchmark-adequacy-gate
+
+- **Source:** `self-assembly` — Phase 1.6/1.7 (`freeze_hidden` / ELM control).
+- **Observed:** XOR-with-8-hidden could not distinguish real hidden-layer credit assignment
+  from random features — a frozen-hidden ELM solved it ~0.76. Parity-3 is adequate: backprop
+  1.00, ELM floor exactly 0.00.
+- **Interpretation:** before scoring *learnability*, gate the task on **adequacy**:
+  `admissible = backprop ≥ 0.8 AND frozen-hidden(ELM) ≤ 0.2`. Otherwise a "PASS" may be random
+  features, not learning.
+- **Adaptations:** any project testing a learning rule runs the frozen-hidden control first;
+  record it in `tasks.py`/`baselines.py`. Sharpens the representability-vs-learnability audit.
+- **Links:** [[verdict-registry]]
+
+---
+
+## abs-metric-conflates-overlap
+
+- **Source:** `self-assembly` — Stage 1 (two false PASSes overturned, 2026-06-17).
+- **Observed:** an `abs(margin)` separation metric scored class **overlap** identically to
+  clean **anti-separation**, producing two confident PASS verdicts (SNR 18.5, then 463k) that
+  the corrected **two-sided** metric flipped to FORECLOSE.
+- **Interpretation:** an absolute-value separability metric silently conflates non-separable
+  overlap with separable sign-flip — a portfolio-wide verification trap.
+- **Adaptations:** always use the **two-sided** `separation`/`verdict` (the canonical
+  `commons/tasks.py` source, `stage1_network.py`); never `abs()`. Eyeball a surprising PASS
+  before trusting it.
+- **Links:** [[verdict-registry]], [[pattern-catalog#maximum-principle-wall]]

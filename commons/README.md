@@ -21,13 +21,14 @@ are skipped. The stubs define the interface contract that promotions fill in.
 | `audit.py` | "Who computes the update?" provenance hook | stub · new (00) | — |
 | `harness.py` | Generic driver: train, compare, emit verdict | stub · new (00) | — |
 
-> **Seed assets live on a branch.** Per `self-assembly/docs/PORTFOLIO_SEED_MANIFEST.md`,
-> the candidate sources above sit on branch **`phase2b-stage2a`** (pushed to `origin`,
-> **not yet merged to `main`**) — coordinate reuse against that branch until the Stage-2a
-> verdict lands and it merges. The solver math is final-review verified (IFT Jacobian vs
-> finite-difference ~2e-10). Two more seed idioms are port targets but not commons
-> modules: `npp_cell2.py` (reduced-order cell) → template for `05`; `device_ablation.py`
-> (non-ideality budget) → idiom for `02`.
+> **Seed assets are on `main`.** Per `self-assembly/docs/PORTFOLIO_SEED_MANIFEST.md`, the
+> candidate sources above were merged to **`main`** on 2026-06-19 (the Stage-2a verdict
+> landed BOUNDARY) — port against `main`, not the old `phase2b-stage2a` branch. The solver
+> math is final-review verified (IFT Jacobian vs finite-difference ~2e-10). Other seed port
+> targets (not commons modules): `npp_cell2.py` (reduced-order cell) → template for `05`;
+> `device_ablation.py` (non-ideality budget) → idiom for `02`; and the **miracle-test idiom**
+> (emergent Δ vs reference Δ via sign-match + correlation, with a zero-nudge control) — the
+> canonical who-computes-the-update verification template (see `synthesis/lessons-ledger.md`).
 
 When code is promoted, replace the stub with the generalized implementation, fill the
 "Ported by" column, and un-skip its test.

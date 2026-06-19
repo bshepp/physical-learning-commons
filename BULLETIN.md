@@ -18,14 +18,15 @@
   by `02`/`03`/`04`), the contrastive `coupled_learning.py` (from `03`), and the
   two-ceiling `baselines.py` (from `02`). Say the word to promote them.
 
-## Seed status (self-assembly)
-- Published `docs/PORTFOLIO_SEED_MANIFEST.md` — its upstream contract into `00`. Reusable
-  assets (`stage2_solver`, `stage1_network`, `eqprop_core`, `stage2_grad`,
-  `stage2_diff_net`, `device_ablation`, `npp_cell2`) live on branch **`phase2b-stage2a`**
-  (not yet merged to `main`) — coordinate reuse against that branch.
-- **Live dependency:** the Stage-2a *differential* parity verdict is **PENDING** (AWS
-  sweep). Single-rail is theorem-FORECLOSE. A `DEMONSTRATED` would partly retract the
-  portfolio premise — watch for it.
+## Seed status (self-assembly) — verdict RESOLVED
+- The Stage-2a *differential* parity verdict **landed: BOUNDARY** (2026-06-19, 12,960-point
+  sweep). Single-rail is theorem-FORECLOSE; the differential rescue is real but useless (best
+  feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility / dynamic
+  range). **The premise is strengthened, not retracted** — every escape project (signed /
+  non-monotone / energy-based) is well-motivated.
+- Reusable assets (`stage2_solver`, `stage1_network`, `eqprop_core`, `stage2_grad`,
+  `stage2_diff_net`, `device_ablation`, `npp_cell2`) are now merged to **`main`** — port
+  against `main`, not the old `phase2b-stage2a` branch.
 
 ## Recommended adoptions
 - **Everyone:** record the audit on **two axes** — *(gradient source) × (write
