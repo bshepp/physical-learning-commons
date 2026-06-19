@@ -9,7 +9,7 @@ qualified by the non-ideality regime it holds in).
 | Project | Task | PASS condition | BOUNDARY / FORECLOSE condition | Status |
 |---|---|---|---|---|
 | **seed · self-assembly** (co-located ionic) | parity-3 (dual-role ionic net) | a passive dual-role network learns parity-3 | passive monotone single-rail forecloses (maximum-principle *theorem*); signed/differential rescue sat at a cusp, 6× dynamic range inert | **FORECLOSE** single-rail (theorem) · differential **BOUNDARY** (12,960-pt sweep: best feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility) |
-| 01 coupled-learning-networks | allostery + regression | local rule ≤ baseline×(1+tol) AND grad-alignment high as β→0 | learns but misses baseline / can't reduce error locally | **in-progress** (Experiment A run; Experiment B / elastic in design — not yet harvested) |
+| 01 coupled-learning-networks | A: allostery + regression · B: parity-3 (elastic) | local rule ≤ baseline AND grad-alignment → true gradient as β→0 | B: signed elastic state can't separate parity / multistability breaks the two-phase rule | **A: PASS** (resistor coupled-learning, 100% physics-local, ρ→1 as β→0). **B: FORECLOSE** (elastic parity-3 — a *pincer*: representability foreclosure in the stable regime + multistability foreclosure in the buckling regime; mechanism sound, substrate can't host parity → escalate to `03`) |
 | 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | **PASS** (Stage 2, *half*-co-located Manhattan: sep 0.126, 10/10 seeds, SNR 24.5×). Fully-co-located eqprop (St. 4) & binding-non-ideality (St. 3) deferred |
 | 03 energy-based-ising | parity-3 | relaxation solves parity AND a physical rule learns couplings | computes (hand-set J) but no physical rule learns them | **PASS** (mean-field, fully physics-local CD: 8/8, matches offline, 100% physics-local). Realistic **p-bit noise = soft boundary** (vanilla rule unreliable) |
 | 04 photonic-mzi-mesh | unitary-fit / regression / parity2 | in-situ/medium-driven rule trains; update on-chip-realizable | computes well but training needs CPU gradients | **PASS** (parity2, co-located medium) · **AMBIGUOUS** (field-readout tasks) · in-situ-adjoint arm = **BOUNDARY** (inference, not learner) |
@@ -41,3 +41,11 @@ SNR 1.39 < k=3) and larger separations are volatile-only; the binding constraint
 **non-volatility / dynamic range**. The seed's reusable assets are now merged to **`main`**
 (no longer on the `phase2b-stage2a` branch). See `self-assembly/stage2_sweep_summary.json`
 and `docs/PORTFOLIO_SEED_MANIFEST.md` §3.
+
+**The wall is deeper than passivity (01-B, 2026-06-19).** `01`'s Experiment B took the
+signed/non-monotone **elastic** escape — and it **FORECLOSED**, via a *pincer*: the stable regime can't
+*represent* parity, and the regime non-monotone enough to maybe-represent it is where the lattice buckles
+(multistable), breaking the two-phase rule. Signed state alone is not the escape; the next move is `03`
+(discrete spins — non-monotone with no buckling penalty). The coupled-learning *mechanism* is confirmed
+sound here too (ρ→1 as β→0 on a nonlinear elastic substrate). See
+[[lessons-ledger#expressivity-multistability-pincer]].

@@ -9,9 +9,11 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
 - **H2 (noise band is substrate-general):** if `self-assembly`'s regularizing noise
   band reappears in `02` and `03`, "noise-as-resource" is a substrate-general law,
   not an ionic accident.
-- **H3 (the two-phase rule needs a unique equilibrium):** substrates with
-  multistability (e.g. buckling elastic networks, 01-Experiment-B) may break the
-  contrastive difference. Watch for it anywhere relaxation has multiple basins.
+- **H3 (the two-phase rule needs a unique equilibrium) — CONFIRMED (01-B, 2026-06-19):** substrates
+  with multistability (buckling elastic networks) *do* break the contrastive difference — `01`'s
+  Experiment B foreclosed partly via multistability (free/nudged phases lose a shared basin in the
+  buckling regime, worst-seed jump-rate 0.26). Graduated to
+  [[lessons-ledger#expressivity-multistability-pincer]]. Watch for it anywhere relaxation has multiple basins.
 - **H4 (compliant flow/mechanical nets escape the wall and are printable):** a *rigid*
   Hagen–Poiseuille flow network is linear → it shares the monotonicity wall. A **compliant**
   channel (deformable wall; cf. the Starling resistor) is **pressure-dependent → nonlinear**, a

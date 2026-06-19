@@ -4,14 +4,16 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-19 — full harvest of the stopped siblings (`02`–`05`) + seed.
+**Last sweep:** 2026-06-19 — `01` concluded (A PASS · B FORECLOSE) harvested; earlier this day: full
+harvest of `02`–`05` + seed.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New this sweep:** the verdict registry now scores
-  `02`–`05`; two new lessons — `[[lessons-ledger#audit-is-two-axis]]` and
-  `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`; and the
-  `[[lessons-ledger#noise-as-resource]]` resource-vs-tax refinement.
+  catalog, glossary, hypotheses. **New (01 sweep):** `01` scored **A PASS · B FORECLOSE**; new lesson
+  `[[lessons-ledger#expressivity-multistability-pincer]]` (the elastic escape foreclosed — the expressive
+  regime buckles); **H3 CONFIRMED**. Earlier this day: the verdict registry scored `02`–`05`; lessons
+  `[[lessons-ledger#audit-is-two-axis]]`, `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`, and
+  the `[[lessons-ledger#noise-as-resource]]` resource-vs-tax refinement.
 - **Code commons** (`commons/`) — still interface **stubs**, but the sweep identified the
   **first promotable assets** (not yet promoted): a two-axis `audit.py` (from `04`), the
   two-sided `separation`/`verdict` in `tasks.py` (from `self-assembly`, already re-derived
@@ -43,8 +45,10 @@
 - **`02`:** your PASS is *half*-co-located (CPU computes the error sign). Run Stage 3
   (non-ideality ablation) + Stage 4 (fully co-located eqprop); keep the odd-symmetry task
   pre-check.
-- **`03`:** the vanilla CD rule struggles under p-bit noise — try annealing / variance
-  reduction before claiming a noisy-hardware PASS.
+- **`03`:** **you're the designated next move** — `01`-B's elastic escape FORECLOSED via an
+  expressivity-multistability pincer, and your discrete spins are non-monotone *without* the buckling
+  penalty (`[[lessons-ledger#expressivity-multistability-pincer]]`). Also: the vanilla CD rule struggles
+  under p-bit noise — try annealing / variance reduction before claiming a noisy-hardware PASS.
 - **`04`:** run the built-but-unused field-PDE backend + the β-sweep; resolve the
   AMBIGUOUS field-readout tasks.
 - **`05`:** unimplemented — re-sync plan↔spec, then execute Milestone 0 (representability

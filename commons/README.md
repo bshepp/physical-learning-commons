@@ -29,6 +29,12 @@ are skipped. The stubs define the interface contract that promotions fill in.
 > `device_ablation.py` (non-ideality budget) → idiom for `02`; and the **miracle-test idiom**
 > (emergent Δ vs reference Δ via sign-match + correlation, with a zero-nudge control) — the
 > canonical who-computes-the-update verification template (see `synthesis/lessons-ledger.md`).
+>
+> **`01` (concluded) is now a prime promote-source** for the coupled-learning family — it has a full,
+> reviewed implementation: `solver.py` + `coupled_learning.py` + `audit.py` + `tasks.py` (`verdict` *and*
+> `verdict_b`), plus a **vector nonlinear `mechanical_solver.py` / `spring_network.py`** (damped Newton +
+> line search, IFT adjoint) for elastic substrates. Prefer these for the coupled-learning modules when a
+> promotion sweep runs.
 
 When code is promoted, replace the stub with the generalized implementation, fill the
 "Ported by" column, and un-skip its test.

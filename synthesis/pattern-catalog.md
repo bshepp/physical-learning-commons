@@ -18,7 +18,9 @@ are equilibrium-propagation-flavored and local.
 **Confirmed (sweep):** running in `03` (CD, with an exact-gradient keystone test), `04`
 (medium-contrastive + in-situ adjoint), and `02` (Manhattan; eqprop planned). `03`/`04`
 enforce *physical subtraction* — the free−nudged contrast is netted by the physics, never
-formed on the CPU.
+formed on the CPU. `01` confirms the rule **equals the true gradient** as β→0 on *both* a linear resistor
+(Exp A) and a **nonlinear elastic** substrate (Exp B) — the equilibrium-propagation limit holds across
+media, independent of whether the task is learnable there.
 
 ## maximum-principle-wall
 Passive, monotone substrates obey a maximum principle → output monotone in every
@@ -29,6 +31,10 @@ mechanism on a friendly, representable task instead (01).
 the readout an **odd** function of the input → only **negation-antisymmetric** tasks
 (parity qualifies) are separable — a provable, topology-level pre-check before any
 training. Every escape project that ran (`02`/`03`/`04`) cleared representability.
+**`01`-B refinement (elastic escape FORECLOSED):** the signed/non-monotone *elastic* network did **not**
+clear the wall — an expressivity-vs-multistability **pincer** (the expressive regime buckles; the stable
+regime can't represent parity). Signed state alone is insufficient; the escape must be non-monotone
+*without* a multistability penalty (→ `03` spins). See [[lessons-ledger#expressivity-multistability-pincer]].
 
 ## noise-as-resource
 Stochasticity can aid learning — but the role matters: a *resource for computation* can

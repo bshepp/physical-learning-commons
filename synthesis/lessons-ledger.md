@@ -157,3 +157,30 @@ the other substrates.
   `commons/tasks.py` source, `stage1_network.py`); never `abs()`. Eyeball a surprising PASS
   before trusting it.
 - **Links:** [[verdict-registry]], [[pattern-catalog#maximum-principle-wall]]
+
+---
+
+## expressivity-multistability-pincer
+
+- **Source:** `01` Experiment B findings (2026-06-19) — signed/non-monotone *elastic* network vs parity-3.
+- **Observed:** the elastic substrate foreclosed parity-3 two ways at once. (a) **Stable regime (low
+  deformation):** the offline optimizer can't reach positive parity separation across init seeds,
+  asymmetry `α`, and network size — geometric nonlinearity is too weak (representability foreclosure).
+  (b) **Non-monotone regime (high deformation):** the deformation needed for a strongly non-monotone
+  response is exactly where the lattice buckles — indefinite tangent stiffness, multistable equilibria,
+  so the free and nudged phases no longer share a basin and the two-phase rule is ill-defined
+  (multistability foreclosure; worst-seed jump-rate 0.26 > 0.20). The keystone still holds (local update →
+  true gradient, ρ→1, sign-match 1.0 as β→0; audit 100% physics-local).
+- **Interpretation:** the regime expressive enough to *maybe* separate parity is the regime where the
+  learning rule **breaks down**; the regime where the rule is well-defined is **not expressive enough**. A
+  substrate-level pincer — *not* a failure of co-located learning (the mechanism is confirmed, now on a
+  nonlinear elastic substrate). Confirms hypothesis H3.
+- **Adaptations:**
+  - `03 energy-based-ising` — the designated next move: discrete spins are non-monotone **by construction
+    with no buckling/multistability penalty**, so they escape the pincer.
+  - `04`/`05` — check whether the nonlinearity that escapes monotonicity introduces multistability
+    (multiple basins) that would break the contrastive difference; prefer escapes whose non-monotonicity
+    is *cheap* in basin structure.
+  - general — when choosing an escape substrate, ask not just "is it non-monotone?" but "does its
+    non-monotonicity come bundled with multistability?"
+- **Links:** [[verdict-registry]], [[pattern-catalog#maximum-principle-wall]], [[pattern-catalog#two-phase-contrastive-family]]
