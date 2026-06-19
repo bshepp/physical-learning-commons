@@ -5,7 +5,7 @@ Recurring mechanisms abstracted across substrates.
 ## the-audit-question
 *Who computes the update?* Every project must state, per weight change, whether the
 substrate's own physics produced it (`physics-local`) or a CPU optimizer did
-(`offline-gradient`, allowed only as a baseline). See [[glossary#audit-question]].
+(`offline-gradient`, allowed only as a baseline). See [[glossary]].
 
 ## two-phase-contrastive-family
 One family underlies the learning rules: clamp/observe a free state, perturb toward

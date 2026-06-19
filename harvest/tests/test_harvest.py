@@ -68,4 +68,4 @@ def test_format_report_lists_repos_and_counts():
     report = {"01-foo": {"docs": [], "modules": ["solver.py"]}}
     text = harvest.format_report(report)
     assert "01-foo" in text
-    assert "1" in text  # one module
+    assert text.splitlines()[-1].split() == ["01-foo", "0", "1"]
