@@ -63,3 +63,32 @@ def scan_repo(repo_dir):
                 if fn != "conftest.py" and not low.startswith("test_"):
                     modules.append(rel)
     return {"docs": sorted(docs), "modules": sorted(modules)}
+
+
+def harvest(repos):
+    """Scan each repo; return {repo_basename: scan_repo(repo)}."""
+    return {os.path.basename(os.path.abspath(r)): scan_repo(r) for r in repos}
+
+
+def format_report(report):
+    """Render the harvest report as a plain-text table."""
+    lines = [f"{'repo':<34}{'docs':>5}{'modules':>9}", "-" * 48]
+    for name in sorted(report):
+        r = report[name]
+        lines.append(f"{name:<34}{len(r['docs']):>5}{len(r['modules']):>9}")
+    return "\n".join(lines)
+
+
+def main():
+    commons_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    repos = sibling_repos(commons_dir)
+    report = harvest(repos)
+    print(format_report(report))
+    out = os.path.join(commons_dir, "harvest_results.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    print(f"\nwrote {out}")
+
+
+if __name__ == "__main__":
+    main()

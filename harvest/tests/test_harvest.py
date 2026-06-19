@@ -53,3 +53,19 @@ def test_scan_repo_ignores_skip_dirs(tmp_path):
     result = harvest.scan_repo(repo)
     assert result["modules"] == ["stage2_solver.py"]
     assert result["docs"] == []
+
+
+def test_harvest_aggregates(tmp_path):
+    a = _make_repo(str(tmp_path), "01-foo", {"solver.py": "\n"})
+    b = _make_repo(str(tmp_path), "02-bar", {"DEVLOG.md": "\n"})
+    report = harvest.harvest([a, b])
+    assert set(report) == {"01-foo", "02-bar"}
+    assert report["01-foo"]["modules"] == ["solver.py"]
+    assert report["02-bar"]["docs"] == ["DEVLOG.md"]
+
+
+def test_format_report_lists_repos_and_counts():
+    report = {"01-foo": {"docs": [], "modules": ["solver.py"]}}
+    text = harvest.format_report(report)
+    assert "01-foo" in text
+    assert "1" in text  # one module
