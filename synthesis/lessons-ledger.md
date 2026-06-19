@@ -6,6 +6,29 @@ the other substrates.
 
 ---
 
+## parity-wall-is-passivity-not-co-location
+
+- **Source:** `self-assembly` — phase-2b stage-1 findings (the theorem) and
+  `docs/PORTFOLIO_SEED_MANIFEST.md` §2.
+- **Observed:** parity-3 forecloses on a passive, monotone dual-role network — strictly
+  positive conductances obey a maximum principle, so the output is monotone in every
+  input and parity (which flips on every bit) interleaves the classes. The
+  signed/differential ("two-cells-per-weight") rescue sat at a **cusp**; widening the
+  weight box 6× (dynamic range) was inert.
+- **Interpretation:** the wall is **passivity / monotonicity**, *not* co-located learning
+  itself. (Single-rail is theorem-backed; the differential verdict is still PENDING — see
+  [[verdict-registry]].)
+- **Adaptations:**
+  - `01 coupled-learning-networks` — flow/resistor is passive → inherits the wall; hence
+    Experiment A targets *friendly, representable* tasks, not parity.
+  - `02 memristive-crossbar` — single-rail inherits the wall; escapes via the
+    **differential pair** + the device's own nonlinearity.
+  - `03`/`04`/`05` — escape **by construction** (signed / non-monotone state: spins,
+    optical amplitudes, mass-action kinetics).
+- **Links:** [[pattern-catalog#maximum-principle-wall]], [[verdict-registry]]
+
+---
+
 ## noise-as-resource
 
 - **Source:** `self-assembly` — device-ablation analysis (`device_ablation.py`,
