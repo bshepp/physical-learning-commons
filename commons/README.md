@@ -35,6 +35,12 @@ are skipped. The stubs define the interface contract that promotions fill in.
 > `verdict_b`), plus a **vector nonlinear `mechanical_solver.py` / `spring_network.py`** (damped Newton +
 > line search, IFT adjoint) for elastic substrates. Prefer these for the coupled-learning modules when a
 > promotion sweep runs.
+>
+> **`02`** (concluded; now remote-backed at `bshepp/memristive-crossbar`) is the promote-source for the
+> **two-ceiling `baselines.py`** pattern (representability + learnability ceilings, `ceilings.py`), the
+> **gateable-non-ideality device model** (`memristor.py`), and the half-co-located `error_site ×
+> increment_site` audit record. **All seven portfolio repos now have private remotes** — port against the
+> repo, not a stale local copy.
 
 When code is promoted, replace the stub with the generalized implementation, fill the
 "Ported by" column, and un-skip its test.
