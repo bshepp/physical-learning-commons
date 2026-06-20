@@ -93,5 +93,7 @@ def test_local_update_aligns_with_true_gradient_as_beta_shrinks():
     xn, _, _ = nudged_phase_mech(net, k, l, pattern, d, target, 0.002, xf)
     dk, dl = local_update_mech(net, k, l, xf, xn, 0.002, eta_k=1.0, eta_l=1.0)
     align = gradient_alignment(np.concatenate([dk, dl]), neg_grad)
-    assert align["sign_match"] >= 0.9, f"sign_match too low: {align}"
-    assert align["rho"] >= 0.95, f"rho too low: {align}"
+    # Keystone claim is sign_match -> 1 and rho -> 1 at the smallest beta
+    # (01 reports 1.00 / 1.0000); assert that, not a loose margin.
+    assert align["sign_match"] == 1.0, f"sign_match not perfect: {align}"
+    assert align["rho"] >= 0.999, f"rho too low: {align}"
