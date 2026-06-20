@@ -117,8 +117,8 @@ def test_verdict_b_ambiguous():
     assert result["status"] == "AMBIGUOUS"
 
 
-@pytest.mark.skip(reason="RECONCILE(00-agent): vs self-assembly canonical separation — "
-                          "parity3_mech_task requires spring_network (Task 8, not yet promoted)")
+@pytest.mark.skip(reason="parity3_mech_task requires spring_network (Task 8, not yet "
+                         "promoted); un-skip after Task 8")
 def test_parity3_mech_task_shape():
     from tasks import parity3_mech_task
     task = parity3_mech_task()
