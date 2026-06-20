@@ -88,7 +88,7 @@ def _assemble_laplacian_weighted(edges, weights, node_state, conductance_fn):
 # Batched Newton solve
 # ---------------------------------------------------------------------------
 
-def solve_batched(edges, node_volts, floating, law, weights, *, max_iter=60, tol=1e-11):
+def solve_batched(edges, node_volts, floating, law, *, weights, max_iter=60, tol=1e-11):
     """Node voltages by Newton on the Kirchhoff residual, batched over patterns.
 
     Args:
@@ -189,9 +189,7 @@ def relax(network, clamp, **kw):
     # Determine batch size P from any array-valued clamp entry
     P = 1
     for v in clamp.values():
-        arr = np.atleast_1d(v)
-        if arr.ndim >= 1:
-            P = max(P, arr.shape[0])
+        P = max(P, np.atleast_1d(v).shape[0])
 
     # Build the (P, n_nodes) node-state matrix; clamp fixed nodes
     node_volts = np.full((P, n_nodes), np.nan)
@@ -204,5 +202,5 @@ def relax(network, clamp, **kw):
     # passes w=1.0 (weight baked in the closure).  solve_batched uses the
     # internal _assemble_laplacian_weighted which passes real w.
     return solve_batched(
-        network.edges, node_volts, floating, law, weights, **kw
+        network.edges, node_volts, floating, law, weights=weights, **kw
     )
