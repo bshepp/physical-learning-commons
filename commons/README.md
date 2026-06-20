@@ -10,16 +10,26 @@ already wrote `solver.py`). Until a sweep promotes and generalizes that code, th
 modules here are interface **stubs** (`raise NotImplementedError`) and their tests
 are skipped. The stubs define the interface contract that promotions fill in.
 
+> **⚠ PROMOTION IN REVIEW (branch `promote/01-coupled-learning`, local — not on `master`).**
+> The `01` coupled-learning + elastic harness has been promoted into the stubs below by a sweep run
+> from the sibling side. **Read `../PROMOTION-01.md` at the repo root** before merging: it lists Tier 1
+> (canonical) vs Tier 2 (provisional, flagged for reconciliation), the open curation questions, and the
+> suggested `BULLETIN.md` delta. The resident 00 agent reviews this branch and merges — the branch does
+> not push, does not touch `master` or `BULLETIN.md`.
+
 | Module | Responsibility | Candidate source (per seed manifest) | Ported by |
 |---|---|---|---|
-| `constitutive.py` | Pluggable per-edge law `I = f(ΔV; w)` | stub — the substrate seam (cf. `self-assembly/stage2_solver.py` φ/dφ) | — |
-| `network.py` | Nodes/edges/weights, clamp spec, builders | stub · ref `self-assembly/stage2_diff_net.py` (topology/signed builders) | — |
-| `solver.py` | The `relax(...)` equilibrium seam | stub · port `self-assembly/stage2_solver.py` (`solve_batched`, `assemble_laplacian`) | — |
-| `coupled_learning.py` | Two-phase contrastive local update | stub · port `self-assembly/eqprop_core.py` | — |
-| `tasks.py` | Allostery + regression + parity tasks, verdict | stub · port `self-assembly/stage1_network.py` (`parity3_data`, `separation`, `verdict`, `margin`) | — |
-| `baselines.py` | Adjoint gradient + GD baseline + alignment | stub · port `self-assembly/stage2_grad.py` (`output_jacobian`, IFT) | — |
-| `audit.py` | "Who computes the update?" provenance hook | stub · new (00) | — |
-| `harness.py` | Generic driver: train, compare, emit verdict | stub · new (00) | — |
+| `constitutive.py` | Pluggable per-edge law `I = f(ΔV; w)` + `edge_state` (power) and `edge_energy_grad` (the learning signal) | stub — the substrate seam (cf. `self-assembly/stage2_solver.py` φ/dφ) | **`01` @cc8d8be — Tier 1 (canonical)** |
+| `network.py` | Nodes/edges/weights, clamp spec, builders | stub · ref `self-assembly/stage2_diff_net.py` (topology/signed builders) | **`01` @cc8d8be — Tier 1 (canonical)** |
+| `solver.py` | The `relax(network, clamp)` equilibrium seam | stub · port `self-assembly/stage2_solver.py` (`solve_batched`, `assemble_laplacian`) | **`01` @cc8d8be — Tier 1 (canonical)** |
+| `coupled_learning.py` | Two-phase contrastive local update (keystone ρ=1.0 as β→0) | stub · port `self-assembly/eqprop_core.py` | **`01` @cc8d8be — Tier 1 (canonical)** |
+| `tasks.py` | Allostery + regression + parity tasks, verdict/verdict_b | stub · port `self-assembly/stage1_network.py` (`parity3_data`, `separation`, `verdict`, `margin`) | `01` @cc8d8be — **Tier 2 (PROVISIONAL — RECONCILE: self-assembly two-sided separation; see PROMOTION-01.md)** |
+| `baselines.py` | Adjoint gradient + offline_train + alignment + elastic IFT adjoint | stub · port `self-assembly/stage2_grad.py` (`output_jacobian`, IFT) | `01` @cc8d8be — **Tier 2 (PROVISIONAL — RECONCILE: merge 02's two-ceiling `ceilings.py`)** |
+| `audit.py` | "Who computes the update?" provenance hook | stub · new (00) | `01` @cc8d8be — **Tier 2 (PROVISIONAL — RECONCILE: 04's two-axis recorder; this is one-axis)** |
+| `harness.py` | Generic driver: train, compare, emit verdict | stub · new (00) | — *(deferred this sweep — composes the still-contested Tier 2; promote after reconcile)* |
+| `spring_network.py` | **NEW (elastic):** 2D nonlinear spring energy/force/tangent-stiffness, smoothed tension–compression asymmetry, triangulated lattice | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
+| `mechanical_solver.py` | **NEW (elastic):** vector `relax_mech` (damped Newton + line-search guard), `basin_jump` | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
+| `mechanical_learning.py` | **NEW (elastic):** mechanical two-phase rule for `(k, ℓ)` (keystone ρ=1.0 as β→0) | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
 
 > **Seed assets are on `main`.** Per `self-assembly/docs/PORTFOLIO_SEED_MANIFEST.md`, the
 > candidate sources above were merged to **`main`** on 2026-06-19 (the Stage-2a verdict
