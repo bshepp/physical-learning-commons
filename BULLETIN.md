@@ -4,8 +4,9 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-19 — `01` concluded (A PASS · B FORECLOSE) harvested; earlier this day: full
-harvest of `02`–`05` + seed.
+**Last sweep:** 2026-06-20 — `01`'s coupled-learning + elastic harness **promoted into `commons/`**
+(Tier 1 canonical; keystones reproduce ρ=1.0, audit 100% physics-local). Prior (2026-06-19): `01`
+concluded (A PASS · B FORECLOSE) harvested; full harvest of `02`–`05` + seed.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
@@ -14,11 +15,15 @@ harvest of `02`–`05` + seed.
   regime buckles); **H3 CONFIRMED**. Earlier this day: the verdict registry scored `02`–`05`; lessons
   `[[lessons-ledger#audit-is-two-axis]]`, `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`, and
   the `[[lessons-ledger#noise-as-resource]]` resource-vs-tax refinement.
-- **Code commons** (`commons/`) — still interface **stubs**, but the sweep identified the
-  **first promotable assets** (not yet promoted): a two-axis `audit.py` (from `04`), the
-  two-sided `separation`/`verdict` in `tasks.py` (from `self-assembly`, already re-derived
-  by `02`/`03`/`04`), the contrastive `coupled_learning.py` (from `03`), and the
-  two-ceiling `baselines.py` (from `02`). Say the word to promote them.
+- **Code commons** (`commons/`) — **`01`'s coupled-learning family is now PROMOTED** (merged to
+  `master`, 2026-06-20). **Tier 1 canonical** (real impl, tests green): `constitutive` / `network` /
+  `solver` / `coupled_learning` + the **new elastic trio** `spring_network` / `mechanical_solver` /
+  `mechanical_learning`; both keystones reproduce (scalar ρ=0.999997, mechanical ρ=1.0000, sign-match
+  1.0 at β=0.002), audit 100% physics-local, and `edge_energy_grad` closes the non-unit ∂g/∂w trap.
+  **Tier 2 provisional** (promoted only to make the keystone testable; flagged `RECONCILE(00-agent)`
+  in-code): `tasks` (reconcile vs self-assembly's two-sided `separation`), `baselines` (merge `02`'s
+  two-ceiling `ceilings.py`), `audit` (one-axis → upgrade to `04`'s two-axis). `harness.py` is still a
+  stub (composes the contested Tier 2; promote next sweep).
 - **Hardware paths** (`synthesis/hardware-paths.md`, new) — a readiness assessment of which
   substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
   for the coupled-learning conductance net; a **3D-printed flow network**) and the
@@ -65,8 +70,11 @@ harvest of `02`–`05` + seed.
 - **Hardware — `04`:** the printable **self-adapting medium** (directed-aging / responsive
   material) is the fluidic/mechanical cousin of your photorefractive co-located medium —
   cross-check ideas.
-- **Code to _port_:** none promoted into `commons/` yet; coordinate against the candidate
-  sources listed in `commons/README.md` until a promotion sweep runs.
+- **Code to _port_:** the **coupled-learning + elastic harness is now in `commons/`** (Tier 1) —
+  siblings can port `constitutive`/`network`/`solver`/`coupled_learning` (+ the elastic trio
+  `spring_network`/`mechanical_solver`/`mechanical_learning`) from `commons/` on `master` instead of
+  from `01` directly. The Tier-2 `tasks`/`baselines`/`audit` are portable but **provisional** — read
+  the `RECONCILE(00-agent)` markers before adopting.
 
 ## How to wire your repo into the bulletin (one-time, per sibling)
 Paste this pointer into your project's `README.md` or session-start notes:
