@@ -26,10 +26,12 @@ def test_relax_finds_known_equilibrium():
     net, l = _bridge()
     k = np.array([1.0, 1.0])
     clamp = {d: net.x0.reshape(-1)[d] for d in net.pinned_dofs}  # anchors at reference
-    x_init = net.x0.copy(); x_init[1] = [1.0, 0.6]               # perturb free node, upper basin
+    x_init = net.x0.copy()
+    x_init[1] = [1.0, 0.6]   # perturb free node off the (1,1) equilibrium
     x, info = relax_mech(net, k, l, clamp, x_init=x_init)
     assert info["converged"]
-    assert x[1] == pytest.approx([1.0, 1.0], abs=1e-6)
+    # position precision ~ force-tol/k ~ 1e-8; assert comfortably inside that
+    assert x[1] == pytest.approx([1.0, 1.0], abs=1e-7)
 
 
 def test_warm_start_reproduces_equilibrium():
