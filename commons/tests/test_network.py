@@ -48,3 +48,13 @@ def test_lattice_rejects_too_many_io_individual():
         lattice_network(2, 2, resistor_law(), n_in=3, n_out=1)
     with pytest.raises(ValueError):
         lattice_network(2, 2, resistor_law(), n_in=1, n_out=3)
+
+
+def test_explicit_io_bypasses_n_in_guard():
+    """Explicit inputs/outputs override n_in/n_out and must NOT trip the guard."""
+    # n_in/n_out exceed rows, but explicit lists are supplied -> no raise.
+    net = lattice_network(
+        2, 2, resistor_law(), inputs=[0, 1], outputs=[2, 3], n_in=9, n_out=9
+    )
+    assert list(net.inputs) == [0, 1]
+    assert list(net.outputs) == [2, 3]

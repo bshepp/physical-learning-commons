@@ -82,11 +82,6 @@ def lattice_network(
     Returns:
         Network with .weights initialized to 1.0.
     """
-    if n_in > rows or n_out > rows:
-        raise ValueError(
-            f"n_in={n_in} and n_out={n_out} must not exceed rows={rows}"
-        )
-
     def idx(r, c):
         return r * cols + c
 
@@ -101,9 +96,16 @@ def lattice_network(
     edges = np.array(edge_list, dtype=int)          # (E, 2)
     weights = np.ones(len(edge_list), dtype=float)  # (E,), all 1.0
 
+    # The n_in/n_out guard applies only to the auto-generated default I/O
+    # (one node per row). Explicit inputs/outputs override n_in/n_out and are
+    # the caller's responsibility, so they bypass this check.
     if inputs is None:
+        if n_in > rows:
+            raise ValueError(f"n_in={n_in} must not exceed rows={rows}")
         inputs = [idx(r, 0) for r in range(n_in)]
     if outputs is None:
+        if n_out > rows:
+            raise ValueError(f"n_out={n_out} must not exceed rows={rows}")
         outputs = [idx(rows - 1 - j, cols - 1) for j in range(n_out)]
 
     return Network(
