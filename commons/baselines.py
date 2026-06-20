@@ -30,10 +30,9 @@ Key transformations (Tier 2):
   - mech_adjoint_gradient / gd_baseline_mech kept with 01's signatures (consumed
     by Task 10).
 
-# RECONCILE(00-agent): merge 02's two-ceiling (representability vs learnability) ceilings.py.
-
 Promoted: 2026-06-20.
 """
+# RECONCILE(00-agent): merge 02's two-ceiling (representability vs learnability) ceilings.py.
 from __future__ import annotations
 
 import numpy as np
