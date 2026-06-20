@@ -15,7 +15,10 @@ coupled-learning run MUST be 100% physics-local (asserted at run end); any mixed
 run is flagged as a bug. The thesis claim becomes mechanically verifiable rather
 than asserted in prose.
 
-Status: SCAFFOLD stub — implement after the spec (brainstorming -> writing-plans).
+Status: implemented (Tier 2, provisional). Promoted from 01-coupled-learning-networks
+(2026-06-20) as a one-axis (gradient-source) recorder; the planned upgrade to 04's
+two-axis (source × write-mechanism) recorder is tracked by the RECONCILE note at the
+top of this file.
 """
 from __future__ import annotations
 
