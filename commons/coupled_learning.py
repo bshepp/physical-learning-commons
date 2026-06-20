@@ -11,9 +11,9 @@ The one module that makes the thesis honest. Three steps per training example
 
         Δw_ij = (η / β) · mean_patterns[ s_ij(free) − s_ij(nudged) ]
 
-     where s_ij is the edge-local observable (e.g. power w·ΔV**2) from
-     `constitutive.edge_state`. No global error signal touches a weight — this is
-     the audit point made concrete.
+     where s_ij = (∂g/∂w)·ΔV² is the weight-gradient of the edge energy, from
+     `constitutive.edge_energy_grad`. No global error signal touches a weight —
+     this is the audit point made concrete.
 
 Two correctness commitments (verified by tests, not asserted):
   * Sign is pinned by checking the update descends the adjoint gradient.
@@ -26,7 +26,7 @@ Substrate-agnostic: this code reads node state and edge observables through the
 Port source: 01-coupled-learning-networks/coupled_learning.py.
 Key transformations:
   - Dropped explicit g/params/law args; weights live on network.weights, law on network.law.
-  - Replaced 01's inline edge-power (params*drop**2) with constitutive.edge_state(dv, w, law).
+  - Replaced 01's inline edge-power (params*drop**2) with constitutive.edge_energy_grad(dv, w, law).
   - free_phase returns (node_state, output_values) tuple (01 returned only node_state).
   - nudged_phase signature: (network, inputs, target, beta, free_out=None).
   - No ground node clamping (commons lattice_network has no ground).
@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import numpy as np
 from solver import relax
-from constitutive import edge_state
+from constitutive import edge_energy_grad
 from tasks import task_error
 from audit import PHYSICS_LOCAL
 
@@ -124,26 +124,26 @@ def local_update(network, free_state, nudged_state, *, eta, beta, audit=None):
     """Per-edge contrastive update from edge-LOCAL two-phase observables only.
 
     Computes, for each edge e:
-        Δw_e = (η / β) · mean_patterns[ edge_state(dv_free_e, 1, law)
-                                        − edge_state(dv_nudged_e, 1, law) ]
+        Δw_e = (η / β) · mean_patterns[ s_e(free) − s_e(nudged) ]
 
-    where `edge_state(dv, 1, law) = dv²` (the squared drop — the unit-conductance
-    dissipation, i.e. power-per-unit-conductance).  We pass w=1 rather than the
-    actual weight so that the contrast direction matches the true gradient ∂L/∂w
-    exactly as β→0 (the keystone commitment).
+    where s_e = edge_energy_grad(dv, w, law) = (∂g/∂w)·dv² is the weight-gradient
+    of the edge energy — the correct local learning signal in the physics limit β→0.
 
-    Why not `edge_state(dv, w, law)`?  The full-power contrast `w·(dvf²−dvn²)` IS
-    physically meaningful but rescales each component by w_e.  Since w_e varies
-    per edge, this rotates the update vector away from the true gradient direction,
-    capping Pearson ρ below 1.0 even as β→0.  Passing w=1 recovers ∂L/∂w = dvf²−dvn²
-    for linear laws (∂g/∂w = 1 for resistor), and is the correct generalisation for
-    any law where the update should align with the gradient: Δw ∝ (∂g/∂w)·(dvf²−dvn²).
+    For the linear resistor (∂g/∂w = 1): s_e = dv², independent of w.
+    For poiseuille_law(C) (∂g/∂w = C): s_e = C·dv².
+    The contrast (∂g/∂w)·(dvf²−dvn²) aligns with the true gradient ∂L/∂w as β→0
+    and generalises correctly to any law with non-unit ∂g/∂w.
+
+    Seam fix (Task 13): replaced the fragile unit_w=1 hack (which was correct only
+    for resistor where ∂g/∂w=1) with edge_energy_grad, which reads ∂g/∂w from the
+    law directly. edge_state (=power w·dv²) remains a valid observable but is NOT
+    the learning signal.
 
     No global error signal is used — ONLY the edge-local drop difference.
     If `audit` is given, every weight change is tagged `physics-local`.
 
     Args:
-        network      : commons.network.Network — weights + law read for edge_state.
+        network      : commons.network.Network — weights + law read for edge_energy_grad.
         free_state   : (P, n_nodes) float array — free-phase equilibrium.
         nudged_state : (P, n_nodes) float array — nudged-phase equilibrium.
         eta          : learning rate (scalar).
@@ -159,11 +159,9 @@ def local_update(network, free_state, nudged_state, *, eta, beta, audit=None):
     dvf = _edge_drops(network, free_state)     # (P, E)
     dvn = _edge_drops(network, nudged_state)   # (P, E)
 
-    # Edge-local squared-drop (unit-conductance power): passes through edge_state seam
-    # with w=1 so the observable is dv² (gradient-aligned for linear laws).
-    unit_w = np.ones_like(w)
-    sf = edge_state(dvf, unit_w, law)   # (P, E) = dv² for linear law
-    sn = edge_state(dvn, unit_w, law)   # (P, E)
+    # Edge-local weight-gradient of energy: (∂g/∂w)·dv² — the proper learning signal.
+    sf = edge_energy_grad(dvf, w, law)   # (P, E)
+    sn = edge_energy_grad(dvn, w, law)   # (P, E)
 
     contrast = np.mean(sf - sn, axis=0)        # (E,)
     dw = (eta / beta) * contrast               # (E,)

@@ -41,6 +41,10 @@ class ConstitutiveLaw(Protocol):
         """∂g/∂(ΔV) for the Newton step. Zero for linear laws. Vectorized."""
         ...
 
+    def dconductance_dweight(self, dv, w):
+        """∂g/∂w, the conductance's sensitivity to the trainable weight. Vectorized."""
+        ...
+
 
 class _LinearLaw:
     """Shared implementation for all linear laws (g = C*w, dg/dΔV = 0).
@@ -63,6 +67,11 @@ class _LinearLaw:
         """∂g/∂(ΔV) = 0 (linear law)."""
         dv = np.asarray(dv, float)
         return np.zeros_like(dv)
+
+    def dconductance_dweight(self, dv, w):
+        """∂g/∂w = C (constant for linear law g = C·w), broadcast to dv's shape."""
+        dv = np.asarray(dv, float)
+        return np.full(dv.shape, self._C)
 
     def __repr__(self):
         return f"_LinearLaw(name={self._name!r}, C={self._C})"
@@ -103,16 +112,33 @@ def linear_spring_law() -> ConstitutiveLaw:
 
 
 def edge_state(dv, w, law: ConstitutiveLaw):
-    """The edge-LOCAL learning quantity: dissipated power w·ΔV².
-
-    This is the only thing `coupled_learning.local_update` is permitted to read
-    per edge — the physical observable available at the element itself.
+    """The edge-LOCAL observable: dissipated power w·ΔV².
 
     Returns w * dv**2 (vectorized). For the linear laws here, dissipated power is
     g·ΔV² = w·ΔV², so this is computed directly from (w, ΔV). The `law` argument is
     accepted for interface consistency and a future nonlinear `edge_state` (where
     the observable would route through `law`); it is not called for linear laws.
+
+    Note: this is a genuine physical observable (power), NOT the learning signal.
+    The learning-signal seam is `edge_energy_grad` below.
     """
     dv = np.asarray(dv, float)
     w = np.asarray(w, float)
     return w * dv ** 2
+
+
+def edge_energy_grad(dv, w, law: ConstitutiveLaw):
+    """The edge-LOCAL learning signal the coupled-learning weight update reads:
+    the weight-gradient of the edge energy, (∂g/∂w)·dv².
+
+    For the linear resistor (∂g/∂w=1) this is dv²; for poiseuille_law(C) it is
+    C·dv². This — not the power edge_state — is what local_update is permitted
+    to read per edge.
+
+    Promoted by Task 13: fixes the latent correctness trap where the unit_w=1
+    hack in coupled_learning gave dv² for resistor (correct, ∂g/∂w=1) but would
+    silently give dv² instead of C·dv² for poiseuille_law(C) (wrong by C).
+    """
+    dv = np.asarray(dv, float)
+    w = np.asarray(w, float)
+    return law.dconductance_dweight(dv, w) * dv ** 2
