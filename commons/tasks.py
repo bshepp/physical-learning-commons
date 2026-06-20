@@ -11,9 +11,9 @@ Plus the error metric (normalized MSE / relative error) and the pre-registered
 verdict logic shared across the portfolio.
 
 Also includes Experiment B (elastic) task: parity3_mech_task, two_sided_separation,
-and verdict_b.  parity3_mech_task requires spring_network (Task 8 — commons port not
-yet complete); it is importable here but will raise ImportError at call time until
-spring_network.py is promoted to commons.
+and verdict_b.  parity3_mech_task builds a triangulated spring lattice; it imports
+spring_network lazily (at call time) to keep tasks.py free of a hard module-level
+dependency on the elastic substrate.
 
 Port source: 01-coupled-learning-networks/tasks.py (verbatim in behavior).
 Promoted: 2026-06-20.
@@ -84,8 +84,8 @@ def verdict(local_error, baseline_error, sign_match, rho,
 
 
 # --- Experiment B: mechanical parity-3 ---------------------------------------
-# spring_network is not yet promoted to commons (Task 8).  Import is deferred to
-# call time so this module remains importable in the interim.
+# spring_network is imported lazily (at call time) to keep tasks.py free of a hard
+# module-level dependency on the elastic substrate.
 
 def parity3_mech_task(rows=4, cols=4, d=0.3, seed=0):
     """Triangulated lattice; 3 input nodes on the bottom row (driven in y by +/-d), output node

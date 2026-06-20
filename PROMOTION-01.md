@@ -87,3 +87,19 @@ grep -rn "RECONCILE(00-agent)" commons/   # the Tier-2 reconcile sites
 git log --oneline master..promote/01-coupled-learning   # this sweep's commits (local only)
 git branch -vv               # confirm the branch has no upstream (not pushed)
 ```
+
+## 8. Final whole-branch review (done before handoff)
+
+A whole-branch review (opus) verdict: **Ready for 00-agent handoff — no Critical, no Important.** It
+confirmed: the audit invariant holds (headline records only `PHYSICS_LOCAL`; `OFFLINE_GRADIENT` confined
+to `baselines`); both keystone tests assert the pre-registered `→1` thresholds (`rho>0.999`,
+`sign_match==1.0`), not the observed values, and `verdict()`'s A-thresholds are byte-identical to 01's;
+the `edge_energy_grad` seam is coherent with no latent trap; `network.weights` is used uniformly; all
+RECONCILE markers are present; 01's regression guards are intact; scope is clean. Three further **defer**
+minors it surfaced (for your reconcile-time cleanup, none blocking):
+- `solver.solve_batched` warm-start is exact for any uniform-`C` linear law (scaling all conductances by
+  `C` leaves the floating solution unchanged → 0 Newton iters); worth a one-line code comment.
+- `baselines.test_mech_adjoint_matches_finite_difference` exercises the adjoint at uniform `k=l=1` (the
+  `SpringNetwork` has no `k`/`l0` attrs, so the `hasattr` fallback supplies ones) — still a valid non-degenerate
+  adjoint↔FD check; the mechanical *keystone* test uses proper rest-lengths + non-uniform `k`.
+- (stale doc wording about `parity3_mech_task` raising ImportError — **fixed** in this sweep.)
