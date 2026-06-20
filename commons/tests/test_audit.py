@@ -6,8 +6,20 @@ Keystone checks (from the design):
   - breakdown() matches what was recorded.
 """
 import pytest
+from audit import Auditor, PHYSICS_LOCAL, OFFLINE_GRADIENT
 
-pytest.skip(
-    "scaffold: implement after spec (brainstorming -> writing-plans)",
-    allow_module_level=True,
-)
+
+def test_breakdown_counts_by_source():
+    a = Auditor()
+    a.record(PHYSICS_LOCAL, 5)
+    a.record(OFFLINE_GRADIENT, 2)
+    assert a.breakdown() == {PHYSICS_LOCAL: 5, OFFLINE_GRADIENT: 2}
+
+
+def test_assert_all_physics_local_passes_and_fails():
+    a = Auditor()
+    a.record(PHYSICS_LOCAL, 3)
+    a.assert_all_physics_local()  # no raise
+    a.record(OFFLINE_GRADIENT, 1)
+    with pytest.raises(AssertionError):
+        a.assert_all_physics_local()
