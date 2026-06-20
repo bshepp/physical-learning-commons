@@ -108,8 +108,10 @@ def edge_state(dv, w, law: ConstitutiveLaw):
     This is the only thing `coupled_learning.local_update` is permitted to read
     per edge — the physical observable available at the element itself.
 
-    Returns w * dv**2 (vectorized), using the law's conductance to confirm
-    locality: power = g·ΔV² = (w)·ΔV² for linear laws.
+    Returns w * dv**2 (vectorized). For the linear laws here, dissipated power is
+    g·ΔV² = w·ΔV², so this is computed directly from (w, ΔV). The `law` argument is
+    accepted for interface consistency and a future nonlinear `edge_state` (where
+    the observable would route through `law`); it is not called for linear laws.
     """
     dv = np.asarray(dv, float)
     w = np.asarray(w, float)
