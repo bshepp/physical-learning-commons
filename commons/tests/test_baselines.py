@@ -124,10 +124,6 @@ def test_gradient_alignment_keys():
 # Skip until spring_network / mechanical_solver are promoted (Tasks 8-9).
 # ---------------------------------------------------------------------------
 
-@pytest.mark.skip(
-    reason="requires spring_network/mechanical_solver (Tasks 8-9, not yet promoted); "
-           "un-skip after Task 9"
-)
 def test_mech_adjoint_matches_finite_difference():
     """mech_adjoint_gradient vs central-difference for both k and l at d=0.1.
 
