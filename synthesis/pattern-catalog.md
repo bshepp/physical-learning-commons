@@ -9,6 +9,10 @@ substrate's own physics produced it (`physics-local`) or a CPU optimizer did
 **Two axes (2026-06-19 sweep):** record *(gradient/error source) × (weight-write
 mechanism)* separately — a physical gradient with an electronic write is *inference*,
 not co-located learning. See [[lessons-ledger#audit-is-two-axis]].
+**The axis can flip the verdict (`02`, 2026-06-21):** the gradient-source axis is not just bookkeeping —
+under realistic *training* read noise `02`'s fully-co-located (on-array contrast) rule **FORECLOSES** while
+the half-co-located (off-array gradient sign) rule **PASSes** the same task; co-location and read-noise
+robustness trade off. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 
 ## two-phase-contrastive-family
 One family underlies the learning rules: clamp/observe a free state, perturb toward
@@ -38,7 +42,11 @@ regime can't represent parity). Signed state alone is insufficient; the escape m
 
 ## noise-as-resource
 Stochasticity can aid learning — but the role matters: a *resource for computation* can
-be a *tax on the learning signal* (`03` sweep). See [[lessons-ledger#noise-as-resource]].
+be a *tax on the learning signal* (`03` sweep). **Located in `02` (2026-06-21):** write noise *helps*
+(a dither), readout noise is tolerated, but read noise inside a **two-read contrastive** training relaxation
+is a catastrophic tax — it forecloses the fully-co-located rule ~100× below realistic levels while the
+half-co-located (one-read) rule is unharmed. See [[lessons-ledger#noise-as-resource]],
+[[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 
 ## port-dont-import
 Each project is an independent repo; shared code is copied + adapted with

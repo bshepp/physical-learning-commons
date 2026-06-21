@@ -10,7 +10,7 @@ qualified by the non-ideality regime it holds in).
 |---|---|---|---|---|
 | **seed · self-assembly** (co-located ionic) | parity-3 (dual-role ionic net) | a passive dual-role network learns parity-3 | passive monotone single-rail forecloses (maximum-principle *theorem*); signed/differential rescue sat at a cusp, 6× dynamic range inert | **FORECLOSE** single-rail (theorem) · differential **BOUNDARY** (12,960-pt sweep: best feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility) |
 | 01 coupled-learning-networks | A: allostery + regression · B: parity-3 (elastic) | local rule ≤ baseline AND grad-alignment → true gradient as β→0 | B: signed elastic state can't separate parity / multistability breaks the two-phase rule | **A: PASS** (resistor coupled-learning, 100% physics-local, ρ→1 as β→0). **B: FORECLOSE** (elastic parity-3 — a *pincer*: representability foreclosure in the stable regime + multistability foreclosure in the buckling regime; mechanism sound, substrate can't host parity → escalate to `03`) |
-| 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | **PASS** (Stage 2, *half*-co-located Manhattan: sep 0.126, 10/10 seeds, SNR 24.5×). Fully-co-located eqprop (St. 4) & binding-non-ideality (St. 3) deferred |
+| 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | **PASS** (St2 *half*-co-located Manhattan: sep 0.126, 10/10, SNR 24.5×; St4 / **V#3** *fully* co-located eqprop also PASS, sep 0.092, clean training). Binder = **conductance quantization** (St3 / V#2); refined: **ν→0 pulse co-design relaxes the wall ~6-bit→~4-bit**, hard placement floor ~3-bit (St3.x). **V#4 / St5 — DIVERGENCE:** under *noisy training* the fully-co-located rule **FORECLOSES** ~100× below realistic read noise (the contrastive *two-read* update is read-noise-fragile); the half-co-located rule stays robust — first case where the audit's gradient-source axis flips the verdict |
 | 03 energy-based-ising | parity-3 | relaxation solves parity AND a physical rule learns couplings | computes (hand-set J) but no physical rule learns them | **PASS** (mean-field, fully physics-local CD: 8/8, matches offline, 100% physics-local). Realistic **p-bit noise = soft boundary** (vanilla rule unreliable) |
 | 04 photonic-mzi-mesh | unitary-fit / regression / parity2 | in-situ/medium-driven rule trains; update on-chip-realizable | computes well but training needs CPU gradients | **PASS** (parity2, co-located medium) · **AMBIGUOUS** (field-readout tasks) · in-situ-adjoint arm = **BOUNDARY** (inference, not learner) |
 | 05 chemical-reaction-network | parity-3 / friendlier | CRN dynamics compute AND a chemical rule adapts rates | computes (hand-set rates) but no chemical rule learns / unreachable dynamics | **design-only** (full 12-task TDD plan, 0 code; plan/spec need re-sync) |
@@ -49,3 +49,17 @@ signed/non-monotone **elastic** escape — and it **FORECLOSED**, via a *pincer*
 (discrete spins — non-monotone with no buckling penalty). The coupled-learning *mechanism* is confirmed
 sound here too (ρ→1 as β→0 on a nonlinear elastic substrate). See
 [[lessons-ledger#expressivity-multistability-pincer]].
+
+**`02` resolved + the audit's first verdict-flipping axis (2026-06-21 — supersedes the 2026-06-19 `02`
+caveat).** `02`'s deferred work is done and the half-co-located caveat is now *bracketed*: the **fully**
+co-located eqprop rule also PASSes parity-3 under **clean** training (Verdict #3, sep 0.092 vs Manhattan
+0.083), and the flip `off_array_cpu`→`on_array_local` is **free across the whole clean-training non-ideality
+budget** (Stage 4.x). The binder is **conductance quantization** (Stage 3 / V#2); ν→0 pulse co-design
+relaxes it from ~6-bit to ~4-bit, hard placement floor ~3-bit (Stage 3.x). **But under *noisy training
+relaxations* (Stage 5/5.x) the two rules DIVERGE:** the fully-co-located contrastive rule — update = a
+*difference of two independent physical reads* — forecloses at **~100× below realistic read noise**
+(`σ_read≈1%`), while the half-co-located off-array-gradient-sign rule (one read) stays robust (and small
+training noise even mildly *helps* it). So the 2026-06-19 line ("`02`'s Stage-3 ablation is unrun; PASS only
+half co-located") is superseded on every clause, and `02` now carries the portfolio's **first verdict where
+the gradient-source audit axis is decisive**. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]]
+and [[lessons-ledger#audit-is-two-axis]].

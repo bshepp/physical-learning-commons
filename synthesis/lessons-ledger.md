@@ -51,6 +51,12 @@ the other substrates.
   vanilla rule slow/unreliable — 3× samples didn't rescue the hard seeds). The seed's
   regularizing noise was at *readout*; it does **not** automatically transfer to the
   *weight-update* signal. Distinguish the two roles per substrate.
+- **Refinement (`02` sweep, 2026-06-21):** the same role-split, now on the memristive crossbar — and the
+  tax is located precisely. **Write** noise is a *resource* (a stochastic dither that *helps*, peak sep
+  ≈0.15); read noise at the final **readout** is tolerated; but read noise injected into the *training
+  relaxations* of the **contrastive** rule is a *catastrophic tax* — it forecloses the fully-co-located rule
+  ~100× below realistic levels, while the half-co-located rule (one read) is unharmed. The tax lives in the
+  **two-read contrast**, not in measurement per se. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 - **Links:** [[pattern-catalog#noise-as-resource]]
 
 ---
@@ -73,6 +79,11 @@ the other substrates.
   - `commons/audit.py` — promote `04`'s two-axis recorder (it generalizes `02`'s
     `error_site`/`increment_site` and `03`'s 3-way provenance) as the canonical hook.
   - every project — tag both axes; the headline run asserts physics on both.
+  - `02` (2026-06-21) — **the first case where the gradient-source axis is *decisive for a verdict*.** Under
+    *clean* training the half- (`off_array_cpu`) and fully- (`on_array_local`) co-located rules are
+    interchangeable on parity-3 (Verdict #3); under *noisy training relaxations* the fully-co-located
+    contrastive rule forecloses ~100× sooner (Verdict #4). The axis flips PASS↔FORECLOSE — see
+    [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 - **Links:** [[pattern-catalog#the-audit-question]], [[verdict-registry]]
 
 ---
@@ -92,6 +103,11 @@ the other substrates.
 - **Adaptations:** stress-test every PASS under a device/non-ideality model and report
   **which non-ideality binds**; `02` run Stage 3; `03` try annealing / variance reduction
   for p-bits; `04` sweep the field-task non-ideality regime.
+  - **`02` done (2026-06-21):** Stage 3 ran — binder = **conductance quantization** (≤16 levels a wall at
+    ν=2; relaxable to ~4-bit by ν→0 pulse co-design, Stage 3.x), then drift, read noise; write noise benign.
+    Textbook "idealized PASS ≠ realistic PASS": `02`'s defaults were non-binding, yet the quantization cliff
+    (and, for the *contrastive* rule, training read noise) binds hard — see
+    [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 - **Links:** [[verdict-registry]], [[pattern-catalog#noise-as-resource]]
 
 ---
@@ -108,6 +124,10 @@ the other substrates.
 - **Adaptations:** every project in the two-phase family (`01` coupled learning, `02` eqprop,
   `03` CD, `05` chemical EP) should treat β as task-scaled and **report the β used**; never
   conclude "intrinsic gap" from a single carried-over β.
+  - **`02` data point (2026-06-21):** β reported throughout; a β-sweep (0.02–1.0) showed β also **buys
+    read-noise tolerance** for the contrastive rule (the cliff rises ∝ β, **saturating ~β=0.5** as finite-β
+    bias takes over) — a second role for β beyond closing the backprop gap. See
+    [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 - **Links:** [[pattern-catalog#two-phase-contrastive-family]]
 
 ---
@@ -184,3 +204,40 @@ the other substrates.
   - general — when choosing an escape substrate, ask not just "is it non-monotone?" but "does its
     non-monotonicity come bundled with multistability?"
 - **Links:** [[verdict-registry]], [[pattern-catalog#maximum-principle-wall]], [[pattern-catalog#two-phase-contrastive-family]]
+
+---
+
+## contrastive-update-is-read-noise-fragile
+
+- **Source:** `02` — Stage 5 / 5.x (read-noise amplification under noisy training relaxations, 2026-06-21).
+- **Observed:** with read noise injected into the *training* relaxations (departing from the clean-training
+  convention shared by every prior verdict), the **fully co-located** coupled / eqprop rule — update
+  `Δg ∝ s(ΔV^nudged) − s(ΔV^free)`, a difference of **two independent physical reads** — forecloses
+  parity-3 at **~100× below** realistic device read noise (`σ_read≈1%` of span). The nudge rescues the cliff
+  ∝ β (saturating ~β=0.5) and a magnitude pulse adds ~3×, but together only ~3–30× against the ~100× gap;
+  read-averaging would need ~10⁴ reads/relaxation. The **half co-located** Manhattan rule (error = sign of
+  **one** off-array gradient read) tolerates ~10⁴× more *training* read noise on the same device, and small
+  training noise even mildly *helps* it. Under *clean* training the two rules are interchangeable (sep 0.092
+  vs 0.083) across the whole non-ideality budget (Stage 4.x).
+- **Interpretation:** what *makes* a rule fully co-located — netting the free−nudged contrast in the physics,
+  as a difference of two physical measurements — is exactly what makes its update **read-noise-fragile**
+  (subtracting two nearly-equal noisy reads explodes the relative error). **Co-location and read-noise
+  robustness trade off**, so the audit's *gradient-source* axis is not bookkeeping: under realistic read
+  noise it **flips the verdict** (the portfolio's first such case). "Free under clean training" is not "free
+  on hardware" for a contrastive learner — read-path noise *during* the relaxations is a first-class
+  constraint, distinct from read noise at the final readout.
+- **Adaptations:**
+  - `01 coupled-learning-networks` — the resistor rule `Δg ∝ (ΔV_free)² − (ΔV_nudged)²` is the **same**
+    two-read contrastive difference → predict the same fragility; the β→0 keystone limit (clean signal ∝ β,
+    noise β-independent) is the *most* exposed. Test read noise in the relaxations before a hardware claim.
+  - `05 chemical-reaction-network` — the chemical-EP rule is two-phase/contrastive; a noisy concentration
+    read of the two phases should carry the same tax. Budget measurement noise *in the relaxations*.
+  - `04 photonic-mzi-mesh` — the in-situ adjoint (a single field measurement) should be **more** read-noise
+    robust than a free−nudged contrast; cross-checking the two arms under read noise would test this.
+  - `03 energy-based-ising` — already noise-taxed on the learning signal (finite-sample CD bias); same
+    role-specific split.
+  - general — when a co-located update is a **difference of two physical reads**, sweep read noise *in the
+    training relaxations* before claiming a hardware-realistic co-located PASS; a clean-training PASS does
+    not transfer.
+- **Links:** [[lessons-ledger#audit-is-two-axis]], [[lessons-ledger#noise-as-resource]],
+  [[pattern-catalog#two-phase-contrastive-family]], [[pattern-catalog#the-audit-question]], [[verdict-registry]]
