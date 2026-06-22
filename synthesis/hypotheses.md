@@ -28,3 +28,13 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
   territory. Open crux: can a compliant structure implement a *reversible, gradient-aligned,
   contrastive* update from local quantities (directed aging is coarse and largely one-way)?
   See [[hardware-paths]].
+- **H5 (a co-located contrastive update is read-noise-fragile; a single-read update is not) — from `02`,
+  2026-06-21:** when a co-located rule computes its update as a *difference of two independent physical
+  reads* (free − nudged), read noise in the relaxations is amplified — subtracting two large, nearly-equal
+  noisy reads explodes the relative error — so **co-location and read-noise robustness trade off**. `02`
+  showed this flips the parity-3 verdict (the fully-co-located eqprop rule forecloses ~100× below realistic
+  read noise) while the single-read Manhattan rule stays robust. **Falsifiable predictions:** `01`'s resistor
+  coupled-learning (Δg ∝ (ΔV_free)²−(ΔV_nudged)²) and `05`'s chemical EP should show the **same** fragility;
+  `04`'s single-measurement in-situ adjoint should be **more** robust. Test by sweeping read noise *in the
+  training relaxations* (not just at the final readout). Graduated from
+  [[lessons-ledger#contrastive-update-is-read-noise-fragile]]; see [[lessons-ledger#audit-is-two-axis]].
