@@ -35,9 +35,9 @@ canonical; keystones reproduce ρ=1.0). (2026-06-19): `01` concluded (A PASS · 
   **`audit.py` is now Tier 1** (04 sweep) — upgraded to the **two-axis** recorder (`Audit(gradient_source ×
   write_mechanism)`, open vocab + `is_physical` both-axes PASS gate); `01`'s one-axis `Auditor` is a thin
   adapter over it (one open `RECONCILE`: migrate `01`'s callers vs keep the shim — kept this sweep). **Tier 2
-  provisional** still (flagged `RECONCILE(00-agent)` in-code): `tasks` (reconcile vs self-assembly's
-  two-sided `separation`), `baselines` (merge `02`'s two-ceiling `ceilings.py`). `harness.py` is still a stub
-  (composes the contested Tier 2; promote next sweep).
+  provisional is now down to one:** `baselines` (merge `02`'s `ceilings.py`). `tasks` **graduated** — its
+  two-sided `separation` is confirmed identical to `self-assembly`'s canonical metric (2026-06-21).
+  `harness.py` is still a stub (composes `baselines`, the last reconcile; promote once `ceilings` lands).
 - **Hardware paths** (`synthesis/hardware-paths.md`, new) — a readiness assessment of which
   substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
   for the coupled-learning conductance net; a **3D-printed flow network**) and the

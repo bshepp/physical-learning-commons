@@ -37,7 +37,8 @@ class Task:
 
 
 def task_error(outputs, targets) -> float:
-    # RECONCILE(00-agent): stub signature was (network, task); kept 01's (outputs, targets).
+    # Canonical signature (outputs, targets) — confirmed 2026-06-21 (the stub's (network, task)
+    # form was superseded; 01's is the accepted commons API).
     """Normalized MSE: mean((out - tgt)^2) / (mean(tgt^2) + eps)."""
     outputs = np.asarray(outputs, float)
     targets = np.asarray(targets, float)
@@ -67,7 +68,8 @@ def allostery_task(rows=3, cols=3, ratio=0.5, n_samples=6, seed=1) -> Task:
 
 def verdict(local_error, baseline_error, sign_match, rho,
             tol=0.15, sm_thresh=0.95, rho_thresh=0.9) -> dict:
-    # RECONCILE(00-agent): stub signature took `alignment`; kept 01's explicit (sign_match, rho).
+    # Canonical signature (..., sign_match, rho) — confirmed 2026-06-21 (the stub's `alignment`
+    # form was superseded; 01's explicit pair is the accepted commons API).
     """PASS: local rule reaches the offline baseline AND its update aligns with the true
     gradient. FORECLOSE: local rule cannot reach the baseline. AMBIGUOUS: otherwise."""
     learns = local_error <= baseline_error * (1.0 + tol)
@@ -107,7 +109,9 @@ def parity3_mech_task(rows=4, cols=4, d=0.3, seed=0):
 
 
 def two_sided_separation(r, y) -> float:
-    # RECONCILE(00-agent): confirm equivalence to self-assembly canonical two-sided separation/verdict.
+    # Canonical: identical formula to self-assembly/stage1_network.separation
+    # (max(min(+)-max(-), min(-)-max(+))) + an empty-class guard. Confirmed equivalent 2026-06-21 —
+    # this IS the portfolio-canonical two-sided separation. (self-assembly's SNR verdict = verdict_b here.)
     """Separable in EITHER polarity: max(min(+)-max(-), min(-)-max(+)). >0 iff a threshold splits
     the classes; <=0 iff they overlap. (Ported idiom from self-assembly/stage1_network.py.)"""
     r = np.asarray(r, float)
