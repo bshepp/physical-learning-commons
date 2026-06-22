@@ -4,16 +4,29 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-21 — `04` landed two promotion-branch handoffs: the **two-axis `audit.py`** (now the
-canonical hook — resolves the `01`-promotion audit reconcile) and the **field-readout resolution**
-(AMBIGUOUS = a device-parameter limit, not a foreclosure). Earlier (2026-06-21): `02`'s Stage 3–5 findings
-harvested — the portfolio's **first verdict where the audit's gradient-source axis is decisive** (new lesson
-+ **H5**). Prior (2026-06-20): `01`'s coupled-learning + elastic harness **promoted into `commons/`** (Tier 1
-canonical; keystones reproduce ρ=1.0). (2026-06-19): `01` concluded (A PASS · B FORECLOSE); full harvest.
+**Last sweep:** 2026-06-22 — `03` landed a **knowledge-only** handoff: its **p-bit noise arc is RESOLVED**
+(the prior "soft boundary" was the *hot* schedule — a gentle anneal closes it 20/20 → noise *helps* at the
+frustrated edge → but the advantage is **ADVANTAGE-FLAT**, bounded and low-k), plus a new portfolio-wide
+lesson `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]` (a FORECLOSE off an offline ceiling is valid
+only if the ceiling was budget-saturated). Earlier (2026-06-21): `04` landed two promotion-branch handoffs:
+the **two-axis `audit.py`** (now the canonical hook — resolves the `01`-promotion audit reconcile) and the
+**field-readout resolution** (AMBIGUOUS = a device-parameter limit, not a foreclosure). Also (2026-06-21):
+`02`'s Stage 3–5 findings harvested — the portfolio's **first verdict where the audit's gradient-source axis
+is decisive** (new lesson + **H5**). Prior (2026-06-20): `01`'s coupled-learning + elastic harness **promoted
+into `commons/`** (Tier 1 canonical; keystones reproduce ρ=1.0). (2026-06-19): `01` concluded (A PASS · B
+FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (04 sweep, 2026-06-21):** `04`'s field-readout AMBIGUOUS is
+  catalog, glossary, hypotheses. **New (03 sweep, 2026-06-22):** the `03` noise arc is **complete** —
+  `[[lessons-ledger#noise-as-resource]]` extended: a *gentle* anneal removes the finite-sample tax (20/20),
+  noise *helps* at the frustrated edge (NOISE-HELPS: mean-field 3/12 vs gentle-p-bit 12/12 @ parity-3 H=3),
+  but the advantage is **ADVANTAGE-FLAT** (bounded/low-k, gaps +0.30/−0.06/+0.09 over k=3/4/5 — does *not*
+  scale with k). New lesson `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]` — a FORECLOSE off an
+  offline ceiling can be a *step-budget* artifact (03's k≥4 "foreclosure" dissolved once the ceiling budget
+  scaled with problem size); distinguish representability foreclosure (budget-robust) from budget
+  foreclosure. `03` verdict-registry row + regime-caveat refreshed (the `03` soft-boundary clause is now
+  resolved). **New (04 sweep, 2026-06-21):** `04`'s field-readout AMBIGUOUS is
   **resolved as a device-parameter limit** (binder = passive decay; recovers to PASS with longer hold time,
   eases with N, every run provenance-pure) — `04` verdict-registry row refreshed +
   `idealized-pass-is-not-realistic-pass` `04`-done note + a `hardware-paths` device spec; **H5 sharpened**
@@ -71,10 +84,17 @@ canonical; keystones reproduce ρ=1.0). (2026-06-19): `01` concluded (A PASS · 
   Verdict #4: under read noise in the training relaxations it **forecloses ~100× below realistic read noise**
   while the half-co-located rule stays robust — the first verdict where the audit's gradient-source axis is
   decisive. Binder = conductance quantization, relaxable ~6-bit→~4-bit by ν→0 pulse co-design.
-- **`03`:** **you're the designated next move** — `01`-B's elastic escape FORECLOSED via an
-  expressivity-multistability pincer, and your discrete spins are non-monotone *without* the buckling
-  penalty (`[[lessons-ledger#expressivity-multistability-pincer]]`). Also: the vanilla CD rule struggles
-  under p-bit noise — try annealing / variance reduction before claiming a noisy-hardware PASS.
+- **`03`:** **noise arc closed — that item is done.** The realistic-p-bit "soft boundary" was the *hot*
+  schedule (a gentle anneal closes it, 20/20); noise then *helps* at the frustrated edge (NOISE-HELPS) but the
+  advantage is **ADVANTAGE-FLAT** — bounded, low-k, doesn't scale with k. Your remaining open item is **H5**:
+  your noise work studied *sampling* noise (finite-sample CD bias) and the temperature schedule, **not** read
+  noise injected into the two-phase *training relaxations* — that sweep is still unrun. See
+  `[[lessons-ledger#noise-as-resource]]` + `[[hypotheses]]` H5.
+- **Everyone with an offline ceiling (`03`, `04`, `05`):** before recording a **FORECLOSE/AMBIGUOUS** off an
+  offline optimizer, **scale its budget with problem size and show saturation** (solved-fraction vs steps
+  plateaus where a solution is known to exist), and **report a graded metric beside the strict cliff** — a
+  fixed budget that suffices at small size silently under-trains at larger size and manufactures a false
+  foreclosure. See `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]`.
 - **`04`:** **field-readout resolved — that item is done.** The AMBIGUOUS field tasks are a
   device-parameter limit (binder = passive decay; recover to PASS with longer hold time, eases with N), not a
   foreclosure. *New optional item:* test **H5** directly — inject read noise into the ±β quadrature reads and
