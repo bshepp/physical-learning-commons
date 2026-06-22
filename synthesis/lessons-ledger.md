@@ -108,6 +108,17 @@ the other substrates.
     Textbook "idealized PASS ≠ realistic PASS": `02`'s defaults were non-binding, yet the quantization cliff
     (and, for the *contrastive* rule, training read noise) binds hard — see
     [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
+  - **`04` done (2026-06-21):** swept the field-task non-ideality regime (`sweep.py`: per-factor OAT +
+    leave-one-out + recovery; cross-N {4,6,8} AWS run). Gradient *direction* is perfect on every task
+    (sign≈1 / ρ≈1) yet the field-readout tasks land AMBIGUOUS purely from device non-idealities — the canonical
+    "idealized PASS ≠ realistic PASS." **But the binding non-ideality is identified and the gate is a device
+    spec, not fundamental:** the ideal-vs-nonideal gap is exactly **three knobs** (noise, passive decay,
+    index-headroom); the binder is **passive decay** (`TAU_DECAY`), increasingly so as N grows; honest relief
+    (longer hold time, + headroom at small N) recovers **both** field tasks through the *frozen* thresholds,
+    every run `(optical, physical-medium)`-pure. The relief *relaxes with scale* — N=4 needs joint
+    decay+headroom (m≥4); by N=8 decay-relief-alone (`TAU_DECAY ≳ 1e4`) suffices; headroom-alone never
+    recovers. So the binding regime is a realistic device spec that *eases as the mesh scales*. Caveat: the
+    intensity-readout control (parity2) is near-boundary at larger N (AMBIGUOUS at N=6).
 - **Links:** [[verdict-registry]], [[pattern-catalog#noise-as-resource]]
 
 ---

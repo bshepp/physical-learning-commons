@@ -38,3 +38,11 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
   `04`'s single-measurement in-situ adjoint should be **more** robust. Test by sweeping read noise *in the
   training relaxations* (not just at the final readout). Graduated from
   [[lessons-ledger#contrastive-update-is-read-noise-fragile]]; see [[lessons-ledger#audit-is-two-axis]].
+  - **`04` clarification (2026-06-21):** the "`04`'s single-measurement in-situ adjoint is more robust"
+    prediction is about **Arm 2** (in-situ quadrature adjoint, one measurement). `04`'s *headline* co-located
+    PASS candidate (**Arm 3**) is **itself a two-read contrastive rule** — the medium nets `g_plus`/`g_minus`
+    (the ±β interference reads) via two opposite-coupling `med.step` calls — so H5 predicts **Arm 3** should
+    be the *fragile* one. `04` has **not** yet swept read noise *in the training relaxations* (its existing
+    `NOISE_STD` is write-side index noise, not read noise), so H5's `04` predictions remain **OPEN** — do not
+    mark them confirmed. A clean `04` test of H5 = inject read noise into the ±β quadrature measurements and
+    compare Arm 2 vs Arm 3.

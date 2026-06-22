@@ -22,6 +22,17 @@ when it stresses a regime the sim only idealized.
 | `05` chemical / DNA-SDN | unimplemented | wet lab | (planned) | not ready |
 | seed ionic synapse (ECRAM) | single-synapse PASS (miracle test) | electrochemical device | **purest** dual-role (one variable) | narrow (network forecloses parity) |
 
+**`04` field-readout device spec (2026-06-21).** The "AMBIGUOUS fields" cell is a *device-parameter* limit,
+not a foreclosure (cross-N {4,6,8} sweep). For a built co-located photonic medium the binding non-ideality
+is **passive index decay** (hold time): the field-readout tasks reach offline baseline provided
+`TAU_DECAY ≳ 1e4` (≈ a decade beyond the device default `1e3`), plus extra index headroom at small N
+(`N_MAX ≳ 4·2π`, rest point fixed). The spec **relaxes toward a single hold-time requirement as the mesh
+scales** (by N=8 long-enough hold time alone suffices; headroom matters less). So the printable
+**self-adapting medium** (directed-aging / responsive material — the fluidic/mechanical cousin of the
+photorefractive co-located medium) should be specced primarily for **non-volatility / long retention**, not
+dynamic range — the same "non-volatility is the binder" theme the seed's differential rescue hit. See
+[[verdict-registry]] and `04` `docs/findings/2026-06-19-headroom-recovery-and-scaling.md`.
+
 ## Route A — FPAA for the coupled-learning conductance network
 - **Floating-gate FPAA** (Georgia Tech RASP / SoC-FPAA): floating gates are continuous-time
   programmable analog conductances *and* non-volatile weight storage — a natural home for the
