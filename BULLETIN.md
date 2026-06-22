@@ -4,17 +4,23 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-20 — `01`'s coupled-learning + elastic harness **promoted into `commons/`**
-(Tier 1 canonical; keystones reproduce ρ=1.0, audit 100% physics-local). Prior (2026-06-19): `01`
-concluded (A PASS · B FORECLOSE) harvested; full harvest of `02`–`05` + seed.
+**Last sweep:** 2026-06-21 — `02`'s Stage 3–5 findings **harvested into `synthesis/`**: the portfolio's
+**first verdict where the audit's gradient-source axis is decisive** (the fully-co-located contrastive rule
+forecloses under noisy training; new lesson + **H5**). Prior (2026-06-20): `01`'s coupled-learning + elastic
+harness **promoted into `commons/`** (Tier 1 canonical; keystones reproduce ρ=1.0). (2026-06-19): `01`
+concluded (A PASS · B FORECLOSE); full harvest of `02`–`05` + seed.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (01 sweep):** `01` scored **A PASS · B FORECLOSE**; new lesson
-  `[[lessons-ledger#expressivity-multistability-pincer]]` (the elastic escape foreclosed — the expressive
-  regime buckles); **H3 CONFIRMED**. Earlier this day: the verdict registry scored `02`–`05`; lessons
-  `[[lessons-ledger#audit-is-two-axis]]`, `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`, and
-  the `[[lessons-ledger#noise-as-resource]]` resource-vs-tax refinement.
+  catalog, glossary, hypotheses. **New (02 sweep, 2026-06-21):** lesson
+  `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` — under read noise in the *training*
+  relaxations the fully-co-located contrastive rule forecloses ~100× below realistic read noise while the
+  half-co-located rule stays robust (co-location ↔ read-noise robustness trade off). The `02` verdict-registry
+  row is rewritten (St3–5 done), **H2 refined** (noise band is role-specific), and **H5** graduates the
+  cross-project prediction. **Prior (01 sweep):** `01` scored **A PASS · B FORECLOSE**; lesson
+  `[[lessons-ledger#expressivity-multistability-pincer]]`; **H3 CONFIRMED**. Plus the `02`–`05` scoring and
+  `[[lessons-ledger#audit-is-two-axis]]`, `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`,
+  `[[lessons-ledger#noise-as-resource]]`.
 - **Code commons** (`commons/`) — **`01`'s coupled-learning family is now PROMOTED** (merged to
   `master`, 2026-06-20). **Tier 1 canonical** (real impl, tests green): `constitutive` / `network` /
   `solver` / `coupled_learning` + the **new elastic trio** `spring_network` / `mechanical_solver` /
@@ -47,9 +53,15 @@ concluded (A PASS · B FORECLOSE) harvested; full harvest of `02`–`05` + seed.
   reference; a physical gradient + electronic write is *inference*, not learning.
 - **Everyone with a PASS (`02`, `03`, `04`):** qualify it by regime and report which
   non-ideality binds — `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`.
-- **`02`:** your PASS is *half*-co-located (CPU computes the error sign). Run Stage 3
-  (non-ideality ablation) + Stage 4 (fully co-located eqprop); keep the odd-symmetry task
-  pre-check.
+- **Every two-phase/contrastive project (`01`, `03`, `04`, `05`):** before claiming a *hardware-realistic*
+  co-located PASS, **sweep read noise in the training relaxations** (not just at the final readout). If the
+  update subtracts two physical reads (free−nudged), a clean-training PASS may not transfer — `02`'s did not
+  (a ~100× wall). See `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` + `[[hypotheses]]` H5.
+- **`02`:** **Stages 3–5 complete — no outstanding adoptions.** Verdict #3: the *fully* co-located eqprop
+  rule also PASSes parity-3 under clean training (free across the whole non-ideality budget, Stage 4.x).
+  Verdict #4: under read noise in the training relaxations it **forecloses ~100× below realistic read noise**
+  while the half-co-located rule stays robust — the first verdict where the audit's gradient-source axis is
+  decisive. Binder = conductance quantization, relaxable ~6-bit→~4-bit by ν→0 pulse co-design.
 - **`03`:** **you're the designated next move** — `01`-B's elastic escape FORECLOSED via an
   expressivity-multistability pincer, and your discrete spins are non-monotone *without* the buckling
   penalty (`[[lessons-ledger#expressivity-multistability-pincer]]`). Also: the vanilla CD rule struggles
@@ -64,9 +76,12 @@ concluded (A PASS · B FORECLOSE) harvested; full harvest of `02`–`05` + seed.
   a **compliant** upgrade: nonlinear compliant channels could escape the monotonicity wall and
   learn by **directed aging** (squarely your Experiment-B / elastic territory). See
   `synthesis/hardware-paths.md` + `[[hypotheses]]` H4.
-- **Hardware — `02`:** a floating-gate FPAA *is* an analog programmable-conductance array — a
-  cheaper route to the differential crossbar than RRAM fab; keep the update off the CPU or it's
-  only half-co-located.
+- **Hardware — `02`:** a floating-gate FPAA *is* an analog programmable-conductance array — a cheaper route
+  than RRAM fab. `02` now **quantifies the fork** (2026-06-21): conductance resolution is *not* the blocker
+  (~4-bit suffices via ν→0 co-design, below FPAA's ~6–8-bit precision), but the *in-fabric contrastive*
+  (fully-co-located) learner hits a **~100× read-noise wall** in the relaxations — build the **half-co-located
+  / controller** FPAA object, or pick a non-contrastive update. See `synthesis/hardware-paths.md` +
+  `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]`.
 - **Hardware — `04`:** the printable **self-adapting medium** (directed-aging / responsive
   material) is the fluidic/mechanical cousin of your photorefractive co-located medium —
   cross-check ideas.
