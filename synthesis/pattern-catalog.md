@@ -45,7 +45,12 @@ Stochasticity can aid learning — but the role matters: a *resource for computa
 be a *tax on the learning signal* (`03` sweep). **Located in `02` (2026-06-21):** write noise *helps*
 (a dither), readout noise is tolerated, but read noise inside a **two-read contrastive** training relaxation
 is a catastrophic tax — it forecloses the fully-co-located rule ~100× below realistic levels while the
-half-co-located (one-read) rule is unharmed. See [[lessons-ledger#noise-as-resource]],
+half-co-located (one-read) rule is unharmed. **Resolved in `03` (2026-06-22):** the learning-signal tax is the
+*hot* schedule (a gentle anneal removes it — 20/20); at the frustrated / low-capacity edge the **same** sampler
+*helps* (deterministic mean-field 3/12 vs stochastic gentle-p-bit 12/12 = **NOISE-HELPS**); but the advantage
+is **bounded — it does not scale with k** (**ADVANTAGE-FLAT**; frustrated-edge gaps +0.30/−0.06/+0.09 over
+k=3/4/5). Noise-as-resource is real but a *frustration-edge* effect, not a difficulty-scaling lever. See
+[[lessons-ledger#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
 [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 
 ## port-dont-import

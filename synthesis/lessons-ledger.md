@@ -57,7 +57,33 @@ the other substrates.
   relaxations* of the **contrastive** rule is a *catastrophic tax* — it forecloses the fully-co-located rule
   ~100× below realistic levels, while the half-co-located rule (one read) is unharmed. The tax lives in the
   **two-read contrast**, not in measurement per se. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
-- **Links:** [[pattern-catalog#noise-as-resource]]
+- **Refinement (03 arc complete, 2026-06-22):** the `03` tax is **removable, then flips to a resource, but
+  the resource does not scale.** Three pre-registered follow-ups closed the arc. (1) **The tax was the *hot*
+  schedule, not fundamental** — a *gentle* temperature anneal (T geometric 1.0→0.5, **no** hot start) makes
+  the noisy finite-sample CD rule learn parity-3 reliably (**20/20** seeds at 8/8, GAP-CLOSED), where the
+  vanilla and hot-anneal procedures had stalled. (2) **At the frustrated (capacity-constrained, low-k) edge
+  the tax flips to a genuine resource (NOISE-HELPS):** at parity-3 H=3 a solution provably exists (exact
+  ceiling 12/12) yet the *deterministic* mean-field learner solves only **3/12** while the *stochastic*
+  gentle-p-bit learner solves **12/12** under the **identical** schedule — the sole independent variable is
+  the sampler, so stochasticity itself is the resource. (3) **But the resource is a low-k / frustration-edge
+  effect — it does NOT grow with problem size.** A 9-cell scaling ladder (k∈{3,4,5}×H∈{k,k+2,k+4}, graded
+  mean-accuracy, the offline ceiling made informative at *every* rung — see
+  [[lessons-ledger#foreclosure-can-be-a-budget-artifact]]) found the frustrated-edge advantage
+  **non-monotone**: gap (gentle-pbit − mean_field) = **+0.30 (k=3) / −0.06 (k=4, mean-field *wins*) / +0.09
+  (k=5)** → pre-registered verdict **ADVANTAGE-FLAT**. The decisive (strict all-2ᵏ) advantage is confined to
+  parity-3; at k≥4 neither learner crosses the strict cliff and graded-vs-strict can even disagree in sign.
+  **Net for the portfolio:** noise-as-resource is *real but bounded* — it lives at the frustration edge and
+  is not a lever that strengthens as the task gets harder; don't extrapolate a low-k noise win to high k.
+- **Adaptations (03 arc complete):**
+  - `02 memristive-crossbar` / `05 chemical-reaction-network` — both have a two-phase/contrastive rule with a
+    *schedule*; before reporting a finite-sample noise *tax* as intrinsic, test a **gentle** anneal (it was
+    the hot schedule that bound `03`), and probe a **capacity-constrained** cell where a deterministic solver
+    fails — that is where stochastic sampling can become a resource. But scope the claim to that edge; `03`
+    shows it does not scale with problem size.
+  - general — separate three noise roles, not two: tax-on-the-signal, removable-by-schedule, and
+    resource-at-the-frustrated-edge are distinct regimes of the *same* sampler.
+- **Links:** [[pattern-catalog#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
+  [[verdict-registry]]
 
 ---
 
@@ -257,3 +283,42 @@ the other substrates.
     not transfer.
 - **Links:** [[lessons-ledger#audit-is-two-axis]], [[lessons-ledger#noise-as-resource]],
   [[pattern-catalog#two-phase-contrastive-family]], [[pattern-catalog#the-audit-question]], [[verdict-registry]]
+
+---
+
+## foreclosure-can-be-a-budget-artifact
+
+- **Source:** `03 energy-based-ising` — noise-as-resource ladder (2026-06-20) vs scaling ladder (2026-06-22).
+- **Observed:** `03`'s first parity-k ladder recorded the **k≥4 cells as FORECLOSE** — the offline
+  exact-gradient *ceiling* (run 400 steps) found no parity-encoding `J`, so those cells were marked
+  non-informative and the noise-advantage signal was scoped to parity-3 only. A follow-up diagnostic showed
+  the ceiling solves parity-4 at ~3000 steps and parity-5 at ~9000 — the "foreclosure" was a **step-budget
+  artifact**, not a representability limit. Re-running with `offline_steps(k) = 3000·(k−2)` made the ceiling
+  **informative at every rung** (solved-fraction 0.92–1.00, k=3…5), so the high-k regime was genuinely tested
+  for the first time (and the noise advantage then turned out **not** to scale — see
+  [[lessons-ledger#noise-as-resource]]).
+- **Interpretation:** a FORECLOSE read off an offline/representability ceiling is only valid if the ceiling
+  was **budget-saturated**. A fixed optimizer budget that suffices at small problem size silently
+  *under-trains* at larger size, manufacturing a false foreclosure that looks identical to a real capacity
+  limit. Distinguish **representability foreclosure** (no solution exists — robust to budget; ideally
+  theorem- or sweep-backed, as in [[lessons-ledger#expressivity-multistability-pincer]] where seeds/α/size
+  were swept) from **budget foreclosure** (the optimizer simply didn't get there). The portfolio's
+  "foreclosure is a valid outcome" discipline needs this precondition bolted on: *before* recording
+  FORECLOSE off a ceiling, scale its budget with problem size and confirm it actually solves where a solution
+  is known to exist.
+- **Adaptations:**
+  - every project that records FORECLOSE/AMBIGUOUS from an offline ceiling (`04` field-readout, `05` planned,
+    any `baselines.offline_train` call) — **scale the ceiling's optimization budget with problem size** and
+    show saturation (e.g. solved-fraction vs steps plateaus); a foreclosure under one fixed budget is
+    *provisional*. `01`-B is the contrasting good case — its elastic foreclosure is pincer/theorem-backed and
+    budget-robust, not an artifact.
+  - **report a graded metric beside the strict cliff.** `03` swapped the all-2ᵏ "solved" cliff for **graded
+    mean-accuracy** (with the strict solved-fraction kept beside it as the existence gate) once it saw the
+    cliff was zeroing out real partial-learning signal at k≥4. A pass/fail cliff hides exactly the
+    under-training that a budget artifact produces.
+  - **pre-register the verdict as a frozen function.** `03`'s `classify_*` verdicts (thresholds + grid +
+    budget fixed in the spec *before* the run, committed as code) make "didn't tune to the result" checkable;
+    a reviewer can brute-force the decision function's input space. Reusable discipline for any pre-registered
+    portfolio verdict.
+- **Links:** [[verdict-registry]], [[lessons-ledger#noise-as-resource]],
+  [[lessons-ledger#expressivity-multistability-pincer]], [[pattern-catalog#the-audit-question]]
