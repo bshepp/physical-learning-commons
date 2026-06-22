@@ -19,7 +19,7 @@ different verdicts — the only difference is the write mechanism. A single
 Vocabulary is **open by default** so each substrate supplies its own axis-value
 strings — 04: ``("optical", "physical-medium")``; 02: a physical read + physical
 pulse but a CPU-computed error sign; 01: ``physical`` vs ``cpu``/``electronic``.
-Pass ``gradient_vocab`` / ``write_vocab`` (closed sets) to recover 04-style
+Pass ``gradient_vocab`` / ``write_mechanism_vocab`` (closed sets) to recover 04-style
 typo-protection — e.g. ``Audit(gradient_vocab={"cpu","optical"},
 write_mechanism_vocab={"electronic","physical-medium"})`` reproduces 04's strict
 recorder exactly.

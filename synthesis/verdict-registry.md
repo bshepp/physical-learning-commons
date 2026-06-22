@@ -19,9 +19,10 @@ qualified by the non-ideality regime it holds in).
 *representability*; a physics-native rule finding them is *learning*. The registry
 makes that distinction the portfolio's shared memory.
 
-**Regime caveat (2026-06-19 sweep).** *(Superseded for `02` — see the 2026-06-21 `02` note below: Stage 3
-is done (binder = quantization) and the fully-co-located rule also PASSes under clean training. The
-`03`/`04` clauses still stand.)* Several PASSes hold in the *ideal or mild*
+**Regime caveat (2026-06-19 sweep).** *(Superseded for `02` and `04` — see the dated 2026-06-21 notes below:
+`02`'s Stage 3 is done (binder = quantization) and its fully-co-located rule PASSes under clean training;
+`04`'s field-readout AMBIGUOUS is a device-parameter limit (binder = passive decay), not a foreclosure. The
+`03` clause still stands.)* Several PASSes hold in the *ideal or mild*
 non-ideality regime; the binding non-ideality is often deferred or unresolved — `02`'s
 Stage-3 ablation is unrun, `03` degrades under realistic p-bit noise, `04`'s field-readout
 tasks land AMBIGUOUS. An idealized PASS is not yet a hardware PASS — see
