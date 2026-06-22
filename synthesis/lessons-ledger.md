@@ -19,6 +19,14 @@ the other substrates.
   itself. (Single-rail is theorem-backed; the differential verdict **resolved BOUNDARY** on
   2026-06-19 — the signed rescue is real but pinned to the noise floor by non-volatility —
   which *strengthens* the wall. See [[verdict-registry]].)
+- **Refinement (seed Stage 2b, 2026-06-22):** "monotone task" ≠ "representable" — the wall has a *second*
+  limit that binds different tasks. The Stage-2b representability pre-check found **linearly-separable**
+  monotone tasks (majority) *richly* representable on the passive single-rail net (separation 0.125, SNR
+  **~2000**, even in the 2% non-volatile box), but a monotone-but-**not-linearly-separable** task
+  ((x1∧x2)∨(x3∧x4)) **FORECLOSES at every box width** — the weak read nonlinearity (~1.6%) cannot build the
+  hidden-layer AND-gates it requires. So for *gate-requiring* tasks the binder is **read-nonlinearity
+  strength** (an expressivity wall), distinct from the non-volatility/dynamic-range wall that pinned the
+  parity differential rescue. Widening the weight box does not help an expressivity foreclosure.
 - **Adaptations:**
   - `01 coupled-learning-networks` — flow/resistor is passive → inherits the wall; hence
     Experiment A targets *friendly, representable* tasks, not parity.
@@ -188,7 +196,15 @@ the other substrates.
   + `commons/audit.py`); reuse for any new substrate. The **counterfactual protocol** — settle
   to a common pre-state, then branch free vs nudge — preserves the control even when
   equilibrium erases the free/nudge distinction.
-- **Links:** [[pattern-catalog#the-audit-question]], [[pattern-catalog#two-phase-contrastive-family]]
+- **Refinement (seed Stage 2b, 2026-06-22):** scaling the idiom to a *network* (per-edge emergent Δ vs the
+  IFT loss gradient, sign-match + ρ) is the right generalization — but the single-cell ρ=1.000 is
+  **necessary, not sufficient.** The network version exposed two failure modes the single-cell test cannot:
+  a per-edge **indexing** bug (drives mapped to the wrong edge) and a **polarity-sign** flip (the reduced
+  read is even in the profile polarity). Pair the network alignment metric with a **positive control** (the
+  same rule on a linear net must recover the gradient as β→0) before trusting it. See
+  [[lessons-ledger#network-foreclose-needs-a-positive-control]].
+- **Links:** [[pattern-catalog#the-audit-question]], [[pattern-catalog#two-phase-contrastive-family]],
+  [[lessons-ledger#network-foreclose-needs-a-positive-control]]
 
 ---
 
@@ -322,3 +338,39 @@ the other substrates.
     portfolio verdict.
 - **Links:** [[verdict-registry]], [[lessons-ledger#noise-as-resource]],
   [[lessons-ledger#expressivity-multistability-pincer]], [[pattern-catalog#the-audit-question]]
+
+---
+
+## network-foreclose-needs-a-positive-control
+
+- **Source:** `self-assembly` — phase-2b stage-2b (network-level emergent learnability, 2026-06-22),
+  `docs/superpowers/specs/2026-06-22-phase2b-stage2b-findings.md`.
+- **Observed:** the first network-level alignment spike read the emergent dual-role update vs the loss
+  gradient at **sign-match 0.50 (chance)** — at face value a clean **FORECLOSE**. The **positive control**
+  — EqProp run on a *linear* resistive network, where it is **proven** to recover the gradient as β→0 —
+  **also** gave ρ→0, which is *impossible* if the machinery is correct. Systematic debugging then found
+  **two implementation artifacts**: (1) a per-edge **indexing bug** (the ΔV array was built in
+  `param_edges` *list* order but consumed by *param index*, so for H≥2 every edge's drive was mapped to the
+  wrong edge — the single-cell `miracle2` test was immune, one edge, no ordering); (2) a **±polarity
+  artifact** (the reduced read is *even* in the slow-profile polarity, so the emergent write's sign flips
+  with polarity and a random ±A init sent ~half the edges *uphill*). After both fixes the control passes
+  (cp/β → −∇L, **ρ→+1.0000**) and the emergent rule tracks the gradient **direction** (sign-match 0.90–1.00).
+- **Interpretation:** a network-level FORECLOSE must be validated against a **positive control** — the
+  *same* rule on a network/regime where it is **proven** to work (EqProp on a linear resistor net recovers
+  the gradient as β→0). A convincing alignment-failure is, until that control passes, more likely an
+  implementation artifact in the harness than a property of the substrate. This is the sibling of
+  [[lessons-ledger#foreclosure-can-be-a-budget-artifact]] on the *learning* (not representability) side:
+  both say a FORECLOSE can be an artifact — verify the *measurement apparatus* before trusting the verdict.
+  Corollary: a single-cell who-computes-the-update PASS ([[miracle-test-idiom]]) is **necessary but not
+  sufficient** — indexing/credit-assignment/polarity bugs only manifest in multi-edge networks and sail
+  through the single-cell test.
+- **Adaptations:**
+  - every two-phase / coupled-learning sibling (`01`–`05`) that runs a **network-scale** alignment or
+    foreclosure check — before recording a network FORECLOSE, run the positive control: the same update
+    rule on a linear/known-good network, and confirm `cp/β → ∇L` (sign-match→1, ρ→1) as β→0. A failed
+    control localizes the bug to the harness, not the physics.
+  - when scaling the single-cell `miracle-test-idiom` up to a network, add a **per-edge** alignment metric
+    *and* the linear-net control; do not certify the network off the single-cell number.
+- **Links:** [[lessons-ledger#foreclosure-can-be-a-budget-artifact]], [[lessons-ledger#miracle-test-idiom]],
+  [[lessons-ledger#parity-wall-is-passivity-not-co-location]], [[pattern-catalog#two-phase-contrastive-family]],
+  [[verdict-registry]]
