@@ -6,9 +6,14 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
 - **H1 (gradient alignment transfers):** if `01` confirms the local coupled-learning
   update aligns with the true gradient as β→0, the same β→0 limit should predict
   contrastive-divergence behavior in `03`. Test by comparing alignment curves.
-- **H2 (noise band is substrate-general):** if `self-assembly`'s regularizing noise
-  band reappears in `02` and `03`, "noise-as-resource" is a substrate-general law,
-  not an ionic accident.
+- **H2 (noise band is substrate-general) — REFINED (`02`/`03`, 2026-06-21):** the regularizing band is
+  **role-specific, not universal.** It reappears as a *resource* for **write** noise in `02` (a dither that
+  helps, like the seed's readout noise) and for *computation* in `03` (Boltzmann sampling) — but it does
+  **not** transfer to the *contrastive weight-update signal*: read noise in `02`'s **two-read training
+  relaxations** forecloses the fully-co-located rule (~100× below realistic levels), and finite-sample CD
+  bias taxes `03`. So "noise-as-resource" holds for readout/computation but **inverts to a tax on a two-read
+  contrastive update.** See [[lessons-ledger#noise-as-resource]],
+  [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 - **H3 (the two-phase rule needs a unique equilibrium) — CONFIRMED (01-B, 2026-06-19):** substrates
   with multistability (buckling elastic networks) *do* break the contrastive difference — `01`'s
   Experiment B foreclosed partly via multistability (free/nudged phases lose a shared basin in the

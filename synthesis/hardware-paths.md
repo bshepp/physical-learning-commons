@@ -17,7 +17,7 @@ when it stresses a regime the sim only idealized.
 | `01` flow (Hagen–Poiseuille) | shares `01`-resistor math | 3D-printable scaffold | yes | **earned + novel object** (rare in hardware) |
 | `01`/B compliant / mechanical | Experiment B (in design) | 3D-printable (compliant mechanisms) | yes, via directed aging | **most novel + thesis-pure; speculative** |
 | `03` Ising / oscillator | compute PASS; learning = p-bit noise-tax | cheap bench build (LC / ring-osc / p-bit) | compute only (learning weak) | buildable **compute demo**, not a learning test |
-| `02` memristive crossbar | PASS (half-co-located) | RRAM fab barrier (or FPAA, below) | half (CPU error sign) | hold — or via FPAA |
+| `02` memristive crossbar | PASS half- **and** fully-co-located (clean training); fully-co-located **forecloses under noisy training** (~100× below realistic read noise) | RRAM fab barrier (or FPAA, below) | half (CPU error sign) **or** full (on-array contrast) | **hold** — FPAA fine for the *half*-co-located route; the *in-fabric* learner hits a read-noise wall (below) |
 | `04` photonic MZI | PASS parity2 / AMBIGUOUS fields | photonic-foundry barrier | co-located (medium) | hold (high barrier) |
 | `05` chemical / DNA-SDN | unimplemented | wet lab | (planned) | not ready |
 | seed ionic synapse (ECRAM) | single-synapse PASS (miracle test) | electrochemical device | **purest** dual-role (one variable) | narrow (network forecloses parity) |
@@ -34,6 +34,16 @@ when it stresses a regime the sim only idealized.
   inference pattern).
 - Verify before committing: GT FPAA is research-grade (access + toolchain); floating-gate
   precision (~6–8 bits) and write speed bound how cleanly the β→0 alignment survives.
+- **`02` quantifies the FPAA fork (2026-06-21).** On parity-3: (a) **resolution is forgiving** — the
+  ~6–8-bit floating-gate precision is *more than enough*; ν→0 pulse co-design relaxes the requirement to
+  **~4-bit** (hard floor ~3-bit), so quantization is *not* the FPAA blocker (Stage 3.x). (b) **The fork is
+  decided by read noise on the in-fabric route.** The *controller* (half-co-located) route is read-noise
+  robust, but the *in-fabric contrastive* (fully-co-located, thesis-true) route forecloses at **~100× below
+  realistic read noise** because its update subtracts **two physical relaxations** — so an in-fabric FPAA
+  learner needs a read path ~100× quieter than a typical device during *every* free/nudged settle, not
+  rescuable by nudge strength or read averaging (Stage 5/5.x,
+  [[lessons-ledger#contrastive-update-is-read-noise-fragile]]). Net: the FPAA *half-co-located / inference*
+  object is buildable; the *in-fabric co-located learner* faces a hard read-noise wall on this task.
 
 ## Route B — 3D-printed flow network
 - **Scaffold:** easy — resin SLA/DLP (fine sealed channels) or a macro manifold. Hagen–
