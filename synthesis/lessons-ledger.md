@@ -78,6 +78,11 @@ the other substrates.
 - **Adaptations:**
   - `commons/audit.py` — promote `04`'s two-axis recorder (it generalizes `02`'s
     `error_site`/`increment_site` and `03`'s 3-way provenance) as the canonical hook.
+    - **(2026-06-21) STAGED** on local branch `promote/04-audit` (PROMOTION-04, for the 00-agent to
+      review/merge): two-axis `Audit` (open axis-vocabulary; `is_physical` = the both-axes PASS gate)
+      is now canonical; `01`'s one-axis `Auditor` is kept as a thin adapter over it (Tier-1 callers
+      green). Open curation call (flagged `RECONCILE(00-agent)` in `commons/audit.py`): migrate `01`'s
+      three callers to the two-axis API and retire the adapter, or keep the shim.
   - every project — tag both axes; the headline run asserts physics on both.
   - `02` (2026-06-21) — **the first case where the gradient-source axis is *decisive for a verdict*.** Under
     *clean* training the half- (`off_array_cpu`) and fully- (`on_array_local`) co-located rules are
