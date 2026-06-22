@@ -8,6 +8,14 @@ user, `00` is the portfolio's **meta-project**: it *records, adapts, and synergi
 of `01`–`05` and the `self-assembly` parent line. The substrate-agnostic harness is now **one pillar** of
 that larger charter, not the whole project.
 
+> **Addendum (2026-06-21) — the write boundary evolved.** This design framed `00`↔sibling traffic as
+> "pull model only" (see §11). In practice two authorized writes emerged: (1) `00` maintains each sibling's
+> `CLAUDE.md` "commons" pointer; (2) a sibling contributes *up* via the **promotion-branch handoff** — it
+> stages `promote/<NN>-<topic>` + a root `PROMOTION-<NN>.md` in this repo (local, unpushed, never touching
+> `master`/`BULLETIN.md`) and the `00` agent reviews → merges (`--no-ff`) → advertises → deletes the branch.
+> `01` (coupled-learning harness) and `02` (Stage 3–5 findings) landed this way. The live procedure is in
+> `CLAUDE.md` ("the two hard rules" + "the synergy loop"); this spec is preserved as the original design record.
+
 ---
 
 ## 1. Scope & intent
@@ -233,6 +241,8 @@ Everything already built is reused — re-framed as the code pillar.
 - **Automation-heavy synthesis** — manifest schema each project emits, scanners that auto-generate
   synthesis docs, a cross-link/graph view. Deferred until harvest volume justifies it (Approach C).
 - **`00` writing into sibling repos** — out of scope by design (separate repos; pull model only).
+  *(Superseded 2026-06-21 — see the addendum at the top: the per-sibling `CLAUDE.md` pointer and the
+  sibling→`00` promotion-branch handoff are now authorized. The `00`→sibling-content boundary still holds.)*
 - **Implementing `commons/` modules from scratch in `00`** — deferred to promotion-from-sibling; `00` does
   not race the siblings to implement shared code.
 - **Continuous / scheduled sweeps** — sweeps are human-triggered for now.

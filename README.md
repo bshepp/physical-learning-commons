@@ -20,16 +20,22 @@ This is project `00`. The portfolio's throughline question — asked of every pr
 
 ## The synergy loop (human-triggered sweeps)
 
-1. **Harvest (up)** — `python harvest/harvest.py` scans the co-located siblings for
-   findings docs and candidate modules.
+1. **Harvest (up)** — either `python harvest/harvest.py` scans the co-located siblings
+   for findings docs and candidate modules, **or** a sibling stages a
+   **promotion-branch handoff** (`promote/<NN>-<topic>` + `PROMOTION-<NN>.md`,
+   local/unpushed) that the resident `00` agent reviews → merges (`--no-ff`) →
+   advertises → deletes.
 2. **Curate** — a human + agent decide what is a real lesson or reusable asset;
    lessons go to `synthesis/`, code is generalized into `commons/` with provenance.
 3. **Advertise (down)** — regenerate `BULLETIN.md`.
 4. **Adopt** — each sibling reads the bulletin and *ports* the module or applies the
    lesson.
 
-`00` reads the siblings (they are co-located on disk) but cannot write to them
-(separate repos), so adoption is a pull model.
+**Write boundary.** Advertising-down is a **pull model** — `00` publishes `BULLETIN.md`
+and each sibling ports what's recommended; the one thing `00` writes into a sibling repo
+is its `CLAUDE.md` commons pointer. Contributions flow **up** via the promotion-branch
+handoff above (a sibling stages a `promote/*` branch *in this repo*; the `00` agent
+reviews and merges). `00` never edits a sibling's code or findings.
 
 ## Status
 

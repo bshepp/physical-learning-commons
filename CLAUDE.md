@@ -33,16 +33,29 @@ good weights is *representability*, not *learning*.
    code into the stub, then un-skip its test and fill the provenance/"Ported by"
    table in `commons/README.md`. See that file for the per-module candidate sources.
 
-2. **`00` reads siblings but cannot write to them.** They are separate repos
-   co-located on disk at `../01-*`…`../05-*` and `../../self-assembly`. Advertising
-   is a **pull model**: you update `BULLETIN.md`; the sibling's own agent ports it.
+2. **The commons↔sibling write boundary.** `00` does not edit a sibling's code or
+   findings — **advertising-down is a pull model**: you update `BULLETIN.md` and the
+   sibling's own agent ports it. *The one authorized `00`→sibling write* is the
+   per-sibling `CLAUDE.md` "commons" pointer. In the **up** direction a sibling
+   contributes via the **promotion-branch handoff**: it stages `promote/<NN>-<topic>`
+   + a root `PROMOTION-<NN>.md` *in this repo* (local, unpushed, never touching
+   `master`/`BULLETIN.md`) and you review → merge (`--no-ff`) → advertise → delete the
+   branch. See the synergy loop. (Siblings are separate repos co-located on disk at
+   `../01-*`…`../05-*` and `../../self-assembly`.)
 
 ## The synergy loop (human-triggered sweep)
 
 The core workflow of this repo. Run at sibling milestones, not continuously:
 
-1. **Harvest (up)** — `python harvest/harvest.py` surfaces candidate docs/modules.
-   It makes no judgment.
+1. **Harvest (up)** — two paths. (a) `python harvest/harvest.py` surfaces candidate
+   docs/modules (it makes no judgment); or (b) a sibling stages a **promotion-branch
+   handoff** — `promote/<NN>-<topic>` + `PROMOTION-<NN>.md` in this repo (local,
+   unpushed; it generalizes code into the `commons/` stubs with provenance and/or adds
+   lessons to `synthesis/`, flagging provisional spots `# RECONCILE(00-agent): …`).
+   For (b) you **review** the branch (verify keystones/claims against the sibling's
+   source), fold in curation, **merge `--no-ff`**, push, advertise (step 3), and
+   **delete the branch**. This is how `01` (coupled-learning + elastic harness) and
+   `02` (Stage 3–5 findings) landed.
 2. **Curate** — human + agent decide what is a real lesson (→ `synthesis/`) or a
    reusable asset (→ generalize into `commons/` with provenance).
 3. **Advertise (down)** — regenerate `BULLETIN.md` (what's newly available + who
