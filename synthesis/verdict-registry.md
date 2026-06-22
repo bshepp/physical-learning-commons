@@ -12,7 +12,7 @@ qualified by the non-ideality regime it holds in).
 | 01 coupled-learning-networks | A: allostery + regression · B: parity-3 (elastic) | local rule ≤ baseline AND grad-alignment → true gradient as β→0 | B: signed elastic state can't separate parity / multistability breaks the two-phase rule | **A: PASS** (resistor coupled-learning, 100% physics-local, ρ→1 as β→0). **B: FORECLOSE** (elastic parity-3 — a *pincer*: representability foreclosure in the stable regime + multistability foreclosure in the buckling regime; mechanism sound, substrate can't host parity → escalate to `03`) |
 | 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | **PASS** (St2 *half*-co-located Manhattan: sep 0.126, 10/10, SNR 24.5×; St4 / **V#3** *fully* co-located eqprop also PASS, sep 0.092, clean training). Binder = **conductance quantization** (St3 / V#2); refined: **ν→0 pulse co-design relaxes the wall ~6-bit→~4-bit**, hard placement floor ~3-bit (St3.x). **V#4 / St5 — DIVERGENCE:** under *noisy training* the fully-co-located rule **FORECLOSES** ~100× below realistic read noise (the contrastive *two-read* update is read-noise-fragile); the half-co-located rule stays robust — first case where the audit's gradient-source axis flips the verdict |
 | 03 energy-based-ising | parity-3 | relaxation solves parity AND a physical rule learns couplings | computes (hand-set J) but no physical rule learns them | **PASS** (mean-field, fully physics-local CD: 8/8, matches offline, 100% physics-local). Realistic **p-bit noise = soft boundary** (vanilla rule unreliable) |
-| 04 photonic-mzi-mesh | unitary-fit / regression / parity2 | in-situ/medium-driven rule trains; update on-chip-realizable | computes well but training needs CPU gradients | **PASS** (parity2, co-located medium) · **AMBIGUOUS** (field-readout tasks) · in-situ-adjoint arm = **BOUNDARY** (inference, not learner) |
+| 04 photonic-mzi-mesh | unitary-fit / regression / parity2 | in-situ/medium-driven rule trains; update on-chip-realizable | computes well but training needs CPU gradients | **PASS** (parity2, co-located medium) · **AMBIGUOUS** (field-readout tasks) · in-situ-adjoint arm = **BOUNDARY** (inference, not learner). **(2026-06-21 refinement, cross-N {4,6,8} AWS sweep):** the field-readout AMBIGUOUS is a **device-parameter limit, not fundamental** — the binding non-ideality is **passive decay** (`TAU_DECAY`), increasingly so as N grows; an honest relief (longer hold time, + index headroom at small N) recovers both field tasks to PASS through the *frozen* `verdict.classify`, every run `(optical, physical-medium)`-pure. By N=8 *decay relief alone* (`TAU_DECAY ≳ 1e4`) suffices. parity2's PASS is **near-boundary** at larger N (AMBIGUOUS at N=6). See [[lessons-ledger#idealized-pass-is-not-realistic-pass]] |
 | 05 chemical-reaction-network | parity-3 / friendlier | CRN dynamics compute AND a chemical rule adapts rates | computes (hand-set rates) but no chemical rule learns / unreachable dynamics | **design-only** (full 12-task TDD plan, 0 code; plan/spec need re-sync) |
 
 **The recurring distinction:** an offline optimizer finding good weights is
@@ -28,6 +28,19 @@ tasks land AMBIGUOUS. An idealized PASS is not yet a hardware PASS — see
 [[lessons-ledger#idealized-pass-is-not-realistic-pass]]. And `02`'s PASS is only *half*
 co-located (the CPU still computes the error sign) — see
 [[lessons-ledger#audit-is-two-axis]].
+
+**`04` field-readout refined (2026-06-21).** *(Supersedes the "`04`'s field-readout tasks land AMBIGUOUS"
+clause above as an *open* item.)* `04` ran the field-task non-ideality sweep (`sweep.py`: per-factor OAT +
+leave-one-out + recovery, then a cross-N {4,6,8} AWS run). The field-readout AMBIGUOUS is **resolved as a
+device-parameter limit, not a foreclosure**: the bundle's ideal-vs-nonideal gap is exactly **three knobs**
+(noise, passive decay, index-headroom), the **binding** one is passive decay and *increasingly so as N
+grows*, and a physically honest relief recovers both field tasks (re-classified through the frozen
+thresholds, every run `(optical, physical-medium)`-pure). The recovery requirement *relaxes with scale*:
+N=4 needs **joint** decay+headroom relief (m≥4; decay→∞ alone still fails); by N=8 **decay relief alone**
+(`TAU_DECAY ≳ 1e4`, ~a decade past device) recovers both. Index-headroom relief *alone* never recovers.
+Caveat: the intensity-readout control (parity2) is near-boundary at larger N (AMBIGUOUS at N=6). Source: `04`
+@ `75d2748`, `docs/findings/2026-06-19-headroom-recovery-and-scaling.md` (+ precursor
+`2026-06-19-nonideality-sensitivity.md`).
 
 **The seed anchor.** `self-assembly` (the parent line) is the one node with a concluded
 result: it established *why* every escape project exists — the parity wall is a property
