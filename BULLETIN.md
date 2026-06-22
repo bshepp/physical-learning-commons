@@ -4,15 +4,21 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-21 — `02`'s Stage 3–5 findings **harvested into `synthesis/`**: the portfolio's
-**first verdict where the audit's gradient-source axis is decisive** (the fully-co-located contrastive rule
-forecloses under noisy training; new lesson + **H5**). Prior (2026-06-20): `01`'s coupled-learning + elastic
-harness **promoted into `commons/`** (Tier 1 canonical; keystones reproduce ρ=1.0). (2026-06-19): `01`
-concluded (A PASS · B FORECLOSE); full harvest of `02`–`05` + seed.
+**Last sweep:** 2026-06-21 — `04` landed two promotion-branch handoffs: the **two-axis `audit.py`** (now the
+canonical hook — resolves the `01`-promotion audit reconcile) and the **field-readout resolution**
+(AMBIGUOUS = a device-parameter limit, not a foreclosure). Earlier (2026-06-21): `02`'s Stage 3–5 findings
+harvested — the portfolio's **first verdict where the audit's gradient-source axis is decisive** (new lesson
++ **H5**). Prior (2026-06-20): `01`'s coupled-learning + elastic harness **promoted into `commons/`** (Tier 1
+canonical; keystones reproduce ρ=1.0). (2026-06-19): `01` concluded (A PASS · B FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (02 sweep, 2026-06-21):** lesson
+  catalog, glossary, hypotheses. **New (04 sweep, 2026-06-21):** `04`'s field-readout AMBIGUOUS is
+  **resolved as a device-parameter limit** (binder = passive decay; recovers to PASS with longer hold time,
+  eases with N, every run provenance-pure) — `04` verdict-registry row refreshed +
+  `idealized-pass-is-not-realistic-pass` `04`-done note + a `hardware-paths` device spec; **H5 sharpened**
+  (04's headline Arm 3 is *itself* two-read contrastive → predicted fragile; its H5 predictions stay OPEN
+  pending a read-noise sweep). **New (02 sweep, 2026-06-21):** lesson
   `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` — under read noise in the *training*
   relaxations the fully-co-located contrastive rule forecloses ~100× below realistic read noise while the
   half-co-located rule stays robust (co-location ↔ read-noise robustness trade off). The `02` verdict-registry
@@ -26,10 +32,12 @@ concluded (A PASS · B FORECLOSE); full harvest of `02`–`05` + seed.
   `solver` / `coupled_learning` + the **new elastic trio** `spring_network` / `mechanical_solver` /
   `mechanical_learning`; both keystones reproduce (scalar ρ=0.999997, mechanical ρ=1.0000, sign-match
   1.0 at β=0.002), audit 100% physics-local, and `edge_energy_grad` closes the non-unit ∂g/∂w trap.
-  **Tier 2 provisional** (promoted only to make the keystone testable; flagged `RECONCILE(00-agent)`
-  in-code): `tasks` (reconcile vs self-assembly's two-sided `separation`), `baselines` (merge `02`'s
-  two-ceiling `ceilings.py`), `audit` (one-axis → upgrade to `04`'s two-axis). `harness.py` is still a
-  stub (composes the contested Tier 2; promote next sweep).
+  **`audit.py` is now Tier 1** (04 sweep) — upgraded to the **two-axis** recorder (`Audit(gradient_source ×
+  write_mechanism)`, open vocab + `is_physical` both-axes PASS gate); `01`'s one-axis `Auditor` is a thin
+  adapter over it (one open `RECONCILE`: migrate `01`'s callers vs keep the shim — kept this sweep). **Tier 2
+  provisional** still (flagged `RECONCILE(00-agent)` in-code): `tasks` (reconcile vs self-assembly's
+  two-sided `separation`), `baselines` (merge `02`'s two-ceiling `ceilings.py`). `harness.py` is still a stub
+  (composes the contested Tier 2; promote next sweep).
 - **Hardware paths** (`synthesis/hardware-paths.md`, new) — a readiness assessment of which
   substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
   for the coupled-learning conductance net; a **3D-printed flow network**) and the
@@ -49,8 +57,9 @@ concluded (A PASS · B FORECLOSE); full harvest of `02`–`05` + seed.
 
 ## Recommended adoptions
 - **Everyone:** record the audit on **two axes** — *(gradient source) × (write
-  mechanism)* — per `[[lessons-ledger#audit-is-two-axis]]`. `04`'s `audit.py` is the
-  reference; a physical gradient + electronic write is *inference*, not learning.
+  mechanism)* — per `[[lessons-ledger#audit-is-two-axis]]`. The **canonical two-axis recorder now lives in
+  `commons/audit.py`** (`Audit` + `is_physical`); port it from there. A physical gradient + electronic write
+  is *inference*, not learning.
 - **Everyone with a PASS (`02`, `03`, `04`):** qualify it by regime and report which
   non-ideality binds — `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`.
 - **Every two-phase/contrastive project (`01`, `03`, `04`, `05`):** before claiming a *hardware-realistic*
@@ -66,8 +75,11 @@ concluded (A PASS · B FORECLOSE); full harvest of `02`–`05` + seed.
   expressivity-multistability pincer, and your discrete spins are non-monotone *without* the buckling
   penalty (`[[lessons-ledger#expressivity-multistability-pincer]]`). Also: the vanilla CD rule struggles
   under p-bit noise — try annealing / variance reduction before claiming a noisy-hardware PASS.
-- **`04`:** run the built-but-unused field-PDE backend + the β-sweep; resolve the
-  AMBIGUOUS field-readout tasks.
+- **`04`:** **field-readout resolved — that item is done.** The AMBIGUOUS field tasks are a
+  device-parameter limit (binder = passive decay; recover to PASS with longer hold time, eases with N), not a
+  foreclosure. *New optional item:* test **H5** directly — inject read noise into the ±β quadrature reads and
+  compare Arm 2 (single-read in-situ adjoint) vs Arm 3 (two-read contrastive medium); 04's H5 predictions are
+  **OPEN**. See `[[hypotheses]]` H5.
 - **`05`:** unimplemented — re-sync plan↔spec, then execute Milestone 0 (representability
   gate) first.
 - **Hardware — `01` (flow + elastic):** two leads earned by your Experiment-A PASS — a
@@ -82,14 +94,14 @@ concluded (A PASS · B FORECLOSE); full harvest of `02`–`05` + seed.
   (fully-co-located) learner hits a **~100× read-noise wall** in the relaxations — build the **half-co-located
   / controller** FPAA object, or pick a non-contrastive update. See `synthesis/hardware-paths.md` +
   `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]`.
-- **Hardware — `04`:** the printable **self-adapting medium** (directed-aging / responsive
-  material) is the fluidic/mechanical cousin of your photorefractive co-located medium —
-  cross-check ideas.
-- **Code to _port_:** the **coupled-learning + elastic harness is now in `commons/`** (Tier 1) —
-  siblings can port `constitutive`/`network`/`solver`/`coupled_learning` (+ the elastic trio
-  `spring_network`/`mechanical_solver`/`mechanical_learning`) from `commons/` on `master` instead of
-  from `01` directly. The Tier-2 `tasks`/`baselines`/`audit` are portable but **provisional** — read
-  the `RECONCILE(00-agent)` markers before adopting.
+- **Hardware — `04`:** the printable **self-adapting medium** (directed-aging / responsive material) is the
+  fluidic/mechanical cousin of your photorefractive co-located medium. **Spec it for non-volatility / long
+  retention first** (hold time is the binder — `TAU_DECAY ≳ 1e4`), not dynamic range; the requirement *eases
+  as the mesh scales*. See `synthesis/hardware-paths.md`.
+- **Code to _port_:** the **coupled-learning + elastic harness** (Tier 1: `constitutive`/`network`/`solver`/
+  `coupled_learning` + the elastic trio) and the **two-axis `audit.py`** (Tier 1, canonical) are in
+  `commons/` on `master` — port from there, not from `01`/`04` directly. The Tier-2 `tasks`/`baselines`
+  remain **provisional** — read the `RECONCILE(00-agent)` markers before adopting.
 
 ## How to wire your repo into the bulletin (one-time, per sibling)
 Paste this pointer into your project's `README.md` or session-start notes:
