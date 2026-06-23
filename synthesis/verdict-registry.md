@@ -8,7 +8,7 @@ qualified by the non-ideality regime it holds in).
 
 | Project | Task | PASS condition | BOUNDARY / FORECLOSE condition | Status |
 |---|---|---|---|---|
-| **seed · self-assembly** (co-located ionic) | parity-3 (dual-role ionic net) | a passive dual-role network learns parity-3 | passive monotone single-rail forecloses (maximum-principle *theorem*); signed/differential rescue sat at a cusp, 6× dynamic range inert | **FORECLOSE** single-rail (theorem) · differential **BOUNDARY** (12,960-pt sweep: best feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility) |
+| **seed · self-assembly** (co-located ionic) | parity-3 (dual-role ionic net) | a passive dual-role network learns parity-3 | passive monotone single-rail forecloses (maximum-principle *theorem*); signed/differential rescue sat at a cusp, 6× dynamic range inert | **FORECLOSE** single-rail (theorem) · differential **BOUNDARY** (12,960-pt sweep: best feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility) · **+ Stage 2b** network *learnability*: alignment **DEMONSTRATED** (the emergent rule tracks ∇L at *network* scale; two artifacts faked a foreclosure), convergence **DEFERRED** — see the 2026-06-22 note |
 | 01 coupled-learning-networks | A: allostery + regression · B: parity-3 (elastic) | local rule ≤ baseline AND grad-alignment → true gradient as β→0 | B: signed elastic state can't separate parity / multistability breaks the two-phase rule | **A: PASS** (resistor coupled-learning, 100% physics-local, ρ→1 as β→0). **B: FORECLOSE** (elastic parity-3 — a *pincer*: representability foreclosure in the stable regime + multistability foreclosure in the buckling regime; mechanism sound, substrate can't host parity → escalate to `03`) |
 | 02 memristive-crossbar | parity-3 | differential crossbar + in-situ rule learns above device floor | only with unrealizable device range/linearity | **PASS** (St2 *half*-co-located Manhattan: sep 0.126, 10/10, SNR 24.5×; St4 / **V#3** *fully* co-located eqprop also PASS, sep 0.092, clean training). Binder = **conductance quantization** (St3 / V#2); refined: **ν→0 pulse co-design relaxes the wall ~6-bit→~4-bit**, hard placement floor ~3-bit (St3.x). **V#4 / St5 — DIVERGENCE:** under *noisy training* the fully-co-located rule **FORECLOSES** ~100× below realistic read noise (the contrastive *two-read* update is read-noise-fragile); the half-co-located rule stays robust — first case where the audit's gradient-source axis flips the verdict |
 | 03 energy-based-ising | parity-3 | relaxation solves parity AND a physical rule learns couplings | computes (hand-set J) but no physical rule learns them | **PASS** (mean-field, fully physics-local CD: 8/8, matches offline, 100% physics-local). **p-bit noise arc RESOLVED (2026-06-22):** the prior "soft boundary" was the *hot* schedule — a **gentle** anneal closes it (**20/20**); at the **frustrated edge** noise *helps* (mean-field 3/12 vs gentle-p-bit 12/12 @ parity-3 H=3 = **NOISE-HELPS**); but the advantage is **ADVANTAGE-FLAT** — it does **not** grow with k (edge gaps +0.30/−0.06/+0.09 over k=3/4/5; at k=4 mean-field wins). Every learner run 100% physics-local. See [[lessons-ledger#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]] |
@@ -58,6 +58,22 @@ SNR 1.39 < k=3) and larger separations are volatile-only; the binding constraint
 **non-volatility / dynamic range**. The seed's reusable assets are now merged to **`main`**
 (no longer on the `phase2b-stage2a` branch). See `self-assembly/stage2_sweep_summary.json`
 and `docs/PORTFOLIO_SEED_MANIFEST.md` §3.
+
+**Seed Stage 2b — network *learnability* (interim, 2026-06-22).** The seed line turned from parity-3
+*representability* (resolved Stage 2a) to network-level *learnability*: **does the emergent physics update
+track the loss gradient at the _network_ level?** (Phase 2a showed it for one cell, ρ=1.000.)
+**DEMONSTRATED** — the EqProp contrastive signal tracks ∇L to **ρ→+1.0000** (a *linear-net positive
+control*) and the emergent `relax2` rule tracks the gradient **direction** (sign-match **0.90–1.00**,
+positive-polarity weights). The headline is methodological: the first spike read as a **FORECLOSE**, but
+the *positive control* (EqProp on a network where it is *proven*) **also failed** — exposing **two
+implementation artifacts** (a per-edge indexing bug; a ±polarity artifact). The foreclosure was fake,
+twice; see [[lessons-ledger#network-foreclose-needs-a-positive-control]]. Magnitude alignment stayed weak
+and **end-to-end convergence is DEFERRED**: a representability pre-check found majority *richly*
+representable (SNR ~2000) but a gate-requiring monotone task **FORECLOSE at every box width** — an
+*expressivity* wall (read-nonlinearity ~1.6%), distinct from dynamic range
+([[lessons-ledger#parity-wall-is-passivity-not-co-location]] refinement); and the weight step needs a tiny
+`lr` + an `n_s` positivity constraint. Verdict held **interim**. Source: `self-assembly` @ `9f9e06c`
+(branch `phase2b-stage2b`), `docs/superpowers/specs/2026-06-22-phase2b-stage2b-findings.md`.
 
 **The wall is deeper than passivity (01-B, 2026-06-19).** `01`'s Experiment B took the
 signed/non-monotone **elastic** escape — and it **FORECLOSED**, via a *pincer*: the stable regime can't

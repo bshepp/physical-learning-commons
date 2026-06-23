@@ -25,6 +25,12 @@ enforce *physical subtraction* — the free−nudged contrast is netted by the p
 formed on the CPU. `01` confirms the rule **equals the true gradient** as β→0 on *both* a linear resistor
 (Exp A) and a **nonlinear elastic** substrate (Exp B) — the equilibrium-propagation limit holds across
 media, independent of whether the task is learnable there.
+**Network-scale + the positive-control discipline (seed Stage 2b, 2026-06-22):** the seed's dual-role ionic
+rule confirms the EqProp limit at *network* scale too — the contrastive signal tracks ∇L to **ρ→+1.0000**
+on a *linear-net positive control*, and the emergent `relax2` rule tracks its direction (sign-match
+0.90–1.00). The scaling showed a single-cell ρ=1.000 is **necessary, not sufficient**: a network alignment
+FORECLOSE must be checked against that positive control (the same rule on a linear net) — two harness bugs
+faked a foreclosure until the control exposed them. See [[lessons-ledger#network-foreclose-needs-a-positive-control]].
 
 ## maximum-principle-wall
 Passive, monotone substrates obey a maximum principle → output monotone in every
@@ -39,6 +45,10 @@ training. Every escape project that ran (`02`/`03`/`04`) cleared representabilit
 clear the wall — an expressivity-vs-multistability **pincer** (the expressive regime buckles; the stable
 regime can't represent parity). Signed state alone is insufficient; the escape must be non-monotone
 *without* a multistability penalty (→ `03` spins). See [[lessons-ledger#expressivity-multistability-pincer]].
+**Seed refinement (Stage 2b, 2026-06-22):** even a *monotone* task is not automatically representable —
+linearly-separable ones are (majority, SNR ~2000) but *gate-requiring* (not-linearly-separable) monotone
+tasks foreclose on **read-nonlinearity strength** (an expressivity limit distinct from the dynamic-range
+wall; widening the weight box doesn't help). See [[lessons-ledger#parity-wall-is-passivity-not-co-location]].
 
 ## noise-as-resource
 Stochasticity can aid learning — but the role matters: a *resource for computation* can
