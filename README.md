@@ -39,14 +39,20 @@ reviews and merges). `00` never edits a sibling's code or findings.
 
 ## Status
 
-Portfolio bootstrapping. `synthesis/` is seeded; `commons/` modules are interface
-stubs awaiting the first promotion; `harvest/` is functional.
+Active. Six promotion sweeps have landed — most `commons/` modules are now **Tier 1
+canonical** (filled from siblings): `constitutive` / `network` / `solver` /
+`coupled_learning` / `tasks` / `audit` (two-axis), the elastic trio (`spring_network` /
+`mechanical_solver` / `mechanical_learning`), and `energy.py` — the first **gradient-flow**
+substrate (from `05`). Remaining: `baselines` is Tier 2 (one open reconcile — merge `02`'s
+two-ceiling `ceilings.py`), and `harness` is still a stub. Every sibling now has a result
+(`self-assembly` BOUNDARY + Stage-2b interim; `01` A-PASS/B-FORECLOSE; `02`/`03`/`04`/`05`
+PASS). See `BULLETIN.md` for the per-sibling scoreboard and what's newly available.
 
 ## Running
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q        # harvest tests pass; commons tests skip (awaiting promotion)
+python -m pytest -q        # 84 passed, 1 skipped (only `harness` skips — it's the last stub)
 python harvest/harvest.py  # run a harvest sweep (prints a table + writes JSON)
 ```
 

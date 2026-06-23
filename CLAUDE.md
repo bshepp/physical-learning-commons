@@ -54,8 +54,11 @@ The core workflow of this repo. Run at sibling milestones, not continuously:
    lessons to `synthesis/`, flagging provisional spots `# RECONCILE(00-agent): …`).
    For (b) you **review** the branch (verify keystones/claims against the sibling's
    source), fold in curation, **merge `--no-ff`**, push, advertise (step 3), and
-   **delete the branch**. This is how `01` (coupled-learning + elastic harness) and
-   `02` (Stage 3–5 findings) landed.
+   **delete the branch**. This is how every promotion has landed so far: `01`
+   (coupled-learning + elastic harness), `02` (Stage 3–5 findings), `04` (two-axis
+   `audit.py` + field-readout resolution), `03` (noise-arc resolution), `self-assembly`
+   (Stage-2b network learnability + positive-control lesson), and `05` (the energy-based
+   chemical substrate `commons/energy.py` — the first gradient-flow substrate).
 2. **Curate** — human + agent decide what is a real lesson (→ `synthesis/`) or a
    reusable asset (→ generalize into `commons/` with provenance).
 3. **Advertise (down)** — regenerate `BULLETIN.md` (what's newly available + who
@@ -66,7 +69,7 @@ The core workflow of this repo. Run at sibling milestones, not continuously:
 
 ```bash
 pip install -r requirements.txt           # numpy, scipy, pytest
-python -m pytest -q                        # harvest tests pass; commons tests skip (by design)
+python -m pytest -q                        # 84 passed, 1 skipped (only `harness` still skips — the last stub)
 python -m pytest harvest/tests/test_harvest.py::test_name   # single test
 python harvest/harvest.py                  # run a sweep's harvest step → table + harvest_results.json
 ```

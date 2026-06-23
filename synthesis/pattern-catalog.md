@@ -13,6 +13,11 @@ not co-located learning. See [[lessons-ledger#audit-is-two-axis]].
 under realistic *training* read noise `02`'s fully-co-located (on-array contrast) rule **FORECLOSES** while
 the half-co-located (off-array gradient sign) rule **PASSes** the same task; co-location and read-noise
 robustness trade off. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
+**A third thing to certify (`05`, 2026-06-22):** audit-purity is *necessary, not sufficient* for gradient
+*correctness*. A 100%-physics-local update on a **non-gradient-flow** substrate (a *driven* / non-variational
+steady state) can be perfectly audit-pure yet point the wrong way (`05`'s driven net: ρ=−0.076 vs the energy
+net's ρ=1.000). Beyond *(error-source) × (write-mechanism)*, ask: **do the dynamics descend a Lyapunov
+function?** See [[lessons-ledger#gradient-flow-is-the-ep-license]].
 
 ## two-phase-contrastive-family
 One family underlies the learning rules: clamp/observe a free state, perturb toward
