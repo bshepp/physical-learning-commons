@@ -4,11 +4,16 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-22 — `03` landed a **knowledge-only** handoff: its **p-bit noise arc is RESOLVED**
-(the prior "soft boundary" was the *hot* schedule — a gentle anneal closes it 20/20 → noise *helps* at the
-frustrated edge → but the advantage is **ADVANTAGE-FLAT**, bounded and low-k), plus a new portfolio-wide
-lesson `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]` (a FORECLOSE off an offline ceiling is valid
-only if the ceiling was budget-saturated). Earlier (2026-06-21): `04` landed two promotion-branch handoffs:
+**Last sweep:** 2026-06-22 — the **seed** (`self-assembly`) landed a **knowledge-only** handoff: it opened
+**Stage 2b (network *learnability*)** and reached an **interim** result — the emergent physics update
+**tracks the loss gradient at network scale** (alignment DEMONSTRATED), *after* a positive control caught
+two harness bugs that had faked a FORECLOSE; convergence DEFERRED. New portfolio-wide lesson
+`[[lessons-ledger#network-foreclose-needs-a-positive-control]]` (the *learning*-side twin of
+`foreclosure-can-be-a-budget-artifact`). Also 2026-06-22: `03` landed a **knowledge-only** handoff — its
+**p-bit noise arc is RESOLVED** (the prior "soft boundary" was the *hot* schedule — a gentle anneal closes it
+20/20 → noise *helps* at the frustrated edge → but the advantage is **ADVANTAGE-FLAT**, bounded and low-k),
+plus the lesson `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]` (a FORECLOSE off an offline ceiling
+is valid only if the ceiling was budget-saturated). Earlier (2026-06-21): `04` landed two promotion-branch handoffs:
 the **two-axis `audit.py`** (now the canonical hook — resolves the `01`-promotion audit reconcile) and the
 **field-readout resolution** (AMBIGUOUS = a device-parameter limit, not a foreclosure). Also (2026-06-21):
 `02`'s Stage 3–5 findings harvested — the portfolio's **first verdict where the audit's gradient-source axis
@@ -18,7 +23,15 @@ FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (03 sweep, 2026-06-22):** the `03` noise arc is **complete** —
+  catalog, glossary, hypotheses. **New (seed sweep, 2026-06-22):** new lesson
+  `[[lessons-ledger#network-foreclose-needs-a-positive-control]]` — a *network*-level alignment FORECLOSE
+  must be validated against a **positive control** (the same rule on a linear net, which must recover the
+  gradient as β→0); the seed's first spike read FORECLOSE at sign-match 0.50 but the control failed too,
+  exposing two harness bugs (a per-edge indexing bug + a ±polarity artifact). A single-cell ρ≈1 is
+  **necessary, not sufficient**. Also `[[lessons-ledger#parity-wall-is-passivity-not-co-location]]` refined:
+  *monotone ≠ representable* — gate-requiring (not-linearly-separable) monotone tasks foreclose on
+  **read-nonlinearity strength** (an expressivity wall distinct from dynamic range); the seed row carries a
+  Stage-2b interim note. **New (03 sweep, 2026-06-22):** the `03` noise arc is **complete** —
   `[[lessons-ledger#noise-as-resource]]` extended: a *gentle* anneal removes the finite-sample tax (20/20),
   noise *helps* at the frustrated edge (NOISE-HELPS: mean-field 3/12 vs gentle-p-bit 12/12 @ parity-3 H=3),
   but the advantage is **ADVANTAGE-FLAT** (bounded/low-k, gaps +0.30/−0.06/+0.09 over k=3/4/5 — does *not*
@@ -58,15 +71,24 @@ FORECLOSE); full harvest.
   *printable* monotonicity-wall escape that could learn by **directed aging**. New hypothesis
   `[[hypotheses]]` H4.
 
-## Seed status (self-assembly) — verdict RESOLVED
-- The Stage-2a *differential* parity verdict **landed: BOUNDARY** (2026-06-19, 12,960-point
-  sweep). Single-rail is theorem-FORECLOSE; the differential rescue is real but useless (best
-  feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility / dynamic
-  range). **The premise is strengthened, not retracted** — every escape project (signed /
-  non-monotone / energy-based) is well-motivated.
+## Seed status (self-assembly) — Stage 2a RESOLVED · Stage 2b interim
+- **Stage 2a (representability) — RESOLVED.** The *differential* parity verdict **landed: BOUNDARY**
+  (2026-06-19, 12,960-point sweep). Single-rail is theorem-FORECLOSE; the differential rescue is real but
+  useless (best feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility / dynamic
+  range). **The premise is strengthened, not retracted** — every escape project (signed / non-monotone /
+  energy-based) is well-motivated.
+- **Stage 2b (network *learnability*) — INTERIM (2026-06-22).** Does the emergent physics update track the
+  loss gradient at the *network* level (Phase 2a showed it for one cell)? **Alignment DEMONSTRATED** — the
+  EqProp contrastive signal tracks ∇L to ρ→+1.0000 (linear-net positive control), the emergent `relax2` rule
+  tracks the gradient *direction* (sign-match 0.90–1.00). The headline is methodological: the first spike
+  read FORECLOSE, but the positive control failed too — exposing two harness bugs (see
+  `[[lessons-ledger#network-foreclose-needs-a-positive-control]]`). **Convergence DEFERRED** — magnitude ρ
+  stays weak (below the ρ≥0.8 bar), and a gate-requiring task is unrepresentable (expressivity, not dynamic
+  range; majority is solved at init). Verdict held **interim**, premise further strengthened.
 - Reusable assets (`stage2_solver`, `stage1_network`, `eqprop_core`, `stage2_grad`,
-  `stage2_diff_net`, `device_ablation`, `npp_cell2`) are now merged to **`main`** — port
-  against `main`, not the old `phase2b-stage2a` branch.
+  `stage2_diff_net`, `device_ablation`, `npp_cell2`) are merged to **`main`** — port
+  against `main`. The Stage-2b `relax2` Jacobian + `stage2b_net` are **mid-investigation** (live on the
+  `phase2b-stage2b` branch, not yet promotion candidates).
 
 ## Recommended adoptions
 - **Everyone:** record the audit on **two axes** — *(gradient source) × (write
@@ -79,6 +101,12 @@ FORECLOSE); full harvest.
   co-located PASS, **sweep read noise in the training relaxations** (not just at the final readout). If the
   update subtracts two physical reads (free−nudged), a clean-training PASS may not transfer — `02`'s did not
   (a ~100× wall). See `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` + `[[hypotheses]]` H5.
+- **Everyone with a network alignment check (`02`, `04`, future `01`/`03`/`05`):** before recording a
+  *network*-level alignment FORECLOSE, run a **positive control** — the same update rule on a linear/known-good
+  net — and confirm `cp/β → ∇L` (sign-match→1, ρ→1) as β→0. A single-cell ρ≈1 does **not** certify the
+  network: indexing / credit-assignment / polarity bugs only manifest at multi-edge scale (the seed found
+  two). A failed control localizes the bug to the harness, not the physics. See
+  `[[lessons-ledger#network-foreclose-needs-a-positive-control]]`.
 - **`02`:** **Stages 3–5 complete — no outstanding adoptions.** Verdict #3: the *fully* co-located eqprop
   rule also PASSes parity-3 under clean training (free across the whole non-ideality budget, Stage 4.x).
   Verdict #4: under read noise in the training relaxations it **forecloses ~100× below realistic read noise**
