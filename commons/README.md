@@ -17,6 +17,14 @@ are skipped. The stubs define the interface contract that promotions fill in.
 > suggested `BULLETIN.md` delta. The resident 00 agent reviews this branch and merges — the branch does
 > not push, does not touch `master` or `BULLETIN.md`.
 
+> **⚠ PROMOTION IN REVIEW (branch `promote/05-energy-substrate`, local — not on `master`).**
+> `05` promotes a **NEW** `energy.py` substrate module (energy-based chemical net / replicator gradient
+> flow) — the first **gradient-flow** substrate in the commons, with its stiff-ODE `relax_ode` seam
+> bundled (self-contained, numpy+scipy). Its 4 FD/keystone tests are active and pass. **Read
+> `../PROMOTION-05.md`** before merging (one open `RECONCILE`: hoist `relax_ode` into `solver.py`?; plus
+> the new `gradient-flow-is-the-ep-license` lesson + two ledger refinements). Local, unpushed; does not
+> touch `master` or `BULLETIN.md`.
+
 | Module | Responsibility | Candidate source (per seed manifest) | Ported by |
 |---|---|---|---|
 | `constitutive.py` | Pluggable per-edge law `I = f(ΔV; w)` + `edge_state` (power) and `edge_energy_grad` (the learning signal) | stub — the substrate seam (cf. `self-assembly/stage2_solver.py` φ/dφ) | **`01` @cc8d8be — Tier 1 (canonical)** |
@@ -30,6 +38,7 @@ are skipped. The stubs define the interface contract that promotions fill in.
 | `spring_network.py` | **NEW (elastic):** 2D nonlinear spring energy/force/tangent-stiffness, smoothed tension–compression asymmetry, triangulated lattice | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
 | `mechanical_solver.py` | **NEW (elastic):** vector `relax_mech` (damped Newton + line-search guard), `basin_jump` | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
 | `mechanical_learning.py` | **NEW (elastic):** mechanical two-phase rule for `(k, ℓ)` (keystone ρ=1.0 as β→0) | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
+| `energy.py` | **NEW (energy/chemical):** energy-based chemical net — replicator gradient flow on a free energy `F(x;w)`; dual-rail conserved-mass units, `coactivity = dF/dw` local signal, bundled `relax_ode` stiff-BDF seam, `hopfield_net` builder. The first **gradient-flow** substrate ⇒ EP is rigorous (05 keystone ρ=1.000) | new (energy/chemical extension; stiff seam ← `self-assembly/npp_cell2.py`) | **`05` @d23821d — Tier 1 (canonical, NEW)** · `relax_ode` bundled (RECONCILE: hoist to `solver.py`?) |
 
 > **Seed assets are on `main`.** Per `self-assembly/docs/PORTFOLIO_SEED_MANIFEST.md`, the
 > candidate sources above were merged to **`main`** on 2026-06-19 (the Stage-2a verdict

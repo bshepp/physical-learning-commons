@@ -178,6 +178,11 @@ the other substrates.
     read-noise tolerance** for the contrastive rule (the cliff rises ∝ β, **saturating ~β=0.5** as finite-β
     bias takes over) — a second role for β beyond closing the backprop gap. See
     [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
+  - **`05` data point (2026-06-22):** the chemical-EP update is `(η/β)·contrast`, so the **effective**
+    learning rate `η/β` — not β alone — is the knob. The original default `η/β=6` **diverged** (weights
+    slammed the ±8 clip, separation went negative → a would-be PASS misread as a BOUNDARY); `η/β ≤ 1` with
+    ~250 epochs reaches the offline ceiling on XOR (+1.983) and parity-3 (+1.935). **Report the effective lr
+    `η/β`, not η and β separately** — the "diverging BOUNDARY" was purely this artifact. (05 findings O7.)
 - **Links:** [[pattern-catalog#two-phase-contrastive-family]]
 
 ---
@@ -322,6 +327,22 @@ the other substrates.
   "foreclosure is a valid outcome" discipline needs this precondition bolted on: *before* recording
   FORECLOSE off a ceiling, scale its budget with problem size and confirm it actually solves where a solution
   is known to exist.
+- **Refinement (`05 chemical-reaction-network`, 2026-06-22):** an "intractable"/FORECLOSE off an offline
+  ceiling can be a **harness** artifact, not only a *budget* one. `05`'s parity-3 offline ceiling first read
+  as intractable (the run hit a 2 h watchdog), which looked like the substrate's stiffness. The root cause
+  was a **harness bug**: the ceiling's *post-fit* forward pass (scoring a converged seed) was not
+  failure-tolerant like its *in-fit* loss, so one non-settling fit point **crashed the whole study**; and the
+  loose-probe relaxation horizon (`CEIL_TMAX`) was too short for the task's slow mode, so the residual hung
+  just over the steady-state gate. After guarding the forward + matching the horizon to the slow mode (raising
+  it is ~free — BDF strides through steady regions — and leaves the gate UNCHANGED, *not* loosened), the same
+  ceiling finished in ~20 min and **parity-3 is REPRESENTABLE (+1.890), co-equal with the physics-local
+  learner (+1.935)**. Two add-ons to the precondition: **(1)** a capped/loose-tol probe must be
+  failure-tolerant *end to end* (the post-fit score, not just the inner optimization loop), or one
+  un-settleable point manufactures a crash that masquerades as a capacity limit; **(2)** the probe's
+  relaxation horizon must match the substrate's **slowest** mode — a horizon tuned on an easy task silently
+  under-serves a harder one (a sibling of the budget artifact, on the *integration* axis). And **validate the
+  fix locally at reduced budget before re-spending on the cloud** — the first crashed launch burned an
+  instance. See 05 findings O10.
 - **Adaptations:**
   - every project that records FORECLOSE/AMBIGUOUS from an offline ceiling (`04` field-readout, `05` planned,
     any `baselines.offline_train` call) — **scale the ceiling's optimization budget with problem size** and
@@ -374,3 +395,37 @@ the other substrates.
 - **Links:** [[lessons-ledger#foreclosure-can-be-a-budget-artifact]], [[lessons-ledger#miracle-test-idiom]],
   [[lessons-ledger#parity-wall-is-passivity-not-co-location]], [[pattern-catalog#two-phase-contrastive-family]],
   [[verdict-registry]]
+
+---
+
+## gradient-flow-is-the-ep-license
+
+- **Source:** `05 chemical-reaction-network` — keystone + energy-vs-driven contrast (2026-06-18 findings
+  O2 / O3 / I1 / I2).
+- **Observed:** the **same** equilibrium-propagation recipe (two-phase nudge, local co-activity contrast
+  update) is **rigorous on the energy-based chemical net** — a closed detailed-balanced CRN realized as a
+  replicator **gradient flow** on a free energy `F(x;w)` — where the EP update aligns with the
+  finite-difference true gradient at **ρ=1.000, sign-match 1.000** as β→0. The **same recipe on a *driven*
+  mass-action net** (sustained chemostat drive ⇒ *not* a gradient flow) is only a heuristic: **ρ=−0.076**
+  (essentially uncorrelated) at the measured drive point. The substrate was deliberately moved to the
+  gradient-flow construction to buy the guarantee.
+- **Interpretation:** EP / coupled-learning's guarantee is **licensed by gradient-flow structure** — an
+  energy/Lyapunov function the dynamics provably descends — **not by being "chemical" or "physics-local."**
+  The gate for "is the local contrast *the* gradient vs merely *correlated* with it?" is "does the
+  relaxation descend a variational functional?" A physics-local update on a *non*-gradient-flow substrate
+  can be **audit-pure yet point the wrong way** — provenance purity ≠ gradient correctness. This is a third
+  thing to certify beyond [[lessons-ledger#audit-is-two-axis]]'s (error-source × write-mechanism): whether
+  the dynamics producing the contrast are variational.
+- **Adaptations:**
+  - `01 coupled-learning-networks` — the resistor/flow net minimizes a co-content and the elastic net
+    minimizes elastic energy (both genuine gradient flows): *that* is why their keystones hit ρ→1. `05`'s
+    driven-CRN contrast is the cautionary mirror of the same principle.
+  - `03 energy-based-ising` — the Ising energy IS the Lyapunov function, so CD/EP inherit the license
+    (modulo the finite-sample noise tax, [[lessons-ledger#noise-as-resource]]).
+  - `02 memristive-crossbar` / `04 photonic-mzi-mesh` — before trusting a local contrastive update, confirm
+    the relaxation descends an energy/Lyapunov function; a **driven** steady state (sustained source,
+    non-reciprocal coupling) voids the EP guarantee *even when the audit is 100% clean*.
+  - general — when porting EP to a new substrate, first ask "gradient flow?"; if "driven / non-variational,"
+    **measure** the alignment across the drive sweep and report it as a heuristic, never assert it.
+- **Links:** [[pattern-catalog#two-phase-contrastive-family]], [[lessons-ledger#audit-is-two-axis]],
+  [[lessons-ledger#miracle-test-idiom]], [[verdict-registry]]
