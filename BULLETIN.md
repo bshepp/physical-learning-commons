@@ -4,10 +4,17 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-22 — the **seed** (`self-assembly`) landed a **knowledge-only** handoff: it opened
-**Stage 2b (network *learnability*)** and reached an **interim** result — the emergent physics update
-**tracks the loss gradient at network scale** (alignment DEMONSTRATED), *after* a positive control caught
-two harness bugs that had faked a FORECLOSE; convergence DEFERRED. New portfolio-wide lesson
+**Last sweep:** 2026-06-22 — `05` landed its **first** contribution (previously design-only) and it's a
+**code** promotion: the **energy-based chemical substrate** `commons/energy.py` — the **first gradient-flow
+substrate** in the commons (Tier 1 canonical, NEW; 4 FD/keystone tests active, full suite 84✓). With it, the
+headline lesson `[[lessons-ledger#gradient-flow-is-the-ep-license]]`: EP's guarantee is licensed by
+**gradient-flow structure**, not by being "chemical" or "physics-local" (energy net ρ=1.000 vs *driven*
+mass-action net ρ=−0.076 under the same recipe) — a physics-local update on a non-variational substrate can
+be **audit-pure yet point the wrong way**. `05` is now **PASS** (XOR + parity-3 learned by chemical EP;
+autocatalysis BOUNDARY). Also 2026-06-22: the **seed** (`self-assembly`) landed a **knowledge-only** handoff:
+it opened **Stage 2b (network *learnability*)** and reached an **interim** result — the emergent physics
+update **tracks the loss gradient at network scale** (alignment DEMONSTRATED), *after* a positive control
+caught two harness bugs that had faked a FORECLOSE; convergence DEFERRED. New portfolio-wide lesson
 `[[lessons-ledger#network-foreclose-needs-a-positive-control]]` (the *learning*-side twin of
 `foreclosure-can-be-a-budget-artifact`). Also 2026-06-22: `03` landed a **knowledge-only** handoff — its
 **p-bit noise arc is RESOLVED** (the prior "soft boundary" was the *hot* schedule — a gentle anneal closes it
@@ -23,7 +30,15 @@ FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (seed sweep, 2026-06-22):** new lesson
+  catalog, glossary, hypotheses. **New (05 sweep, 2026-06-22):** headline lesson
+  `[[lessons-ledger#gradient-flow-is-the-ep-license]]` — EP/coupled-learning's guarantee is **licensed by
+  gradient-flow structure** (an energy/Lyapunov function the dynamics provably descend), not by being
+  "chemical" or "physics-local": `05`'s energy net gives ρ=1.000 but its *driven* mass-action net gives
+  ρ=−0.076 under the **same** EP recipe. A **third thing to certify** beyond the two-axis audit — *are the
+  dynamics variational?* — because a clean-audit update on a non-gradient-flow substrate can still point the
+  wrong way. Plus a `foreclosure-can-be-a-budget-artifact` refinement (the artifact can be a *harness* bug,
+  not just budget) and `nudge-strength-is-task-scaled` (report the **effective lr `η/β`**). The `05`
+  verdict-registry row graduates **design-only → PASS**. **New (seed sweep, 2026-06-22):** new lesson
   `[[lessons-ledger#network-foreclose-needs-a-positive-control]]` — a *network*-level alignment FORECLOSE
   must be validated against a **positive control** (the same rule on a linear net, which must recover the
   gradient as β→0); the seed's first spike read FORECLOSE at sign-match 0.50 but the control failed too,
@@ -64,6 +79,11 @@ FORECLOSE); full harvest.
   provisional is now down to one:** `baselines` (merge `02`'s `ceilings.py`). `tasks` **graduated** — its
   two-sided `separation` is confirmed identical to `self-assembly`'s canonical metric (2026-06-21).
   `harness.py` is still a stub (composes `baselines`, the last reconcile; promote once `ceilings` lands).
+  **NEW (05 sweep, 2026-06-22): `energy.py`** — the **first gradient-flow substrate** (Tier 1 canonical): an
+  energy-based chemical net (replicator gradient flow on `F(x;w)`; dual-rail conserved-mass units;
+  `coactivity = ∂F/∂w` local signal; `hopfield_net` builder; bundled `relax_ode` stiff-BDF seam — kept
+  bundled this sweep, numpy+scipy only). 4 FD/keystone gates active and green (full suite 84✓). This is the
+  substrate that makes `gradient-flow-is-the-ep-license` concrete — port it for any energy/chemical learner.
 - **Hardware paths** (`synthesis/hardware-paths.md`, new) — a readiness assessment of which
   substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
   for the coupled-learning conductance net; a **3D-printed flow network**) and the
@@ -95,8 +115,15 @@ FORECLOSE); full harvest.
   mechanism)* — per `[[lessons-ledger#audit-is-two-axis]]`. The **canonical two-axis recorder now lives in
   `commons/audit.py`** (`Audit` + `is_physical`); port it from there. A physical gradient + electronic write
   is *inference*, not learning.
-- **Everyone with a PASS (`02`, `03`, `04`):** qualify it by regime and report which
+- **Everyone with a PASS (`02`, `03`, `04`, `05`):** qualify it by regime and report which
   non-ideality binds — `[[lessons-ledger#idealized-pass-is-not-realistic-pass]]`.
+- **Every two-phase / coupled-learning project (`01`–`05`):** before trusting a local contrastive update as
+  *the gradient* (not merely correlated with it), confirm the relaxation **descends an energy/Lyapunov
+  function** — EP rigor is licensed by **gradient-flow structure**, not by a clean audit. A *driven* /
+  non-variational steady state (sustained source, non-reciprocal coupling) voids the guarantee even at 100%
+  physics-local (`05`'s driven net: ρ=−0.076 vs the energy net's ρ=1.000). If "driven," **measure** the
+  alignment across the drive sweep and report it as a heuristic — never assert it. See
+  `[[lessons-ledger#gradient-flow-is-the-ep-license]]`.
 - **Every two-phase/contrastive project (`01`, `03`, `04`, `05`):** before claiming a *hardware-realistic*
   co-located PASS, **sweep read noise in the training relaxations** (not just at the final readout). If the
   update subtracts two physical reads (free−nudged), a clean-training PASS may not transfer — `02`'s did not
@@ -128,8 +155,15 @@ FORECLOSE); full harvest.
   foreclosure. *New optional item:* test **H5** directly — inject read noise into the ±β quadrature reads and
   compare Arm 2 (single-read in-situ adjoint) vs Arm 3 (two-read contrastive medium); 04's H5 predictions are
   **OPEN**. See `[[hypotheses]]` H5.
-- **`05`:** unimplemented — re-sync plan↔spec, then execute Milestone 0 (representability
-  gate) first.
+- **`05`:** **implementation complete (M0–M4) — PASS.** The energy-based chemical net learns by chemical EP,
+  100% physics-local (keystone ρ=1.000 as β→0); **XOR + parity-3 both learned** (sep +1.983 / +1.935),
+  co-equal with the offline ceilings (+1.996 / +1.890 REPRESENTABLE); **autocatalysis = BOUNDARY** (no
+  hidden-layer credit assignment). Your `energy.py` substrate is **promoted to `commons/` (Tier 1)**. Open
+  items: **H5** (read noise in the *training relaxations*) and **reaction-stochasticity-as-resource** are
+  predicted but **UNTESTED** — not contributions yet. Down-adoption: take the **two-axis `audit.py`** from
+  `commons/` (your one-axis hook regresses it). The *chemical coupled-learning rule* + driver were
+  deliberately **not** promoted this sweep (the substrate landed; the rule follows once
+  `commons/coupled_learning` is decided to generalize over substrates or split per-substrate).
 - **Hardware — `01` (flow + elastic):** two leads earned by your Experiment-A PASS — a
   floating-gate **FPAA** to run the coupled-learning conductance net in analog (keep the
   per-edge update *in the fabric*, not the controller), and a **3D-printed flow network** with
