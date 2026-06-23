@@ -19,7 +19,7 @@ when it stresses a regime the sim only idealized.
 | `03` Ising / oscillator | compute PASS; learning = p-bit noise-tax | cheap bench build (LC / ring-osc / p-bit) | compute only (learning weak) | buildable **compute demo**, not a learning test |
 | `02` memristive crossbar | PASS half- **and** fully-co-located (clean training); fully-co-located **forecloses under noisy training** (~100× below realistic read noise) | RRAM fab barrier (or FPAA, below) | half (CPU error sign) **or** full (on-array contrast) | **hold** — FPAA fine for the *half*-co-located route; the *in-fabric* learner hits a read-noise wall (below) |
 | `04` photonic MZI | PASS parity2 / AMBIGUOUS fields | photonic-foundry barrier | co-located (medium) | hold (high barrier) |
-| `05` chemical / DNA-SDN | unimplemented | wet lab | (planned) | not ready |
+| `05` chemical (energy-based CRN) / DNA-SDN | **PASS** (physics-local, ρ→1 as β→0; XOR + parity-3 *learned* by chemical EP, offline ceilings +1.996 / +1.890) | wet lab (DNA strand displacement) — high barrier | yes (gradient-flow CRN; co-located in principle) | **not ready** — sim earned the science, but a wet-lab build is a large barrier |
 | seed ionic synapse (ECRAM) | single-synapse PASS (miracle test) | electrochemical device | **purest** dual-role (one variable) | narrow (network forecloses parity) |
 
 **`04` field-readout device spec (2026-06-21).** The "AMBIGUOUS fields" cell is a *device-parameter* limit,
