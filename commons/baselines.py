@@ -9,10 +9,18 @@ The honesty counterweight to coupled learning. Provides:
     Promoted from 01's test-side helper to a first-class commons asset (the keystone
     cross-check belongs in the module, not just in tests).
   * offline_train — gradient descent on the adjoint gradient to convergence: the
-    best achievable task error (the representability + learnability ceiling).
-    Tagged `offline-gradient` by the audit hook — allowed ONLY as the baseline.
+    **representability** baseline via plain GD (NOT a learnability ceiling — that
+    conflation is resolved by the two-ceiling menu below). Tagged `offline-gradient`
+    by the audit hook — allowed ONLY as the baseline.
   * gradient_alignment — sign-match fraction and Pearson ρ / cosine between the
     local coupled-learning update and −∂L/∂w (expect -> 1.0 as β -> 0).
+
+The two-ceiling menu (from 02; resolves the representability-vs-learnability conflation):
+  * learnability_ceiling — substrate-INDEPENDENT tanh-MLP backprop: "is the task
+    learnable at all?" (takes raw arrays, not a Network/Task).
+  * representability_ceiling — offline-optimize the substrate's OWN weights (L-BFGS on
+    the adjoint, or gradient-free DE; score by MSE or two-sided separation): "can THIS
+    substrate express/separate it?" Better-converged than offline_train's plain GD.
 
 Elastic (Experiment B) adjoints:
   * mech_adjoint_gradient — IFT adjoint through the nonlinear spring equilibrium.
@@ -20,8 +28,9 @@ Elastic (Experiment B) adjoints:
     (spring_network / mechanical_solver imports deferred inside function bodies so
     this module loads cleanly before Tasks 8-9 are promoted.)
 
-Port source: 01-coupled-learning-networks/baselines.py (full).
-Key transformations (Tier 2):
+Port source: 01-coupled-learning-networks/baselines.py (full) + 02-memristive-crossbar/
+ceilings.py (the two-ceiling menu).
+Key transformations:
   - 01's adjoint_gradient(net, g, task) → adjoint_gradient(network, task)
     (weights read from network.weights; no separate g argument).
   - 01's gd_baseline(...) → offline_train(network, task, *, epochs, lr, p_min,
@@ -29,10 +38,16 @@ Key transformations (Tier 2):
   - finite_difference_gradient promoted from 01's test helper into this module.
   - mech_adjoint_gradient / gd_baseline_mech kept with 01's signatures (consumed
     by Task 10).
+  - 02's sgd_ceiling → learnability_ceiling (substrate-independent, +n_restarts/seed);
+    02's jacobian_ceiling + de_ceiling → representability_ceiling(method=, score=)
+    onto the commons Network/Task + linear adjoint.
 
-Promoted: 2026-06-20.
+Promoted: 2026-06-20 (01 core); 2026-06-22 (02 two-ceiling menu).
 """
-# RECONCILE(00-agent): merge 02's two-ceiling (representability vs learnability) ceilings.py.
+# RECONCILED(00-agent, 2026-06-22): 02's two-ceiling ceilings.py is merged below as
+# learnability_ceiling + representability_ceiling (from 02 @95868e7, generalized to the
+# commons Network/Task + linear adjoint). The representability-vs-learnability conflation in
+# offline_train's old docstring is fixed. Remaining provisional surface: none for the ceilings.
 from __future__ import annotations
 
 import numpy as np
@@ -270,6 +285,137 @@ def gradient_alignment(delta_local, neg_grad) -> dict:
     rho = float(np.corrcoef(a, b)[0, 1]) if a.std() > 0 and b.std() > 0 else 0.0
     cosine = float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12))
     return {"sign_match": sign_match, "rho": rho, "cosine": cosine}
+
+
+# ---------------------------------------------------------------------------
+# The two-ceiling menu (port/generalization of 02's ceilings.py)
+#
+# The siblings need to separate two distinct questions a single offline optimizer
+# blurs (cf. offline_train, which conflated them):
+#   * LEARNABILITY  — can an *ideal gradient learner* solve this task at all?
+#     Substrate-INDEPENDENT: a tanh-MLP under backprop on the raw data.
+#   * REPRESENTABILITY — can *this substrate* (its topology + law) express/separate
+#     the task? Optimize the substrate's OWN weights through its forward map.
+# Ported from 02-memristive-crossbar/ceilings.py (sgd_ceiling / jacobian_ceiling /
+# de_ceiling), generalized to the commons Network/Task + linear adjoint.
+# ---------------------------------------------------------------------------
+
+def learnability_ceiling(inputs, labels, *, n_hid=8, n_restarts=20, epochs=4000,
+                         lr=0.5, seed=0) -> dict:
+    """LEARNABILITY ceiling — fraction of random-init tanh-MLPs that solve the task exactly
+    under backprop. **Substrate-independent**: it answers "is this *dataset* learnable by an
+    ideal gradient learner at all?", independent of any physical substrate (so it takes raw
+    arrays, not a Network/Task). Labels in {-1,+1} are mapped to sigmoid targets {0,1}.
+
+    Port of 02-memristive-crossbar/ceilings.py::sgd_ceiling (with n_restarts/seed params).
+
+    Args:
+        inputs    : (P, n_in) float array.
+        labels    : (P,) array in {-1,+1} (sign is what matters).
+        n_hid     : hidden units in the MLP.
+        n_restarts: number of random-seed restarts (the ceiling is the fraction that solve).
+        epochs    : SGD steps per restart.
+        lr        : learning rate.
+        seed      : base seed; restart s uses seed+s (deterministic).
+
+    Returns:
+        dict {"frac_solved": float, "n_seeds": int}.
+    """
+    X = np.asarray(inputs, float)
+    t = (np.asarray(labels, float) > 0).astype(float)        # {-1,+1} -> {0,1}
+    n_in = X.shape[1]
+    sig = lambda z: 1.0 / (1.0 + np.exp(-z))
+    solved = []
+    for s in range(seed, seed + n_restarts):
+        rng = np.random.default_rng(s)
+        W1 = rng.normal(0, 0.5, (n_hid, n_in)); b1 = np.zeros(n_hid)
+        W2 = rng.normal(0, 0.5, n_hid); b2 = 0.0
+        for _ in range(epochs):
+            i = rng.integers(len(X))
+            x, tt = X[i], t[i]
+            a1 = np.tanh(W1 @ x + b1)
+            o = sig(W2 @ a1 + b2)
+            d2 = (o - tt) * o * (1 - o)
+            d1 = (W2 * d2) * (1 - a1 ** 2)
+            W2 -= lr * d2 * a1; b2 -= lr * d2
+            W1 -= lr * np.outer(d1, x); b1 -= lr * d1
+        preds = np.array([sig(W2 @ np.tanh(W1 @ x + b1) + b2) for x in X])
+        solved.append(float(np.mean((preds > 0.5) == (t > 0.5)) == 1.0))
+    return {"frac_solved": float(np.mean(solved)), "n_seeds": len(solved)}
+
+
+def representability_ceiling(network, task, *, method="gradient", score="error",
+                             labels=None, n_restarts=4, maxiter=300,
+                             p_min=1e-3, p_max=10.0, seed=0) -> dict:
+    """REPRESENTABILITY ceiling — the best score reachable by offline-optimizing the network's
+    OWN weights through its forward map. Answers "can *this* substrate express/separate the
+    task?" Multi-restart to escape local optima (a guard against a budget-artifact false
+    foreclosure). Mutates `network.weights`, leaving the best found (caller owns the network).
+
+    Generalizes 02-memristive-crossbar/ceilings.py (jacobian_ceiling + de_ceiling) onto the
+    commons Network/Task + linear adjoint:
+
+      method="gradient" : L-BFGS-B minimizing the MSE the adjoint differentiates, jac via
+                          `adjoint_gradient` — better-converged than offline_train's plain GD.
+      method="de"       : differential_evolution on the score directly — gradient-free fallback
+                          (works for any forward; the natural optimizer for `score="separation"`).
+
+      score="error"      : normalized MSE (`task_error`) vs `task.targets` — LOWER is better (default).
+      score="separation" : two-sided `separation` vs `labels` (required; single-output) — HIGHER is better.
+
+    Returns dict {<score>: float, "weights": (E,) array, "method": str, "score": str}.
+    """
+    from scipy.optimize import minimize, differential_evolution
+    from tasks import two_sided_separation, task_error
+
+    if score not in ("error", "separation"):
+        raise ValueError(f"score must be 'error' or 'separation', got {score!r}")
+    if score == "separation" and labels is None:
+        raise ValueError("score='separation' requires labels")
+    if method not in ("gradient", "de"):
+        raise ValueError(f"method must be 'gradient' or 'de', got {method!r}")
+
+    E = len(network.edges)
+    bounds = [(p_min, p_max)] * E
+    out_idx = list(network.outputs)
+    higher_better = (score == "separation")
+    better = (lambda a, b: a > b) if higher_better else (lambda a, b: a < b)
+
+    def score_at(w):
+        network.weights = np.asarray(w, float)
+        out = _free_phase_batched(network, task.inputs)[:, out_idx]
+        if score == "separation":
+            return two_sided_separation(out.ravel(), labels)
+        return task_error(out, task.targets)
+
+    best = None
+    if method == "gradient":
+        def fun_and_grad(w):
+            network.weights = np.asarray(w, float)
+            out = _free_phase_batched(network, task.inputs)[:, out_idx]
+            L = 0.5 * float(np.mean(np.sum((out - task.targets) ** 2, axis=1)))
+            return L, adjoint_gradient(network, task)
+        for s in range(seed, seed + n_restarts):
+            rng = np.random.default_rng(s)
+            w0 = rng.uniform(p_min, p_max, E)
+            r = minimize(fun_and_grad, w0, jac=True, method="L-BFGS-B",
+                         bounds=bounds, options={"maxiter": maxiter})
+            sc = score_at(r.x)
+            if best is None or better(sc, best[0]):
+                best = (sc, np.asarray(r.x))
+    else:   # differential_evolution
+        sign = -1.0 if higher_better else 1.0      # DE minimizes; flip when higher-is-better
+        for s in range(seed, seed + n_restarts):
+            rng = np.random.default_rng(s)
+            pop = rng.uniform(p_min, p_max, size=(max(E + 2, 15), E))
+            r = differential_evolution(lambda w: sign * score_at(w), bounds, seed=int(s),
+                                       maxiter=maxiter, polish=False, init=pop, tol=0.01)
+            sc = sign * r.fun
+            if best is None or better(sc, best[0]):
+                best = (sc, np.asarray(r.x))
+
+    network.weights = best[1]
+    return {score: float(best[0]), "weights": best[1], "method": method, "score": score}
 
 
 # ---------------------------------------------------------------------------

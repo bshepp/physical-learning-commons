@@ -174,3 +174,77 @@ def test_mech_adjoint_matches_finite_difference():
 
     assert np.max(np.abs(gk - gk_fd)) < 1e-4, "k adjoint/FD mismatch"
     assert np.max(np.abs(gl - gl_fd)) < 1e-4, "l adjoint/FD mismatch"
+
+
+# ---------------------------------------------------------------------------
+# Two-ceiling menu (ported/generalized from 02's ceilings.py)
+#   learnability_ceiling  — substrate-INDEPENDENT MLP backprop: "is the task learnable at all?"
+#   representability_ceiling — offline-optimize the substrate's OWN weights: "can THIS net express it?"
+# ---------------------------------------------------------------------------
+
+_XOR_X = np.array([[-1.0, -1.0], [-1.0, 1.0], [1.0, -1.0], [1.0, 1.0]])
+_XOR_Y = np.array([-1, 1, 1, -1])     # parity-2 / XOR — linearly inseparable
+
+
+def test_learnability_ceiling_solves_xor():
+    """The learnability ceiling (an ideal tanh-MLP under backprop) solves XOR on most seeds —
+    a linearly inseparable task is still learnable by a gradient learner."""
+    from baselines import learnability_ceiling
+    res = learnability_ceiling(_XOR_X, _XOR_Y, n_hid=8, n_restarts=10, epochs=3000, lr=0.5)
+    assert res["frac_solved"] >= 0.5, (
+        f"XOR should be learnable by a tanh-MLP ceiling; frac_solved={res['frac_solved']}"
+    )
+
+
+def test_learnability_ceiling_result_shape():
+    """Returns exactly frac_solved + n_seeds; n_seeds == n_restarts."""
+    from baselines import learnability_ceiling
+    res = learnability_ceiling(_XOR_X, _XOR_Y, n_restarts=5, epochs=500)
+    assert set(res.keys()) == {"frac_solved", "n_seeds"}
+    assert res["n_seeds"] == 5
+
+
+def test_representability_ceiling_gradient_matches_or_beats_offline_train():
+    """The gradient ceiling (L-BFGS multi-restart on the adjoint) reaches an error at least as
+    low as offline_train's plain GD — it's the better-converged representability probe (a guard
+    against the budget-artifact failure mode)."""
+    from baselines import representability_ceiling
+    task_gd = regression_task(seed=1)
+    ot = offline_train(task_gd.net, task_gd, epochs=400, lr=1.0)
+    task_lb = regression_task(seed=1)           # fresh, independent net (same task)
+    res = representability_ceiling(task_lb.net, task_lb, method="gradient",
+                                   score="error", n_restarts=3, maxiter=200)
+    assert res["error"] <= ot["final_error"] * 1.05, (
+        f"L-BFGS ceiling {res['error']:.4f} should match/beat GD offline_train {ot['final_error']:.4f}"
+    )
+    assert res["error"] < 0.25
+    assert {"error", "weights", "method", "score"} <= set(res.keys())
+
+
+def test_representability_ceiling_de_reaches_ceiling():
+    """The gradient-free DE method also reaches the representable ceiling on a representable task."""
+    from baselines import representability_ceiling
+    task = regression_task(seed=1)
+    res = representability_ceiling(task.net, task, method="de", score="error",
+                                   n_restarts=2, maxiter=80)
+    assert res["error"] < 0.25, f"DE ceiling {res['error']:.4f} should reach the representable ceiling"
+
+
+def test_representability_ceiling_separation_requires_labels():
+    """score='separation' without labels is a contract error."""
+    from baselines import representability_ceiling
+    task = regression_task(seed=0)
+    with pytest.raises(ValueError):
+        representability_ceiling(task.net, task, score="separation", labels=None)
+
+
+def test_representability_ceiling_separation_with_labels():
+    """score='separation' (DE) returns a finite separation under the metric + the best weights."""
+    from baselines import representability_ceiling
+    task = regression_task(seed=0, n_samples=8)
+    # a monotone-separable labeling the passive resistor net can actually separate
+    labels = np.where(task.inputs.sum(axis=1) > np.median(task.inputs.sum(axis=1)), 1, -1)
+    res = representability_ceiling(task.net, task, method="de", score="separation",
+                                   labels=labels, n_restarts=2, maxiter=80)
+    assert "separation" in res and np.isfinite(res["separation"])
+    assert res["weights"].shape[0] == len(task.net.edges)

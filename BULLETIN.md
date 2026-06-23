@@ -75,15 +75,19 @@ FORECLOSE); full harvest.
   1.0 at β=0.002), audit 100% physics-local, and `edge_energy_grad` closes the non-unit ∂g/∂w trap.
   **`audit.py` is now Tier 1** (04 sweep) — upgraded to the **two-axis** recorder (`Audit(gradient_source ×
   write_mechanism)`, open vocab + `is_physical` both-axes PASS gate); `01`'s one-axis `Auditor` is a thin
-  adapter over it (one open `RECONCILE`: migrate `01`'s callers vs keep the shim — kept this sweep). **Tier 2
-  provisional is now down to one:** `baselines` (merge `02`'s `ceilings.py`). `tasks` **graduated** — its
-  two-sided `separation` is confirmed identical to `self-assembly`'s canonical metric (2026-06-21).
-  `harness.py` is still a stub (composes `baselines`, the last reconcile; promote once `ceilings` lands).
-  **NEW (05 sweep, 2026-06-22): `energy.py`** — the **first gradient-flow substrate** (Tier 1 canonical): an
-  energy-based chemical net (replicator gradient flow on `F(x;w)`; dual-rail conserved-mass units;
-  `coactivity = ∂F/∂w` local signal; `hopfield_net` builder; bundled `relax_ode` stiff-BDF seam — kept
-  bundled this sweep, numpy+scipy only). 4 FD/keystone gates active and green (full suite 84✓). This is the
-  substrate that makes `gradient-flow-is-the-ep-license` concrete — port it for any energy/chemical learner.
+  adapter over it (one open `RECONCILE`: migrate `01`'s callers vs keep the shim — kept this sweep).
+  **`baselines` GRADUATED to Tier 1 (2026-06-22):** `02`'s two-ceiling `ceilings.py` is merged — the commons
+  now has an explicit **two-ceiling menu**: `learnability_ceiling(inputs, labels)` (substrate-INDEPENDENT
+  tanh-MLP — "is the task learnable at all?") and `representability_ceiling(network, task, method=, score=)`
+  (L-BFGS-on-adjoint or gradient-free DE; MSE or two-sided separation — "can THIS substrate express it?",
+  better-converged than `offline_train`'s plain GD). **Tier 2 provisional is now empty.** `tasks` graduated
+  earlier (two-sided `separation` ≡ `self-assembly`'s). `harness.py` is the **only remaining stub** (its
+  `baselines`/`ceilings` dependency is now resolved; it waits only on the verdict-driver layer — `05`'s +
+  `self-assembly`'s drivers). **`energy.py` (05 sweep, 2026-06-22): the first gradient-flow substrate** (Tier
+  1 canonical): an energy-based chemical net (replicator gradient flow on `F(x;w)`; dual-rail conserved-mass
+  units; `coactivity = ∂F/∂w` local signal; `hopfield_net` builder; bundled `relax_ode` stiff-BDF seam,
+  numpy+scipy only). 4 FD/keystone gates green. Port it for any energy/chemical learner, and the **two-ceiling
+  menu** for any representability-vs-learnability question. Full suite **90✓**.
 - **Hardware paths** (`synthesis/hardware-paths.md`, new) — a readiness assessment of which
   substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
   for the coupled-learning conductance net; a **3D-printed flow network**) and the
