@@ -210,9 +210,10 @@ the other substrates.
     pair any "hold X fixed" control with an explicit baseline-convergence gate** (here: σ=0 / noise-free must
     separate *before* a noise verdict is read at that β; or scale epochs with β so every slice converges).
     Holding a derived quantity fixed is necessary but **not sufficient** — at fixed budget it can make part of
-    the swept axis untestable. *(`# RECONCILE(00-agent)`: this methodological point — "a held-constant control
-    can smuggle a confound at fixed budget" — may warrant its own standalone lesson; folded here for now
-    because the η/β knob already lives in this entry. Elevate or keep folded — your call.)*
+    the swept axis untestable. *(Curation, 00-agent 2026-06-23: kept folded here — the η/β knob is this
+    entry's worked example — rather than elevated to a standalone lesson, because the general principle is a
+    **budget-artifact sibling** and is cross-linked from [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
+    its natural home for discovery.)*
 - **Links:** [[pattern-catalog#two-phase-contrastive-family]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
   [[lessons-ledger#contrastive-update-is-read-noise-fragile]]
 
@@ -408,6 +409,13 @@ the other substrates.
     budget fixed in the spec *before* the run, committed as code) make "didn't tune to the result" checkable;
     a reviewer can brute-force the decision function's input space. Reusable discipline for any pre-registered
     portfolio verdict.
+  - **a held-fixed *control* can manufacture the same artifact as a fixed *ceiling budget*.** `05`'s C study
+    held the effective lr `η/β` fixed across its β-sweep (to de-confound noise-exposure from learning-rate) but
+    at a fixed epoch budget this under-trained the low-β slices, so the frozen verdict read **un-converged
+    baselines** — a budget artifact on the *learning/control* axis rather than the offline-ceiling axis. Same
+    precondition, restated for controls: **pair any "hold X fixed" control with a baseline-convergence gate**
+    (σ=0 must clear the bar before a noise verdict is read at that β), or scale the budget so every swept slice
+    converges. Worked example + the η/β mechanics: [[lessons-ledger#nudge-strength-is-task-scaled]].
 - **Refinement (`05`, 2026-06-23) — the same "failure-tolerant end-to-end" precondition, now on the
   *parallelism* axis (shared-AWS hygiene).** `05`'s read-noise sweep (C) is a 288-cell grid run parallel on a
   32-core AWS box. The first launch **silently fell to sequential** — a newer AL2023 AMI ships a Python that

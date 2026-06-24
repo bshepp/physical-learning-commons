@@ -46,3 +46,17 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
     `NOISE_STD` is write-side index noise, not read noise), so H5's `04` predictions remain **OPEN** — do not
     mark them confirmed. A clean `04` test of H5 = inject read noise into the ±β quadrature measurements and
     compare Arm 2 vs Arm 3.
+  - **`05` result (2026-06-23) — prediction NOT supported; H5 is substrate-dependent, not universal.** `05`
+    swept read noise in its chemical-EP training relaxations (independent vs common-mode control) and found
+    the `02` *mechanism* but the **opposite severity**: the two-read tax reproduces *directionally* (independent
+    worse than common-mode), yet on the converged slice XOR forecloses only at **≈10× *above* realistic** read
+    noise — `05` is *more* read-noise robust than `02` (which foreclosed ~100× *below* realistic). Frozen
+    `classify_c` = AMBIGUOUS **leaning EXCEPTION**, *not* CONFIRMED. **Interpretation:** the fragility is **not
+    a universal property of two-read co-location** — its severity depends on the substrate, and `05`'s
+    **gradient-flow** structure (see [[lessons-ledger#gradient-flow-is-the-ep-license]]) puts it on the
+    *tolerant* side. So H5 should be **restated**: a co-located contrastive update *can* be read-noise-fragile,
+    but **how** fragile is substrate-dependent — establish it per-substrate, don't assume `02`'s wall. Honest
+    scope: a fixed-budget convergence confound left the β→0 limit (the most-exposed point) untested-as-
+    pre-registered; a clean re-run (epochs scaled per β) would sharpen EXCEPTION vs CONFIRMED. `01`'s resistor
+    coupled-learning prediction remains **OPEN**. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]]
+    (the EXCEPTION refinement) + [[verdict-registry]] (05 noise-studies note).

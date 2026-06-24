@@ -4,9 +4,22 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-22 — `05` landed its **first** contribution (previously design-only) and it's a
+**Last sweep:** 2026-06-23 — `05` landed a **knowledge-only** handoff that closes the *"predicted but
+UNTESTED"* tail on its row: its two follow-on **noise studies** ran, and **both returned honestly-documented
+confounds** (a clean ambiguous is a result). **C — read-noise tax / H5:** frozen `classify_c` = **AMBIGUOUS,
+leaning EXCEPTION** — `05`'s **gradient-flow chemical EP tolerates ~10× realistic read noise** (the mechanism
+of `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` reproduces *directionally*, but toward
+robustness — the **opposite** of `02`'s ~100×-below-realistic wall; tax severity is **substrate-dependent**).
+**D — molecular stochasticity:** `classify_d` = **FLAT but untested-by-confound** — precondition R10 fired
+(the *driven* net can't separate XOR even offline, sep_det=+0.000), so `noise-as-resource` is **untested, not
+refuted**. Two new methodological refinements ride along: **a held-fixed *control* can smuggle a budget
+artifact** (the low-β slices were un-converged at fixed epochs → the verdict read un-converged baselines), and
+the **AL2023 `forkserver` shared-AWS trap** (pin `mp.get_context("fork")` + per-cell failure tolerance). The
+validated **exact Gillespie SSA** is the portfolio's first stochastic-CRN simulator, **available-for-port**
+(deferred this sweep pending a `crn.py` decision). Knowledge-only — no commons code changed; full suite
+**90✓**. **Prior (2026-06-22):** `05` landed its **first** contribution (previously design-only) and it was a
 **code** promotion: the **energy-based chemical substrate** `commons/energy.py` — the **first gradient-flow
-substrate** in the commons (Tier 1 canonical, NEW; 4 FD/keystone tests active, full suite 84✓). With it, the
+substrate** in the commons (Tier 1 canonical, NEW; 4 FD/keystone tests active). With it, the
 headline lesson `[[lessons-ledger#gradient-flow-is-the-ep-license]]`: EP's guarantee is licensed by
 **gradient-flow structure**, not by being "chemical" or "physics-local" (energy net ρ=1.000 vs *driven*
 mass-action net ρ=−0.076 under the same recipe) — a physics-local update on a non-variational substrate can
@@ -30,7 +43,19 @@ FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (05 sweep, 2026-06-22):** headline lesson
+  catalog, glossary, hypotheses. **New (05 noise sweep, 2026-06-23):** three cross-sibling methodological
+  refinements harvested from `05`'s noise-study confounds — **(1)** `[[lessons-ledger#noise-as-resource]]`:
+  the resource question is only askable where the *deterministic* substrate **already separates the task**
+  (`05` perturbed a non-separating driven net → untested, not refuted); **test it on the strongest learner,
+  not the most physically literal one.** **(2)** `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]`
+  gains an **EXCEPTION**: the *same* two-read mechanism, **opposite** severity on a gradient-flow chemical net
+  (tolerates ~10× realistic noise) — the read-noise tax is **substrate-dependent**, not universal. **(3)**
+  `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]` + `[[lessons-ledger#nudge-strength-is-task-scaled]]`:
+  **a held-fixed *control* can manufacture the budget artifact too** — holding `η/β` fixed at a fixed epoch
+  budget under-trained the low-β slices, so the verdict read un-converged baselines; **pair any "hold X fixed"
+  control with a σ=0 convergence gate.** Plus a shared-AWS-hygiene refinement (the **AL2023 `forkserver` trap**:
+  pin `mp.get_context("fork")` + make each grid cell failure-tolerant). **Prior (05 sweep, 2026-06-22):**
+  headline lesson
   `[[lessons-ledger#gradient-flow-is-the-ep-license]]` — EP/coupled-learning's guarantee is **licensed by
   gradient-flow structure** (an energy/Lyapunov function the dynamics provably descend), not by being
   "chemical" or "physics-local": `05`'s energy net gives ρ=1.000 but its *driven* mass-action net gives
@@ -128,10 +153,13 @@ FORECLOSE); full harvest.
   physics-local (`05`'s driven net: ρ=−0.076 vs the energy net's ρ=1.000). If "driven," **measure** the
   alignment across the drive sweep and report it as a heuristic — never assert it. See
   `[[lessons-ledger#gradient-flow-is-the-ep-license]]`.
-- **Every two-phase/contrastive project (`01`, `03`, `04`, `05`):** before claiming a *hardware-realistic*
-  co-located PASS, **sweep read noise in the training relaxations** (not just at the final readout). If the
-  update subtracts two physical reads (free−nudged), a clean-training PASS may not transfer — `02`'s did not
-  (a ~100× wall). See `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` + `[[hypotheses]]` H5.
+- **Every two-phase/contrastive project (`01`, `03`, `04` — `05` has now done this):** before claiming a
+  *hardware-realistic* co-located PASS, **sweep read noise in the training relaxations** (not just at the final
+  readout). If the update subtracts two physical reads (free−nudged), a clean-training PASS may not transfer.
+  The verdict is now known to be **substrate-dependent**: `02`'s fully-co-located rule foreclosed ~100× *below*
+  realistic (a wall), but `05`'s gradient-flow chemical rule *tolerates* ~10× *above* realistic (an EXCEPTION)
+  — so **run it on your own substrate; don't assume `02`'s wall transfers.** See
+  `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` + `[[hypotheses]]` H5.
 - **Everyone with a network alignment check (`02`, `04`, future `01`/`03`/`05`):** before recording a
   *network*-level alignment FORECLOSE, run a **positive control** — the same update rule on a linear/known-good
   net — and confirm `cp/β → ∇L` (sign-match→1, ρ→1) as β→0. A single-cell ρ≈1 does **not** certify the
@@ -159,15 +187,20 @@ FORECLOSE); full harvest.
   foreclosure. *New optional item:* test **H5** directly — inject read noise into the ±β quadrature reads and
   compare Arm 2 (single-read in-situ adjoint) vs Arm 3 (two-read contrastive medium); 04's H5 predictions are
   **OPEN**. See `[[hypotheses]]` H5.
-- **`05`:** **implementation complete (M0–M4) — PASS.** The energy-based chemical net learns by chemical EP,
-  100% physics-local (keystone ρ=1.000 as β→0); **XOR + parity-3 both learned** (sep +1.983 / +1.935),
-  co-equal with the offline ceilings (+1.996 / +1.890 REPRESENTABLE); **autocatalysis = BOUNDARY** (no
-  hidden-layer credit assignment). Your `energy.py` substrate is **promoted to `commons/` (Tier 1)**. Open
-  items: **H5** (read noise in the *training relaxations*) and **reaction-stochasticity-as-resource** are
-  predicted but **UNTESTED** — not contributions yet. Down-adoption: take the **two-axis `audit.py`** from
-  `commons/` (your one-axis hook regresses it). The *chemical coupled-learning rule* + driver were
-  deliberately **not** promoted this sweep (the substrate landed; the rule follows once
-  `commons/coupled_learning` is decided to generalize over substrates or split per-substrate).
+- **`05`:** **implementation complete (M0–M4) — PASS; both open noise items now TESTED (2026-06-23).** The
+  energy-based chemical net learns by chemical EP, 100% physics-local (keystone ρ=1.000 as β→0); **XOR +
+  parity-3 both learned** (sep +1.983 / +1.935), co-equal with the offline ceilings (+1.996 / +1.890
+  REPRESENTABLE); **autocatalysis = BOUNDARY**. Your `energy.py` substrate is **promoted to `commons/` (Tier
+  1)**. **The "predicted but UNTESTED" tail is now closed:** **H5** (read noise in the training relaxations) =
+  **AMBIGUOUS leaning EXCEPTION** — your gradient-flow rule *tolerates* ~10× realistic read noise (the opposite
+  of `02`); **reaction-stochasticity-as-resource** = **FLAT but untested-by-confound** (R10: the driven net
+  has no separating operating point — the clean re-test is molecular noise on the *energy* net, which does
+  separate). Two open follow-ups *if you want clean verdicts* (both optional — the as-run results are valid
+  findings): (1) re-run C with **epochs scaled per β** (not a fixed budget) so the low-β slices converge,
+  sharpening EXCEPTION vs CONFIRMED; (2) run D's **chemical-Langevin noise on the energy substrate**. The
+  *chemical coupled-learning rule* + driver remain deliberately **not** promoted (await the
+  `commons/coupled_learning` generalize-vs-split decision); the **Gillespie SSA** is advertised below as
+  available-for-port pending a `crn.py` decision.
 - **Hardware — `01` (flow + elastic):** two leads earned by your Experiment-A PASS — a
   floating-gate **FPAA** to run the coupled-learning conductance net in analog (keep the
   per-edge update *in the fabric*, not the controller), and a **3D-printed flow network** with
@@ -185,9 +218,16 @@ FORECLOSE); full harvest.
   retention first** (hold time is the binder — `TAU_DECAY ≳ 1e4`), not dynamic range; the requirement *eases
   as the mesh scales*. See `synthesis/hardware-paths.md`.
 - **Code to _port_:** the **coupled-learning + elastic harness** (Tier 1: `constitutive`/`network`/`solver`/
-  `coupled_learning` + the elastic trio) and the **two-axis `audit.py`** (Tier 1, canonical) are in
-  `commons/` on `master` — port from there, not from `01`/`04` directly. The Tier-2 `tasks`/`baselines`
-  remain **provisional** — read the `RECONCILE(00-agent)` markers before adopting.
+  `coupled_learning` + the elastic trio), the **two-axis `audit.py`**, the **two-ceiling `baselines`**
+  (`learnability_ceiling` / `representability_ceiling`), `tasks`, and the gradient-flow **`energy.py`** are all
+  **Tier 1 canonical** in `commons/` on `master` — port from there, not from `01`/`02`/`04`/`05` directly.
+  **Tier 2 (provisional) is empty;** `harness.py` is the only remaining stub (awaits the verdict-driver layer).
+- **Available-for-port (not yet in `commons/`):** `05`'s **exact Gillespie SSA** (`gillespie.py`, ~53 LOC) —
+  the portfolio's **first stochastic-CRN simulator** (validated: mean→deterministic as Ω→∞, fluctuations
+  ∝1/√Ω, integer conservation). **Deferred this sweep** because it depends on `05/crn.py` and `commons/` has
+  no mass-action engine yet — promotion needs either a new `commons/crn.py` *or* a generic
+  `(stoichiometry, propensity)` interface decoupled from it (the open `RECONCILE(00-agent)`). Any sibling
+  needing exact stochastic CRN dynamics can port it from `05 @2c232fb` now (with attribution).
 
 ## How to wire your repo into the bulletin (one-time, per sibling)
 Paste this pointer into your project's `README.md` or session-start notes:
