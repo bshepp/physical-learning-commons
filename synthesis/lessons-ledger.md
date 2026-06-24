@@ -52,7 +52,9 @@ the other substrates.
   - `02 memristive-crossbar` — test whether read noise helps or binds the in-situ
     update before treating it purely as a non-ideality.
   - `05 chemical-reaction-network` — open question: does reaction stochasticity
-    (low copy number) play the same regularizing role?
+    (low copy number) play the same regularizing role? **TESTED 2026-06-23 (noise study D)
+    → UNTESTED-by-confound, see the refinement below: the literal route (Gillespie SSA on the
+    *driven* net) has no operating point to perturb.**
 - **Refinement (03 sweep, 2026-06-19):** the resource is *role-specific*. In `03`, noise
   was a **resource for computation** (Boltzmann sampling explores the energy landscape)
   but a **tax on the learning signal** (finite-sample contrastive-divergence bias made the
@@ -90,8 +92,22 @@ the other substrates.
     shows it does not scale with problem size.
   - general — separate three noise roles, not two: tax-on-the-signal, removable-by-schedule, and
     resource-at-the-frustrated-edge are distinct regimes of the *same* sampler.
+- **Refinement (`05 chemical-reaction-network`, 2026-06-23) — noise-as-resource needs an operating
+  point first.** `05` ran the literal version of the resource question: an **exact Gillespie SSA**
+  (`gillespie.py`, validated — mean → deterministic as Ω→∞, fluctuations ∝ 1/√Ω, integer conservation)
+  on the *driven* mass-action net, sweeping copy number Ω∈{10…1000} to ask whether finite-molecule noise
+  regularizes. Frozen verdict **FLAT** — but the pre-registered precondition (R10) fired: the driven net
+  **can't separate XOR even offline** (deterministic fit sep = +0.000), so the Ω-sweep was perturbing a
+  **non-separating** operating point. Noise neither helps nor taxes a baseline already at zero separation;
+  the question is **untested, not answered.** The lesson generalizes the `03` "pick the frustrated *edge*"
+  guidance with a prior gate: **noise-as-resource is only askable where the *deterministic* substrate
+  already has a separating operating point** (σ=0 / Ω→∞ must clear the bar) — otherwise the Ω/temperature
+  sweep confounds *the resource* with *the substrate's own deterministic failure*. Corollary: test the
+  resource on the **strongest** learner for the substrate, not the most physically literal one — `05`'s
+  clean route (a chemical-Langevin diffusion on the *energy*-based net, which **does** separate the tasks)
+  remains the open test. The SSA machinery is reusable for any literal CRN (advertised in PROMOTION-05-noise-studies).
 - **Links:** [[pattern-catalog#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
-  [[verdict-registry]]
+  [[lessons-ledger#contrastive-update-is-read-noise-fragile]], [[verdict-registry]]
 
 ---
 
@@ -183,7 +199,22 @@ the other substrates.
     slammed the ±8 clip, separation went negative → a would-be PASS misread as a BOUNDARY); `η/β ≤ 1` with
     ~250 epochs reaches the offline ceiling on XOR (+1.983) and parity-3 (+1.935). **Report the effective lr
     `η/β`, not η and β separately** — the "diverging BOUNDARY" was purely this artifact. (05 findings O7.)
-- **Links:** [[pattern-catalog#two-phase-contrastive-family]]
+  - **`05` refinement (2026-06-23) — holding the effective lr *fixed* can smuggle in a new confound at fixed
+    budget.** `05`'s read-noise study (C) did the *right* thing for one confound — to stop β from confounding
+    *noise exposure* with *learning rate*, it held eff-lr fixed across the β-sweep (`η = 0.17·β`). But at a
+    **fixed** 250-epoch budget this traded one confound for another: a smaller β means a smaller *absolute* η
+    (0.051 / 0.017 / 0.005 for β = 0.3 / 0.1 / 0.03), so the low-β learners take too few effective steps and
+    **fail to converge even at σ=0**. The frozen verdict keys on the *lowest* β (the most-exposed noise point)
+    → it read **un-converged baselines** and returned AMBIGUOUS — a verdict off an under-converged baseline,
+    a sibling of [[lessons-ledger#foreclosure-can-be-a-budget-artifact]] on the *learning* axis. **Lesson:
+    pair any "hold X fixed" control with an explicit baseline-convergence gate** (here: σ=0 / noise-free must
+    separate *before* a noise verdict is read at that β; or scale epochs with β so every slice converges).
+    Holding a derived quantity fixed is necessary but **not sufficient** — at fixed budget it can make part of
+    the swept axis untestable. *(`# RECONCILE(00-agent)`: this methodological point — "a held-constant control
+    can smuggle a confound at fixed budget" — may warrant its own standalone lesson; folded here for now
+    because the η/β knob already lives in this entry. Elevate or keep folded — your call.)*
+- **Links:** [[pattern-catalog#two-phase-contrastive-family]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
+  [[lessons-ledger#contrastive-update-is-read-noise-fragile]]
 
 ---
 
@@ -295,6 +326,8 @@ the other substrates.
     noise β-independent) is the *most* exposed. Test read noise in the relaxations before a hardware claim.
   - `05 chemical-reaction-network` — the chemical-EP rule is two-phase/contrastive; a noisy concentration
     read of the two phases should carry the same tax. Budget measurement noise *in the relaxations*.
+    **TESTED 2026-06-23 (noise study C) → leans the *opposite* way (EXCEPTION), with a confound — see the
+    refinement below.**
   - `04 photonic-mzi-mesh` — the in-situ adjoint (a single field measurement) should be **more** read-noise
     robust than a free−nudged contrast; cross-checking the two arms under read noise would test this.
   - `03 energy-based-ising` — already noise-taxed on the learning signal (finite-sample CD bias); same
@@ -302,7 +335,25 @@ the other substrates.
   - general — when a co-located update is a **difference of two physical reads**, sweep read noise *in the
     training relaxations* before claiming a hardware-realistic co-located PASS; a clean-training PASS does
     not transfer.
+- **Refinement (`05 chemical-reaction-network`, 2026-06-23) — the same two-read mechanism, opposite verdict:
+  EXCEPTION (the tax is *tolerated* on a gradient-flow chemical substrate), with a documented confound.**
+  `05` injected Gaussian read noise into the relaxed-unit values feeding the free−nudged contrast on its
+  **energy-based (gradient-flow) chemical EP** rule, with an **independent-vs-common-mode** control
+  (independent per-phase reads = the real two-read tax; common-mode = the same draw both phases, which the
+  subtraction cancels). The mechanism reproduces *directionally* — independent noise degrades more than
+  common-mode — but **toward robustness, not fragility**: on the one converged slice (β=0.3), XOR forecloses
+  only at σ≈10× realistic read noise (≈10% of span) and common-mode stays fully robust, i.e. **more**
+  read-noise robust than `02`'s fully-co-located rule (which foreclosed ~100× *below* realistic). Frozen
+  `classify_c` returned **AMBIGUOUS leaning EXCEPTION** — *not CONFIRMED*. **Caveat (the confound):** the
+  full β→0 fragility claim — this lesson's most-exposed limit — was **not testable as pre-registered**:
+  holding the effective lr η/β fixed across the β-sweep at fixed epochs left the low-β baselines
+  un-converged *even at σ=0* (see [[lessons-ledger#nudge-strength-is-task-scaled]]), so the most-exposed
+  point had no converged baseline to tax. **Net:** a partial, confounded data point that *qualifies* this
+  lesson — the two-read tax is real but its severity is **substrate-dependent**, and a gradient-flow chemical
+  net can sit on the tolerant side of it. A clean re-run (epochs scaled per β, re-pre-registered) would
+  sharpen EXCEPTION vs CONFIRMED; the as-run result does **not** support the fragility claim for `05`.
 - **Links:** [[lessons-ledger#audit-is-two-axis]], [[lessons-ledger#noise-as-resource]],
+  [[lessons-ledger#nudge-strength-is-task-scaled]], [[lessons-ledger#gradient-flow-is-the-ep-license]],
   [[pattern-catalog#two-phase-contrastive-family]], [[pattern-catalog#the-audit-question]], [[verdict-registry]]
 
 ---
@@ -357,8 +408,22 @@ the other substrates.
     budget fixed in the spec *before* the run, committed as code) make "didn't tune to the result" checkable;
     a reviewer can brute-force the decision function's input space. Reusable discipline for any pre-registered
     portfolio verdict.
+- **Refinement (`05`, 2026-06-23) — the same "failure-tolerant end-to-end" precondition, now on the
+  *parallelism* axis (shared-AWS hygiene).** `05`'s read-noise sweep (C) is a 288-cell grid run parallel on a
+  32-core AWS box. The first launch **silently fell to sequential** — a newer AL2023 AMI ships a Python that
+  made **`forkserver` the Linux default** for `multiprocessing`, which re-imports the worker module and broke
+  a bare `mp.Pool`, and a broad `except` caught the failure and **mislabeled it as an infra error**. Two
+  fixes, both general: **(1)** force the context explicitly — `mp.get_context("fork").Pool` (fork is cheap and
+  skips the re-import; on Windows `get_context("fork")` raises → graceful sequential fallback); **(2)** make
+  each grid cell **failure-tolerant** (a relaxation that fails the steady-state gate mid-sweep records that
+  cell as foreclosed, never raises) — otherwise *one* bad cell propagates a worker exception through
+  `pool.map` and masquerades as a whole-run infra failure, the exact O10 pathology one axis over. **Lesson
+  for any sibling running a parallel sweep on the shared 3body infra:** pin the mp start-method explicitly
+  (don't trust the AMI's Python default) and make the unit-of-work catch its own divergence; a parallel sweep
+  must be fork-explicit *and* failure-tolerant end-to-end. (05 noise findings I-methodological; `crn-findings` O10.)
 - **Links:** [[verdict-registry]], [[lessons-ledger#noise-as-resource]],
-  [[lessons-ledger#expressivity-multistability-pincer]], [[pattern-catalog#the-audit-question]]
+  [[lessons-ledger#expressivity-multistability-pincer]], [[lessons-ledger#contrastive-update-is-read-noise-fragile]],
+  [[pattern-catalog#the-audit-question]]
 
 ---
 
