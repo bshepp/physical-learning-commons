@@ -41,6 +41,14 @@ Rewrite `synthesis/negative-space-register.md` with these sections, in order:
 6. **OPEN** — the untested tail (the H5 arms, open hypotheses, unrun hardware gates), with the lead interpretation: *the biggest not-done is "no hardware at all," by design.*
 7. **Footer** — compile date + the cross-link discipline (update `[[verdict-registry]]`/`[[hypotheses]]` first, then reflect here).
 
+**Optional §6b — methodological anti-patterns** (process negative-space): include
+*only if the user asks for "how we work" as well as "what we explore."* These are
+procedures the portfolio decided NOT to do anymore because they manufactured false
+results (e.g. recording a FORECLOSE off a budget-unsaturated ceiling; trusting a
+network-level FORECLOSE without a positive control). They already live in
+`[[lessons-ledger]]` — **cross-link, don't duplicate**; a one-line index of the
+guardrails is enough. Default: omit, since the register's spine is the science.
+
 Keep **Observed** (the verdict/scope/decision + file:line provenance) separate
 from **Interpretation** (what it implies). Cross-link with `[[doc#anchor]]`.
 
@@ -63,6 +71,10 @@ from **Interpretation** (what it implies). Cross-link with `[[doc#anchor]]`.
 3. **Synthesize:** dedup, classify each item CLOSED / DEFERRED / OPEN, and **trace
    every item to a governing constraint or a frozen verdict.** If it traces to
    nothing, it's probably a real gap worth flagging — or you invented it; re-check.
+   **Tie-break:** if a result is foreclosed *for one substrate* but that capability
+   is still being pursued *elsewhere*, classify it **CLOSED** (it's an answer for
+   that substrate) with a note pointing to where the live attempt continues — don't
+   downgrade it to DEFERRED just because the broader question is open.
 4. **Write** the register per the output contract. If a CLOSED item has reopened or
    an OPEN arm was run, **update `verdict-registry.md`/`hypotheses.md` first**, then
    reflect it here. Add/keep the one-line entry in `synthesis/README.md`'s index.
