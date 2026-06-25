@@ -18,3 +18,6 @@ env/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Claude Code — keep shared skills, ignore per-machine local settings
+.claude/settings.local.json

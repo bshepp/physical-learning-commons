@@ -11,6 +11,7 @@ The living, hand-curated synthesis of cross-project lessons. Updated during a
 | `glossary.md` | Shared vocabulary so all six repos use terms identically |
 | `hypotheses.md` | Cross-project open questions the commons is positioned to spot |
 | `hardware-paths.md` | Physical-build readiness per substrate + concrete routes (FPAA, 3D-printed flow, compliant / directed-aging) |
+| `negative-space-register.md` | Delimitations: what the portfolio deliberately is **not** doing / didn't include / hasn't tested, and why (CLOSED / DEFERRED / OPEN) |
 
 **Discipline:** keep *Observed* separate from *Interpretation*. A clean "no" is a
 valid result — record foreclosures as carefully as passes.
