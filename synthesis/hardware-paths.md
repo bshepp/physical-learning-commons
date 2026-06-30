@@ -75,6 +75,20 @@ dynamic range — the same "non-volatility is the binder" theme the seed's diffe
   *nonlinearity* and *state*; the unsolved part is a **reversible, gradient-aligned,
   contrastive** update from purely local quantities — directed aging is real but coarse and
   largely one-way.
+- **`07` Phase-0 result (2026-06-29) — the naive in-fabric two-read rule is read-noise-fragile;
+  redirect *before* printing.** `07-flow-network-build` ran the H5 read-noise sim gate on `01`'s
+  flow/resistor two-read rule `Δg ∝ (ΔV_free)²−(ΔV_nudged)²` (the intended in-fabric update) on a
+  radius-Poiseuille net. With a passing σ=0 positive control (the clean rule learns, SNR 9.9), the rule
+  **forecloses below realistic flow-readout noise** — differencing two physical reads is read-noise-fragile
+  (mechanism confirmed: independent reads collapse before common-mode; smaller β earlier). So the **naive
+  two-read rule should NOT be printed** — exactly the de-risking this sim-gate exists for. The redirect is to
+  a **single-read / directed-aging** update (the **H4** route): one that does not difference two physical
+  reads. This mirrors `02`'s FPAA finding (the in-fabric contrastive learner hits a read-noise wall → build
+  the half-co-located object or a non-contrastive update). Note `07`'s flow net is **gradient-flow yet
+  fragile** — gradient-flow licenses EP rigor, not read-noise robustness
+  ([[lessons-ledger#gradient-flow-is-the-ep-license]]). The wall is device-independent; the realistic
+  operating point is provisional until Phase-1 device characterization. See `07` findings + [[hypotheses]]
+  H5/H4.
 
 ## The fork both routes share
 Both force the same question — **where does the weight-update physically happen?** Controller-
