@@ -28,6 +28,15 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
   territory. Open crux: can a compliant structure implement a *reversible, gradient-aligned,
   contrastive* update from local quantities (directed aging is coarse and largely one-way)?
   See [[hardware-paths]].
+  - **`07` Phase-0b result (2026-06-29) — the naive directed-aging form was tested in sim and points the
+    WRONG way; the crux is now sharper.** `07` redirected Phase 0's foreclosed two-read rule and tested an
+    in-fabric **aged-baseline directed-aging** rule (each channel ages toward its own temporal EMA, a single
+    clamped read). It **anti-aligns** with the loss gradient (ρ=−0.14) — directed aging with a
+    homeostatic/temporal baseline is **not** coupled learning: it lacks the **free-phase reference** that is
+    what makes a coupled-learning update gradient-aligned ([[lessons-ledger#gradient-flow-is-the-ep-license]]
+    Phase-0b refinement). The open crux sharpens: directed aging learns only if the material **reconstructs
+    the current free-phase state** — the diagnosed candidate is a **fast/slow two-timescale** medium where a
+    fast mode physically plays the free-relaxation role each step. See [[verdict-registry]] (07 Phase 0b).
 - **H5 (a co-located contrastive update is read-noise-fragile; a single-read update is not) — from `02`,
   2026-06-21:** when a co-located rule computes its update as a *difference of two independent physical
   reads* (free − nudged), read noise in the relaxations is amplified — subtracting two large, nearly-equal
@@ -77,3 +86,12 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
     compare *which side*, not magnitudes. H5 restated again: a two-read co-located update *can* be
     read-noise-fragile; **how** fragile is substrate-dependent and **not predicted by gradient-flow** — establish
     it per substrate. See [[verdict-registry]] (07 row + note) + [[hardware-paths]] (07 redirect).
+  - **`07` Phase-0b result (2026-06-29) — the single-read half of H5 CONFIRMED (off-array).** Phase 0's
+    foreclosed two-read flow rule was redirected and a **single-read** Manhattan-style rule (one forward
+    read, off-array gradient sign) tested: it is **read-noise-robust** — realistic-σ SNR **9.49** where the
+    two-read rule foreclosed at **−6.68**. So H5's "a single-read update is *not* fragile" half holds on the
+    flow substrate. Caveat: that rule is **off-array** (half-co-located, `(cpu, physical)`), and the
+    *in-fabric* single-read rules (directed aging) foreclose for a separate, diagnosed reason (the
+    free-phase-reference finding, [[lessons-ledger#gradient-flow-is-the-ep-license]] Phase-0b). Net:
+    single-read read-noise robustness is real; a **thesis-pure in-fabric single-read learner** remains the
+    open crux. See [[verdict-registry]] (07 Phase 0b), H4.

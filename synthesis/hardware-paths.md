@@ -89,6 +89,19 @@ dynamic range — the same "non-volatility is the binder" theme the seed's diffe
   ([[lessons-ledger#gradient-flow-is-the-ep-license]]). The wall is device-independent; the realistic
   operating point is provisional until Phase-1 device characterization. See `07` findings + [[hypotheses]]
   H5/H4.
+- **`07` Phase-0b result (2026-06-29) — the redirect is now diagnosed; single-read robustness works, but
+  the thesis-pure in-fabric rule is the open crux.** `07` built the redirect and compared four updates in
+  sim. **Good news:** single-read read-noise robustness is real — an *off-array* Manhattan-style rule
+  survives realistic read noise (SNR 9.49) where the two-read rule foreclosed (−6.68). **The catch:** that
+  rule is **half-co-located** (controller computes the gradient = inference, not in-fabric learning), and
+  the *in-fabric* directed-aging rule tested (channels age toward their own temporal EMA) **anti-aligns**
+  with the gradient (ρ=−0.14) — a homeostatic baseline is not the **free-phase reference** that makes a
+  coupled-learning update gradient-aligned ([[lessons-ledger#gradient-flow-is-the-ep-license]] Phase-0b).
+  So the printable **directed-aging** dream (H4) needs a specific physical mechanism: the material must
+  **reconstruct the current free-phase state in-fabric** — the diagnosed candidate is a **fast/slow
+  two-timescale** medium (a fast mode physically plays the free-relaxation role each step; the slow mode is
+  the aged weight). That is the concrete next build-direction for the compliant / directed-aging route. See
+  `07` `docs/superpowers/findings/2026-06-29-phase0b-redirect.md`.
 
 ## The fork both routes share
 Both force the same question — **where does the weight-update physically happen?** Controller-

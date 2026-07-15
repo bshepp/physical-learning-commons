@@ -240,6 +240,15 @@ the other substrates.
   read is even in the profile polarity). Pair the network alignment metric with a **positive control** (the
   same rule on a linear net must recover the gradient as β→0) before trusting it. See
   [[lessons-ledger#network-foreclose-needs-a-positive-control]].
+- **Refinement (`07` Phase 0b, 2026-06-29) — measure the alignment ρ at INIT, not at convergence.** The
+  alignment ρ(Δw, −∂L/∂w) is **numerically ill-conditioned at convergence**: once a rule reaches its loss
+  minimum, *both* the update Δw *and* the gradient → 0, so Pearson ρ of two near-zero vectors is
+  meaningless (it can read anything in [−1,1]). `07`'s runner first measured ρ on the *trained* net and saw
+  N's ρ decay from ≈1.0 to ≈0 as epochs grew — a spurious "misalignment" that would have falsely tripped
+  its harness-integrity guard. The fix: evaluate the rule's first clean update and the gradient at the
+  **init weights** (or any non-degenerate state with a substantial gradient), restoring the weights so Δw
+  and ∂L/∂w are taken at the *same* point. Alignment is a *rule-direction* property — measure it where the
+  signal is large, decoupled from how far training has converged.
 - **Links:** [[pattern-catalog#the-audit-question]], [[pattern-catalog#two-phase-contrastive-family]],
   [[lessons-ledger#network-foreclose-needs-a-positive-control]]
 
@@ -476,6 +485,14 @@ the other substrates.
     control localizes the bug to the harness, not the physics.
   - when scaling the single-cell `miracle-test-idiom` up to a network, add a **per-edge** alignment metric
     *and* the linear-net control; do not certify the network off the single-cell number.
+  - **(`07` Phase 0b, 2026-06-29) — when comparing a *new* rule against a known-good one in a shared
+    harness, make the known-good rule a HARD ABORT gate.** `07`'s redirect ran a novel single-read rule
+    against `01`'s established two-read PASS rule (Rule N) in the identical harness. The runner asserts N
+    clears its σ=0 learning+alignment gate **first** and **raises/aborts before emitting any verdict** if it
+    doesn't — so a vendoring/port bug cannot masquerade as a foreclosure of the new rule. This is the
+    positive control applied to the *negative* control: the rule you expect to fail is only interpretable
+    once the rule you *know* works has proven the apparatus is sound (N passed: SNR 9.90, ρ 1.00). Pattern:
+    *re-run the known-good baseline in the new harness and gate the whole comparison on it.*
 - **Links:** [[lessons-ledger#foreclosure-can-be-a-budget-artifact]], [[lessons-ledger#miracle-test-idiom]],
   [[lessons-ledger#parity-wall-is-passivity-not-co-location]], [[pattern-catalog#two-phase-contrastive-family]],
   [[verdict-registry]]
@@ -512,6 +529,21 @@ the other substrates.
   axes**. Do not infer read-noise tolerance from gradient-flow (the apparent `05` "gradient-flow → tolerant"
   link is not causal; the cleanest gradient-flow case, `07`, is fragile). See
   [[lessons-ledger#contrastive-update-is-read-noise-fragile]], [[hypotheses]] H5.
+- **Refinement (`07` Phase 0b, 2026-06-29) — the *free-phase reference* is what makes the update
+  gradient-aligned, not "two reads".** `07`'s redirect compared four flow-net updates and measured each
+  rule's gradient-alignment ρ (at INIT, where the gradient is substantial). The result isolates the
+  **source** of EP's alignment: a single-read rule that **keeps the free-phase reference** (cached) aligns
+  identically to the two-read rule (ρ→1 — at init it *is* a clean EP step, so its ρ equals the two-read
+  rule's by construction), whereas a directed-aging rule whose baseline is the channel's own **temporal
+  EMA** (no free-phase read at all) **anti-aligns** (ρ=−0.14 — it points the *wrong* way, not merely a weak
+  way). So coupled learning's gradient is the contrast against the **free-phase equilibrium of the current
+  network**; replace that reference with a temporal/homeostatic baseline and the update is **mis-directed**,
+  not just degraded. **Corollary for directed aging / single-state rules:** a one-read aging rule learns
+  only if it *reconstructs the free-phase reference* (e.g. a fast/slow two-timescale substrate where a fast
+  mode physically plays the free-relaxation role each step) — a homeostatic setpoint will not. (Caveat,
+  measured: caching the free reference to make the rule single-read introduces *staleness* instability
+  distinct from read-noise fragility.) See [[verdict-registry]] (07 Phase 0b), [[hypotheses]] H4/H5,
+  [[lessons-ledger#miracle-test-idiom]] (measure ρ at init, not convergence).
   - `03 energy-based-ising` — the Ising energy IS the Lyapunov function, so CD/EP inherit the license
     (modulo the finite-sample noise tax, [[lessons-ledger#noise-as-resource]]).
   - `02 memristive-crossbar` / `04 photonic-mzi-mesh` — before trusting a local contrastive update, confirm
