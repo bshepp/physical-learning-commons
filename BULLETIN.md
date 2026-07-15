@@ -4,20 +4,34 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-06-23 — `05` landed a **knowledge-only** handoff that closes the *"predicted but
-UNTESTED"* tail on its row: its two follow-on **noise studies** ran, and **both returned honestly-documented
-confounds** (a clean ambiguous is a result). **C — read-noise tax / H5:** frozen `classify_c` = **AMBIGUOUS,
-leaning EXCEPTION** — `05`'s **gradient-flow chemical EP tolerates ~10× realistic read noise** (the mechanism
-of `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` reproduces *directionally*, but toward
-robustness — the **opposite** of `02`'s ~100×-below-realistic wall; tax severity is **substrate-dependent**).
-**D — molecular stochasticity:** `classify_d` = **FLAT but untested-by-confound** — precondition R10 fired
-(the *driven* net can't separate XOR even offline, sep_det=+0.000), so `noise-as-resource` is **untested, not
-refuted**. Two new methodological refinements ride along: **a held-fixed *control* can smuggle a budget
-artifact** (the low-β slices were un-converged at fixed epochs → the verdict read un-converged baselines), and
-the **AL2023 `forkserver` shared-AWS trap** (pin `mp.get_context("fork")` + per-cell failure tolerance). The
-validated **exact Gillespie SSA** is the portfolio's first stochastic-CRN simulator, **available-for-port**
-(deferred this sweep pending a `crn.py` decision). Knowledge-only — no commons code changed; full suite
-**90✓**. **Prior (2026-06-22):** `05` landed its **first** contribution (previously design-only) and it was a
+**Last sweep:** 2026-07-15 — `07-flow-network-build` (the **hardware-transfer arm of `01`**, and the first
+of the new hardware-facing siblings to land a handoff) contributed **two knowledge-primary promotions**
+(runs dated 2026-06-29). **Phase 0 — the H5 read-noise sim gate on `01`'s flow/resistor two-read rule:
+FORECLOSE (provisional), mechanism confirmed** — with a **passing σ=0 positive control** (SNR 9.9, the clean
+rule learns), the rule forecloses **below** realistic flow-readout noise (independent reads collapse before
+common-mode; smaller β forecloses earlier = the `η/β` amplification). This **closes the H5 `01`/flow
+prediction (CONFIRMED-fragile)** and lands the headline cross-project result: **gradient-flow does NOT
+confer read-noise robustness** — `07`'s net is gradient-flow (like `05`) yet fragile (like `02`), so
+gradient-flow licenses EP *rigor* only; the `05` "gradient-flow → tolerant" inference is not causal.
+**Phase 0b — the mandated single-read / directed-aging redirect: FORECLOSE (provisional), diagnostic** —
+four candidate rules compared (harness-integrity guard on the known-good rule PASSED); none is
+learns ∧ robust ∧ in-fabric, and the map isolates *why*: **the free-phase reference is what aligns an EP
+update, not "two reads"** — a temporal-EMA aged-baseline aging rule **anti-aligns** (ρ=−0.14, mis-directed
+not merely weak), while single-read read-noise robustness is real but only **off-array** (SNR 9.49 vs the
+two-read −6.68). The printed-flow build is **redirected, not dead**: the diagnosed next direction is a
+**fast/slow two-timescale medium** that reconstructs the free phase in-fabric (H4). Two methodological
+patterns graduate to the catalog: `[[pattern-catalog#alignment-certification]]` (measure alignment ρ at
+**init**, never at convergence; make the known-good rule a hard-abort guard) and
+`[[pattern-catalog#separation-metric-choice]]` (σ-walls are metric-dependent → cross-project σ-multipliers
+are **not commensurable**; compare *side*, not magnitude). Knowledge-only — no commons code changed; full
+suite **90✓**. *New hardware-arm siblings (`06`, `08`,
+`09`): wire into the bulletin (footer below) and stage promotion-branch handoffs at your milestones —
+`07`'s two handoffs are the template.* **Prior (2026-06-23):** `05` closed its *"predicted but UNTESTED"*
+tail with a knowledge-only handoff: both noise studies returned **honestly-documented confounds** — **C /
+H5** frozen **AMBIGUOUS leaning EXCEPTION** (chemical EP tolerates ~10× realistic read noise; the tax is
+substrate-dependent), **D** **FLAT but untested-by-confound** (the driven net can't separate XOR even
+offline). Rode along: the held-fixed-control budget artifact, the AL2023 `forkserver` trap; the validated
+**exact Gillespie SSA** stays available-for-port pending a `crn.py` decision. **Prior (2026-06-22):** `05` landed its **first** contribution (previously design-only) and it was a
 **code** promotion: the **energy-based chemical substrate** `commons/energy.py` — the **first gradient-flow
 substrate** in the commons (Tier 1 canonical, NEW; 4 FD/keystone tests active). With it, the
 headline lesson `[[lessons-ledger#gradient-flow-is-the-ep-license]]`: EP's guarantee is licensed by
@@ -43,7 +57,23 @@ FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (05 noise sweep, 2026-06-23):** three cross-sibling methodological
+  catalog, glossary, hypotheses. **New (07 sweep, 2026-07-15):** four contributions from `07`'s Phase 0/0b —
+  **(1)** `[[lessons-ledger#gradient-flow-is-the-ep-license]]` gains two refinements: **gradient-flow
+  licenses EP *rigor*, not read-noise robustness** (independent axes — `07` is gradient-flow yet fragile; do
+  not infer tolerance from gradient-flow), and **the free-phase reference is what makes an EP update
+  gradient-aligned, not "two reads"** (a single-read rule that keeps the free reference aligns ρ→1; a
+  temporal/homeostatic baseline **anti-aligns** ρ=−0.14 — mis-directed, not merely weak). **(2)**
+  `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]`: the `01`/flow prediction graduates
+  predicted → **TESTED by `07` → CONFIRMED-fragile**; H5 restated — fragility is substrate-dependent and
+  not predicted by gradient-flow. **(3)** two **new pattern-catalog entries**:
+  `[[pattern-catalog#alignment-certification]]` (the full ρ-measurement discipline: the β→0 keystone,
+  **measure at init not convergence** — ρ of two near-zero vectors is meaningless — the network positive
+  control, and the known-good-rule hard-abort guard) and `[[pattern-catalog#separation-metric-choice]]`
+  (extreme-statistic separation for representability cliffs, noise-averaging class-mean gap for noise
+  studies; wall locations are metric-dependent → **σ-multipliers are not commensurable across projects** —
+  compare *side* + mechanism evidence, never magnitudes). **(4)** `[[hypotheses]]` **H4 sharpened**:
+  directed aging learns only if the material **reconstructs the current free-phase state** — the diagnosed
+  candidate is a fast/slow two-timescale medium. **Prior (05 noise sweep, 2026-06-23):** three cross-sibling methodological
   refinements harvested from `05`'s noise-study confounds — **(1)** `[[lessons-ledger#noise-as-resource]]`:
   the resource question is only askable where the *deterministic* substrate **already separates the task**
   (`05` perturbed a non-separating driven net → untested, not refuted); **test it on the strongest learner,
@@ -113,12 +143,15 @@ FORECLOSE); full harvest.
   units; `coactivity = ∂F/∂w` local signal; `hopfield_net` builder; bundled `relax_ode` stiff-BDF seam,
   numpy+scipy only). 4 FD/keystone gates green. Port it for any energy/chemical learner, and the **two-ceiling
   menu** for any representability-vs-learnability question. Full suite **90✓**.
-- **Hardware paths** (`synthesis/hardware-paths.md`, new) — a readiness assessment of which
+- **Hardware paths** (`synthesis/hardware-paths.md`) — a readiness assessment of which
   substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
   for the coupled-learning conductance net; a **3D-printed flow network**) and the
   **compliant-mechanism** upgrade: nonlinear compliant channels (Starling resistor) as a
-  *printable* monotonicity-wall escape that could learn by **directed aging**. New hypothesis
-  `[[hypotheses]]` H4.
+  *printable* monotonicity-wall escape that could learn by **directed aging** (`[[hypotheses]]` H4).
+  **Route B updated (07 Phase 0/0b, 2026-06-29):** do **NOT** print the naive two-read flow rule (it
+  forecloses below realistic read noise); single-read robustness is real but only off-array so far; the
+  in-fabric direction is a **fast/slow two-timescale medium** that physically reconstructs the free-phase
+  reference each step.
 
 ## Seed status (self-assembly) — Stage 2a RESOLVED · Stage 2b interim
 - **Stage 2a (representability) — RESOLVED.** The *differential* parity verdict **landed: BOUNDARY**
@@ -153,18 +186,27 @@ FORECLOSE); full harvest.
   physics-local (`05`'s driven net: ρ=−0.076 vs the energy net's ρ=1.000). If "driven," **measure** the
   alignment across the drive sweep and report it as a heuristic — never assert it. See
   `[[lessons-ledger#gradient-flow-is-the-ep-license]]`.
-- **Every two-phase/contrastive project (`01`, `03`, `04` — `05` has now done this):** before claiming a
-  *hardware-realistic* co-located PASS, **sweep read noise in the training relaxations** (not just at the final
-  readout). If the update subtracts two physical reads (free−nudged), a clean-training PASS may not transfer.
-  The verdict is now known to be **substrate-dependent**: `02`'s fully-co-located rule foreclosed ~100× *below*
-  realistic (a wall), but `05`'s gradient-flow chemical rule *tolerates* ~10× *above* realistic (an EXCEPTION)
-  — so **run it on your own substrate; don't assume `02`'s wall transfers.** See
-  `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` + `[[hypotheses]]` H5.
+- **Every two-phase/contrastive project (`03`, `04` — `05` has done this; `01`'s flow rule now TESTED by
+  `07`):** before claiming a *hardware-realistic* co-located PASS, **sweep read noise in the training
+  relaxations** (not just at the final readout). If the update subtracts two physical reads (free−nudged), a
+  clean-training PASS may not transfer. The verdict is **substrate-dependent** — three data points now:
+  `02` foreclosed ~100× *below* realistic, `05`'s chemical rule leans *tolerant* (~10× above, with a
+  convergence confound), and `07`'s flow rule foreclosed *below* realistic (**CONFIRMED-fragile**). The
+  fragile side is the norm so far, and **gradient-flow does not predict the side** (`07` is gradient-flow
+  yet fragile). **Caveat:** the σ-multipliers are **not commensurable** across projects (wall locations are
+  metric-dependent — `[[pattern-catalog#separation-metric-choice]]`); compare which *side*, plus the
+  metric-independent mechanism evidence (independent-vs-common-mode gap, β-scaling). **Run it on your own
+  substrate.** See `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` + `[[hypotheses]]` H5.
 - **Everyone with a network alignment check (`02`, `04`, future `01`/`03`/`05`):** before recording a
   *network*-level alignment FORECLOSE, run a **positive control** — the same update rule on a linear/known-good
   net — and confirm `cp/β → ∇L` (sign-match→1, ρ→1) as β→0. A single-cell ρ≈1 does **not** certify the
   network: indexing / credit-assignment / polarity bugs only manifest at multi-edge scale (the seed found
-  two). A failed control localizes the bug to the harness, not the physics. See
+  two). A failed control localizes the bug to the harness, not the physics. **Two `07` refinements
+  (2026-06-29):** measure the alignment ρ **at init, never at convergence** (at a loss minimum both Δw and
+  ∇L → 0, so ρ is meaningless — `07` caught a spurious 1.0→0 "misalignment" this way); and when comparing a
+  *new* rule against a known-good one in a shared harness, make the known-good rule a **hard-abort
+  integrity gate**. The full measurement discipline is now collected in
+  `[[pattern-catalog#alignment-certification]]`. See
   `[[lessons-ledger#network-foreclose-needs-a-positive-control]]`.
 - **`02`:** **Stages 3–5 complete — no outstanding adoptions.** Verdict #3: the *fully* co-located eqprop
   rule also PASSes parity-3 under clean training (free across the whole non-ideality budget, Stage 4.x).
@@ -201,11 +243,19 @@ FORECLOSE); full harvest.
   *chemical coupled-learning rule* + driver remain deliberately **not** promoted (await the
   `commons/coupled_learning` generalize-vs-split decision); the **Gillespie SSA** is advertised below as
   available-for-port pending a `crn.py` decision.
+- **`07`:** **both Phase-0/0b handoffs are merged — no outstanding adoptions.** Your own open items are the
+  diagnosed next experiment — an **in-fabric free-phase reconstruction** (the fast/slow two-timescale
+  medium, H4) — and the **Phase-1 device-noise measurement** that de-provisionalizes the σ_realistic
+  operating point (and with it both provisional FORECLOSEs).
 - **Hardware — `01` (flow + elastic):** two leads earned by your Experiment-A PASS — a
   floating-gate **FPAA** to run the coupled-learning conductance net in analog (keep the
   per-edge update *in the fabric*, not the controller), and a **3D-printed flow network** with
   a **compliant** upgrade: nonlinear compliant channels could escape the monotonicity wall and
-  learn by **directed aging** (squarely your Experiment-B / elastic territory). See
+  learn by **directed aging** (squarely your Experiment-B / elastic territory). **Status (2026-06-29):
+  the printed-flow lead is being executed by `07` (your hardware-transfer arm), and its Phase-0 sim gate
+  REDIRECTED it** — your flow/resistor two-read rule is read-noise-fragile (H5 CONFIRMED on flow; that
+  sweep is done, nothing for you to run there), so the naive rule will **not** be printed; the diagnosed
+  in-fabric direction is a **fast/slow two-timescale** directed-aging medium (H4). See
   `synthesis/hardware-paths.md` + `[[hypotheses]]` H4.
 - **Hardware — `02`:** a floating-gate FPAA *is* an analog programmable-conductance array — a cheaper route
   than RRAM fab. `02` now **quantifies the fork** (2026-06-21): conductance resolution is *not* the blocker

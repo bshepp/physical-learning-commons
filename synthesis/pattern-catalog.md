@@ -37,6 +37,32 @@ on a *linear-net positive control*, and the emergent `relax2` rule tracks its di
 FORECLOSE must be checked against that positive control (the same rule on a linear net) — two harness bugs
 faked a foreclosure until the control exposed them. See [[lessons-ledger#network-foreclose-needs-a-positive-control]].
 
+## alignment-certification
+How to certify that a local rule's update *is* the gradient — the measurement discipline
+behind every keystone/`miracle-test` claim, assembled from four sweeps' worth of caught
+artifacts:
+1. **The core test** — ρ(Δw_rule, −∂L/∂w) → 1 as β→0 against an exact/adjoint gradient
+   ([[lessons-ledger#miracle-test-idiom]]). Necessary context: the guarantee is *licensed by
+   gradient-flow structure* — on a driven/non-variational substrate, measure, never assert
+   ([[lessons-ledger#gradient-flow-is-the-ep-license]]).
+2. **Measure ρ at INIT, not at convergence (`07` Phase 0b, 2026-06-29).** At a loss minimum
+   *both* Δw and ∂L/∂w → 0, so Pearson ρ of two near-zero vectors is meaningless (it can read
+   anything in [−1,1] — `07` saw a known-good rule's ρ decay 1.0 → 0 with training, a spurious
+   "misalignment"). Evaluate the rule's first clean update at the init weights (or any state
+   with a substantial gradient), restoring state so Δw and ∂L/∂w are taken at the same point.
+   Alignment is a *rule-direction* property — measure it where the signal is large.
+3. **At network scale, add a positive control (seed Stage 2b, 2026-06-22).** A single-cell
+   ρ≈1 is necessary, not sufficient — run the same rule on a linear/known-good net and require
+   ρ→1 there before believing any network-level FORECLOSE
+   ([[lessons-ledger#network-foreclose-needs-a-positive-control]]).
+4. **When comparing rules in a shared harness, gate on the known-good rule (`07` Phase 0b).**
+   Re-run the established PASS rule first and **hard-abort** the whole comparison if it fails
+   its σ=0 learning+alignment gate — a vendoring/port bug must not masquerade as a foreclosure
+   of the new rule (the positive control applied to the negative control).
+What the certification buys: `07`'s four-rule redirect could attribute an anti-alignment
+(ρ=−0.14) to the *rule's missing free-phase reference* — not to the harness, the task, or
+convergence — because 2–4 excluded every other suspect.
+
 ## maximum-principle-wall
 Passive, monotone substrates obey a maximum principle → output monotone in every
 input → cannot do parity. **Escape routes:** signed/non-monotone by construction
@@ -67,6 +93,26 @@ is **bounded — it does not scale with k** (**ADVANTAGE-FLAT**; frustrated-edge
 k=3/4/5). Noise-as-resource is real but a *frustration-edge* effect, not a difficulty-scaling lever. See
 [[lessons-ledger#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
 [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
+
+## separation-metric-choice
+The portfolio's standard task score — **two-sided separation** (an *extreme* statistic:
+worst-case margin between the two classes, `commons/tasks.py`) — is the right cliff-detector
+for *representability* questions. But under **measurement noise the extreme statistic is
+itself noise-sensitive**: one bad draw drags the min/max, so a noise study scored by it
+conflates the substrate's fragility with the metric's. `07` (2026-06-29) hit this exactly —
+its pre-registered extreme-statistic task *failed its own σ=0 positive control*, and was
+refined to a noise-averaging **class-mean gap** (mean class difference / noise floor), which
+cleared the gate and carried the verdict. The pattern:
+- **Representability / expressivity cliffs** → extreme-statistic separation (a worst-case
+  guarantee is the point).
+- **Noise studies / SNR-vs-σ walls** → a noise-averaging statistic (class-mean gap), or
+  report both.
+- **Consequence — wall locations are metric-dependent, so cross-project σ-multipliers are
+  NOT commensurable** (`02` ~100× below realistic, `05` ~10× above, `07` ~5× below — three
+  different metrics). Compare *which side* of realistic each substrate lands on, plus
+  metric-independent mechanism evidence (independent-vs-common-mode gap, β-scaling), never
+  the raw multipliers. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]],
+  [[hypotheses]] H5.
 
 ## port-dont-import
 Each project is an independent repo; shared code is copied + adapted with

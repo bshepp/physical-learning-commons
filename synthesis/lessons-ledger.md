@@ -250,7 +250,7 @@ the other substrates.
   and ∂L/∂w are taken at the *same* point. Alignment is a *rule-direction* property — measure it where the
   signal is large, decoupled from how far training has converged.
 - **Links:** [[pattern-catalog#the-audit-question]], [[pattern-catalog#two-phase-contrastive-family]],
-  [[lessons-ledger#network-foreclose-needs-a-positive-control]]
+  [[pattern-catalog#alignment-certification]], [[lessons-ledger#network-foreclose-needs-a-positive-control]]
 
 ---
 
@@ -375,7 +375,8 @@ the other substrates.
   sharpen EXCEPTION vs CONFIRMED; the as-run result does **not** support the fragility claim for `05`.
 - **Links:** [[lessons-ledger#audit-is-two-axis]], [[lessons-ledger#noise-as-resource]],
   [[lessons-ledger#nudge-strength-is-task-scaled]], [[lessons-ledger#gradient-flow-is-the-ep-license]],
-  [[pattern-catalog#two-phase-contrastive-family]], [[pattern-catalog#the-audit-question]], [[verdict-registry]]
+  [[pattern-catalog#two-phase-contrastive-family]], [[pattern-catalog#the-audit-question]],
+  [[pattern-catalog#separation-metric-choice]], [[verdict-registry]]
 
 ---
 
@@ -495,7 +496,7 @@ the other substrates.
     *re-run the known-good baseline in the new harness and gate the whole comparison on it.*
 - **Links:** [[lessons-ledger#foreclosure-can-be-a-budget-artifact]], [[lessons-ledger#miracle-test-idiom]],
   [[lessons-ledger#parity-wall-is-passivity-not-co-location]], [[pattern-catalog#two-phase-contrastive-family]],
-  [[verdict-registry]]
+  [[pattern-catalog#alignment-certification]], [[verdict-registry]]
 
 ---
 
