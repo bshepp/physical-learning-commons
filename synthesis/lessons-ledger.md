@@ -325,6 +325,17 @@ the other substrates.
   - `01 coupled-learning-networks` — the resistor rule `Δg ∝ (ΔV_free)² − (ΔV_nudged)²` is the **same**
     two-read contrastive difference → predict the same fragility; the β→0 keystone limit (clean signal ∝ β,
     noise β-independent) is the *most* exposed. Test read noise in the relaxations before a hardware claim.
+    - **TESTED by `07-flow-network-build` (2026-06-29) — CONFIRMED (fragile).** `07` (the hardware-transfer arm
+      of `01`) swept read noise in the flow rule's training relaxations (16 seeds, independent vs common-mode,
+      radius-Poiseuille net). With a **passing σ=0 positive control** (SNR 9.9 — the clean rule learns the task),
+      the rule **forecloses below realistic read noise**; mechanism confirmed (independent collapses before
+      common-mode; smaller β forecloses earlier — Effect A). Frozen verdict **FORECLOSE (provisional)** → the
+      naive two-read rule is **not** printed; the build redirects to a single-read / directed-aging update
+      (see [[hardware-paths]]). **This decouples gradient-flow from read-noise robustness:** `07`'s flow net is
+      gradient-flow (like `05`) yet fragile (unlike `05`), so the `05` EXCEPTION is **not** explained by
+      gradient-flow alone (see [[lessons-ledger#gradient-flow-is-the-ep-license]]). **Metric caveat:** `07` used
+      a noise-robust class-mean gap (its extreme-statistic separation failed its own σ=0 control), so its
+      σ-multiplier is **not commensurable** with `02`/`05` — read it as *side*, not magnitude.
   - `05 chemical-reaction-network` — the chemical-EP rule is two-phase/contrastive; a noisy concentration
     read of the two phases should carry the same tax. Budget measurement noise *in the relaxations*.
     **TESTED 2026-06-23 (noise study C) → leans the *opposite* way (EXCEPTION), with a confound — see the
@@ -493,6 +504,14 @@ the other substrates.
   - `01 coupled-learning-networks` — the resistor/flow net minimizes a co-content and the elastic net
     minimizes elastic energy (both genuine gradient flows): *that* is why their keystones hit ρ→1. `05`'s
     driven-CRN contrast is the cautionary mirror of the same principle.
+- **Refinement (`07-flow-network-build`, 2026-06-29) — gradient-flow licenses *rigor*, not *read-noise
+  robustness*.** `07`'s flow net is a genuine gradient flow (why `01`'s keystone hits ρ→1), yet its two-read
+  update **forecloses** under read noise (H5 CONFIRMED-fragile), whereas `05`'s gradient-flow chemical rule
+  *tolerated* it. So gradient-flow structure certifies that the local contrast *is* the gradient (ρ→1) but says
+  **nothing** about whether that gradient survives read noise in the relaxations — those are **independent
+  axes**. Do not infer read-noise tolerance from gradient-flow (the apparent `05` "gradient-flow → tolerant"
+  link is not causal; the cleanest gradient-flow case, `07`, is fragile). See
+  [[lessons-ledger#contrastive-update-is-read-noise-fragile]], [[hypotheses]] H5.
   - `03 energy-based-ising` — the Ising energy IS the Lyapunov function, so CD/EP inherit the license
     (modulo the finite-sample noise tax, [[lessons-ledger#noise-as-resource]]).
   - `02 memristive-crossbar` / `04 photonic-mzi-mesh` — before trusting a local contrastive update, confirm

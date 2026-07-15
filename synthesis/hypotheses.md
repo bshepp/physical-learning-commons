@@ -57,6 +57,23 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
     *tolerant* side. So H5 should be **restated**: a co-located contrastive update *can* be read-noise-fragile,
     but **how** fragile is substrate-dependent — establish it per-substrate, don't assume `02`'s wall. Honest
     scope: a fixed-budget convergence confound left the β→0 limit (the most-exposed point) untested-as-
-    pre-registered; a clean re-run (epochs scaled per β) would sharpen EXCEPTION vs CONFIRMED. `01`'s resistor
-    coupled-learning prediction remains **OPEN**. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]]
-    (the EXCEPTION refinement) + [[verdict-registry]] (05 noise-studies note).
+    pre-registered; a clean re-run (epochs scaled per β) would sharpen EXCEPTION vs CONFIRMED. `01`'s resistor/flow
+    coupled-learning prediction is now **CLOSED by `07`** (next bullet). See
+    [[lessons-ledger#contrastive-update-is-read-noise-fragile]] (the EXCEPTION refinement) + [[verdict-registry]]
+    (05 noise-studies note).
+  - **`07` result (2026-06-29) — prediction CONFIRMED on the flow/resistor rule, and it DECOUPLES gradient-flow
+    from read-noise robustness.** `07-flow-network-build` (the hardware-transfer arm of `01`) swept read noise in
+    the training relaxations of `01`'s flow/resistor two-read rule `Δg ∝ (ΔV_free)²−(ΔV_nudged)²` (16 seeds,
+    independent vs common-mode control, radius-Poiseuille net). With a **passing σ=0 positive control** (SNR 9.9 —
+    the clean rule learns the task), the rule **forecloses below realistic read noise**, mechanism confirmed
+    (independent collapses before common-mode; smaller β forecloses earlier — the `(η/β)` amplification,
+    Effect A). Frozen verdict **FORECLOSE (provisional)**. **The key cross-project point:** `07`'s flow net is
+    **gradient-flow by construction** (minimizes power/co-content) — the *same* property read as putting `05` on
+    the *tolerant* side — yet `07` is **fragile**. So **gradient-flow licenses EP rigor (ρ→1) but does NOT
+    determine the read-noise side** ([[lessons-ledger#gradient-flow-is-the-ep-license]]): the two *cleanest* data
+    points (`02`, `07`) are both fragile, and the lone tolerant-leaning one (`05`) carried a convergence confound.
+    **Metric caveat:** `07` scored with a noise-robust **class-mean gap** (its pre-registered extreme-statistic
+    separation failed its own σ=0 control), so the σ-multipliers across `02`/`05`/`07` are **NOT commensurable** —
+    compare *which side*, not magnitudes. H5 restated again: a two-read co-located update *can* be
+    read-noise-fragile; **how** fragile is substrate-dependent and **not predicted by gradient-flow** — establish
+    it per substrate. See [[verdict-registry]] (07 row + note) + [[hardware-paths]] (07 redirect).
