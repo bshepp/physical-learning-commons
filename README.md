@@ -62,3 +62,7 @@ Compute first; foreclosure is a valid outcome; observation kept separate from
 interpretation; pre-registered verdicts. See `../README.md` for portfolio
 conventions, `SEED.md` for this project's brief, and
 `docs/superpowers/specs/` for the design.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE). Copyright 2026 Brian Sheppard.
