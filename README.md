@@ -1,8 +1,8 @@
 # Physical-Learning Commons
 
 The **meta-project** of the physical-learning-substrates portfolio: it *records,
-adapts, and synergizes* the common lessons of `01`–`05` and the `self-assembly`
-parent line. It is simultaneously a **knowledge commons** and a **code commons**,
+adapts, and synergizes* the common lessons of `01`–`09` and the seed line
+(`co-located-ionic-computing`, formerly `self-assembly`). It is simultaneously a **knowledge commons** and a **code commons**,
 joined by a human-triggered synergy loop.
 
 This is project `00`. The portfolio's throughline question — asked of every project
@@ -24,7 +24,8 @@ This is project `00`. The portfolio's throughline question — asked of every pr
    for findings docs and candidate modules, **or** a sibling stages a
    **promotion-branch handoff** (`promote/<NN>-<topic>` + `PROMOTION-<NN>.md`,
    local/unpushed) that the resident `00` agent reviews → merges (`--no-ff`) →
-   advertises → deletes.
+   advertises → deletes. (With no branch staged, the `00` agent harvests directly from
+   the siblings' current commits — the 2026-12-24 sweep ran this way.)
 2. **Curate** — a human + agent decide what is a real lesson or reusable asset;
    lessons go to `synthesis/`, code is generalized into `commons/` with provenance.
 3. **Advertise (down)** — regenerate `BULLETIN.md`.
@@ -39,20 +40,27 @@ reviews and merges). `00` never edits a sibling's code or findings.
 
 ## Status
 
-Active. Six promotion sweeps have landed — most `commons/` modules are now **Tier 1
-canonical** (filled from siblings): `constitutive` / `network` / `solver` /
-`coupled_learning` / `tasks` / `audit` (two-axis), the elastic trio (`spring_network` /
-`mechanical_solver` / `mechanical_learning`), and `energy.py` — the first **gradient-flow**
-substrate (from `05`). Remaining: `baselines` is Tier 2 (one open reconcile — merge `02`'s
-two-ceiling `ceilings.py`), and `harness` is still a stub. Every sibling now has a result
-(`self-assembly` BOUNDARY + Stage-2b interim; `01` A-PASS/B-FORECLOSE; `02`/`03`/`04`/`05`
-PASS). See `BULLETIN.md` for the per-sibling scoreboard and what's newly available.
+Active. Last sweep: **2026-12-24**. Every `commons/` module is **Tier 1 canonical** (filled
+from a sibling) except `harness`, the last stub: `constitutive` / `network` / `solver` /
+`coupled_learning` / `tasks` / `baselines` (two-ceiling menu) / `audit` (two-axis), the
+elastic trio (`spring_network` / `mechanical_solver` / `mechanical_learning` — carrying
+`01`'s November solver-seam fix since 2026-12-24), and `energy.py`, the first
+**gradient-flow** substrate (from `05`).
+
+Where the portfolio stands: the simulation siblings each have a result (seed BOUNDARY +
+Stage-2b interim; `01` A-PASS / B-FORECLOSE, plus a mechanical network-scale PASS on
+friendly tasks; `02`/`03`/`04`/`05` PASS). The hardware-facing siblings have run their
+pre-registered **sim gates and bought nothing**: `06` foreclosed at its transfer gate, `07`
+is redirected, `08` passes as an inference-grade object with a purchase licensed for
+characterization, `09` (owned hardware) is scaffolded and unrun. **In-fabric learning is
+not achieved on any hardware model.** See `BULLETIN.md` for the per-sibling scoreboard and
+`synthesis/hardware-paths.md` for the hardware tier.
 
 ## Running
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q        # 84 passed, 1 skipped (only `harness` skips — it's the last stub)
+python -m pytest -q        # 95 passed, 1 skipped (only `harness` skips — it's the last stub)
 python harvest/harvest.py  # run a harvest sweep (prints a table + writes JSON)
 ```
 

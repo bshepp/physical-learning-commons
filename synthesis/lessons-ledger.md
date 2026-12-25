@@ -106,6 +106,24 @@ the other substrates.
   resource on the **strongest** learner for the substrate, not the most physically literal one — `05`'s
   clean route (a chemical-Langevin diffusion on the *energy*-based net, which **does** separate the tasks)
   remains the open test. The SSA machinery is reusable for any literal CRN (advertised in PROMOTION-05-noise-studies).
+- **Refinement (`01` elastic, B0-anneal, 2026-11-08; harvested 2026-12-24) — annealed *read* noise is a
+  resource in the two-read family too, if it starts at about 10× the contrast.** `01`'s read-noise sweep saw
+  a noise-helps *transient* below the wall (best error along the noisy trajectory ~100× below the clean
+  run's, then drift), flagged it as a selection effect, and ran the clean test: a pre-registered three-arm
+  comparison on the mechanical allostery "amplify" task (2000 epochs, seeds 0–2) — clean / constant σ at
+  that β's independent-read wall / σ annealed linearly from the wall to zero. **β = 0.05** (σ₀ = 1e-3 ≈ 11×
+  the median per-bond contrast): annealed finals 2.06e-3 / 9.72e-4 / 6.08e-3 against clean 1.69e-2 /
+  6.48e-3 / 2.25e-2 — every seed ends 4–8× below clean → **NOISE-HELPS**. The constant-noise arm ends
+  2–50× *above* clean, so the gain is the anneal's, not the noise's. **β = 0.2** (σ₀ = 1e-2 ≈ 27× the
+  contrast): annealed finals 2–3× *above* clean → **NOISE-HURTS**; starting that high throws the early
+  trajectory too far. The operative variable is σ₀ relative to the **contrast**, not to the wall.
+  *Interpretation:* `03`'s "a gentle anneal turns the tax into help" reproduces on a mechanical substrate,
+  and this is the first *positive* use of read noise in the two-read family — it qualifies
+  [[hypotheses]] H2's "does not transfer to the contrastive weight-update signal" (it does, annealed and
+  correctly scaled). `01`'s reading of the mechanism: stochastic exploration on a loss whose clean
+  gradient flow is slow (its clean runs had not plateaued at 6000 epochs). Caveats: three seeds, one task,
+  one lattice; a schedule sweep (anneal from a fixed ~10× multiple of the measured contrast at each β) is
+  the natural follow-up.
 - **Links:** [[pattern-catalog#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
   [[lessons-ledger#contrastive-update-is-read-noise-fragile]], [[verdict-registry]]
 
@@ -174,7 +192,20 @@ the other substrates.
     decay+headroom (m≥4); by N=8 decay-relief-alone (`TAU_DECAY ≳ 1e4`) suffices; headroom-alone never
     recovers. So the binding regime is a realistic device spec that *eases as the mesh scales*. Caveat: the
     intensity-readout control (parity2) is near-boundary at larger N (AMBIGUOUS at N=6).
-- **Links:** [[verdict-registry]], [[pattern-catalog#noise-as-resource]]
+  - **`06` done (2026-06-25; harvested 2026-12-24) — the first *transfer* verdict, and it is a FORECLOSE.**
+    `02`'s idealized PASS does not survive a realistic discrete-memristor population (yield 0.09, median
+    device dead), although each non-ideality had looked survivable alone. This lesson's adaptation —
+    "report which non-ideality binds" — turns out to be insufficient when read from one-at-a-time sweeps;
+    see [[lessons-ledger#non-idealities-interact]].
+  - **`08` done (2026-06-25 → 2026-11-08; harvested 2026-12-24) — on a floating-gate model the binder is
+    update *nonlinearity*, not precision or retention.** For the buildable one-read rule a single cell at
+    raw ν = 3 forecloses even at infinite precision (SNR 0.20), while a high-precision closed-loop
+    operating point (effective ν ≈ 2) passes (10.9). The device-faithful weight for the buyable family —
+    an injection-only **differential pair** — passes at raw ν = 3 (7.86) and moves the cliff to ν ≈ 5;
+    `08` notes the win comes from cells starting at the bottom of their range with a device-set step
+    decay, not from the renormalization its hypothesis had named (0 erases at the nominal). All
+    inference-grade: the gradient is still computed off the array.
+- **Links:** [[verdict-registry]], [[pattern-catalog#noise-as-resource]], [[lessons-ledger#non-idealities-interact]]
 
 ---
 
@@ -214,6 +245,22 @@ the other substrates.
     entry's worked example — rather than elevated to a standalone lesson, because the general principle is a
     **budget-artifact sibling** and is cross-linked from [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
     its natural home for discovery.)*
+  - **`01` data point (2026-11-08; harvested 2026-12-24) — `lr = η` is not a matched effective step.** A
+    "local rule vs matched-budget GD at lr = η" comparison silently assumes the local update has the same
+    magnitude as `η∇L`. It does not, and the ratio is substrate-dependent: measured at init,
+    `|Δθ_local| / |η∇L|` is **≈1.7–2.0** on `01`'s linear resistor net and **0.66** on its elastic lattice
+    (cosine 1.0000 in both). So Experiment A's "local error below the offline baseline" is a plain
+    step-scale effect (harmless to its PASS, which needs only ≤ 1.15× the baseline plus alignment). On the
+    elastic lattice the edge over GD is real but has a different cause — conditioning: the loss Hessian's
+    largest eigenvalue is 2.09, so GD is stable only for lr < 0.96 and the "matched" lr = 1 sat just above
+    its stability edge, while the finite-β update turns smoothly away from the gradient on stiff directions
+    (cosine 1.000 → 0.65, magnitude ratio 0.66 → 0.28 by epoch 1500) and never spikes — an implicitly
+    damped step. **Measure the ratio at init and report it beside any local-vs-GD comparison**, alongside
+    β and `η/β`.
+  - **`08` data point (2026-12-18)** — β is also a read-noise lever well beyond `02`'s swept range: on the
+    FG nominal the two-read rule fails at β = 1 and passes at β = 3–20 once each synapse averages its
+    contrast. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]] (and the unreconciled
+    tension with `02`'s saturation near β ≈ 0.5 noted there).
 - **Links:** [[pattern-catalog#two-phase-contrastive-family]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
   [[lessons-ledger#contrastive-update-is-read-noise-fragile]]
 
@@ -249,6 +296,19 @@ the other substrates.
   **init weights** (or any non-degenerate state with a substantial gradient), restoring the weights so Δw
   and ∂L/∂w are taken at the *same* point. Alignment is a *rule-direction* property — measure it where the
   signal is large, decoupled from how far training has converged.
+- **Refinement (`01` Experiment A2, 2026-11-06; harvested 2026-12-24) — the β→0 limit is quadratic, and
+  two scoring traps.** On a heterogeneous 5×5 resistor net the keystone deviation follows **1 − ρ = c·β^2.00**
+  over six decades (β = 0.5 … 1e-6; successive decades differ by 100.0 to three digits; no numerical floor
+  in double precision). Reason: for a linear net the per-edge contrast is the gradient plus a term first
+  order in β, and ρ measures an angle, so the deviation is second order. This gives a *quantitative*
+  keystone — check the slope, not just "ρ looks close to 1" — and it means the feared "smaller β → more
+  numerical noise" trade-off does not exist in a clean simulation; it appears only with read noise, as
+  `η/β` amplification. Two traps the same run exposed: **(1) the sign of a zero is noise** — a symmetric
+  lattice had 2 of 12 edges with an exactly zero gradient, dragging all-edge sign-match to 0.83 while ρ
+  was 1.000; score sign-match over components with |grad| above a small fraction of the maximum
+  (`sign_match_significant`). **(2) A purely relative verdict compares machine zeros** — the first run
+  returned FORECLOSE because 1.2e-29 > 1.15 × 2.2e-31; a relative pass criterion needs an absolute floor.
+  Both were measurement fixes recorded after seeing a first run, not threshold moves.
 - **Links:** [[pattern-catalog#the-audit-question]], [[pattern-catalog#two-phase-contrastive-family]],
   [[pattern-catalog#alignment-certification]], [[lessons-ledger#network-foreclose-needs-a-positive-control]]
 
@@ -265,7 +325,20 @@ the other substrates.
   features, not learning.
 - **Adaptations:** any project testing a learning rule runs the frozen-hidden control first;
   record it in `tasks.py`/`baselines.py`. Sharpens the representability-vs-learnability audit.
-- **Links:** [[verdict-registry]]
+- **Refinement (`08-floating-gate` Phase 1d, 2026-12-18; harvested 2026-12-24) — a task's symmetry can
+  hide a rule's main non-ideality.** Adequacy is not only "does the task need hidden-layer credit
+  assignment"; it is also "does the task let the rule's dominant error show". The 8 parity-3 patterns with
+  ±1 inputs are closed under negation, the labels flip sign with the pattern, and the network is odd — so
+  the free and nudged node voltages of pattern −x are exactly the negatives of those of x (`08` checked:
+  maximum deviation exactly 0, on 10 seeds, at init and after training, for β = 3 / 10 / 20). Any per-edge
+  quantity that is **odd** in the voltages therefore sums to exactly zero over the pattern set; only even
+  quantities (such as the co-content) survive. Consequence: a rule that integrates an odd quantity would
+  see a fixed measurement offset cancel exactly, and look immune to its main non-ideality for a reason
+  that does not transfer to any other task. **Before piloting a new update rule on the portfolio's
+  standard parity-3 / ±1 benchmark, check the parity of the rule's signal and of its dominant error term
+  under the task's symmetry; if they differ, use a task without that symmetry.** `02`, `06` and `08` all
+  share this benchmark.
+- **Links:** [[verdict-registry]], [[lessons-ledger#contrastive-update-is-read-noise-fragile]]
 
 ---
 
@@ -295,10 +368,41 @@ the other substrates.
   so the free and nudged phases no longer share a basin and the two-phase rule is ill-defined
   (multistability foreclosure; worst-seed jump-rate 0.26 > 0.20). The keystone still holds (local update →
   true gradient, ρ→1, sign-match 1.0 as β→0; audit 100% physics-local).
+  *[The jump-rate evidence for (b) was a solver artifact, withdrawn by `01` on 2026-11-06. Leg (b) is
+  re-established in a measured, corrected form — read the Correction below before citing this entry.]*
 - **Interpretation:** the regime expressive enough to *maybe* separate parity is the regime where the
   learning rule **breaks down**; the regime where the rule is well-defined is **not expressive enough**. A
   substrate-level pincer — *not* a failure of co-located learning (the mechanism is confirmed, now on a
-  nonlinear elastic substrate). Confirms hypothesis H3.
+  nonlinear elastic substrate). Confirms hypothesis H3 (in the corrected form below).
+- **Correction (`01`, 2026-11-06; harvested 2026-12-24) — leg (b)'s June evidence was a solver artifact; the
+  pincer stands, with its second leg re-measured and its mechanism restated.**
+  - *Observed.* The June jump rates (0.19 / 0.00 / 0.26) and the two `−inf` baselines were the free-phase
+    Newton solve failing its line search when **cold-started from the reference geometry** on pre-stressed
+    lattices whose equilibria are unique and stable (eight random starts converge to one minimum; smallest
+    tangent-stiffness eigenvalue +0.028). Under the corrected seam (warm start + a damped-minimizer
+    fallback) every jump rate is **0.00** and Experiment B at d = 0.1 is a pure
+    **FORECLOSE-REPRESENTABILITY** (local separation −0.072 / −0.062 / −0.073; ρ at init 1.000 on every
+    seed). **B2** re-probed the representability leg against the budget-artifact lesson — a scale-free
+    objective (Walsh parity purity), L-BFGS with a saturation trace, and a gradient-free optimizer:
+    separation is negative in **all 42** solvable offline optima. **B3** then *measured* multistability by
+    multi-start minimization of each learned configuration over d = 0.1–0.5. Minima are unique at d = 0.1;
+    25–38% of patterns are bistable at d = 0.2 with separation still negative; at d ≥ 0.3, 50–88% of
+    patterns have 2–5 minima, the rule's own readouts separate parity-3 (all three seeds at d = 0.5:
+    +0.29 / +0.45 / +0.12), and re-evaluated at each pattern's lowest-energy minimum the separation is
+    strongly negative (−0.44 … −0.64). Per-d verdicts: FORECLOSE-REPRESENTABILITY (d ≤ 0.2),
+    MULTISTABLE-HYSTERETIC (d ≥ 0.3). No deformation yields PASS-ROBUST.
+  - *Interpretation.* Both legs are now data. Leg (a) is unchanged and stronger (budget-robust by B2). Leg
+    (b)'s mechanism is restated: not "the two-phase rule becomes ill-defined where the lattice buckles",
+    but **"the readout becomes hysteretic"**. The parity channel grows large exactly where the energy
+    landscape becomes multi-welled, and there the rule — which always compares a nudged state in the
+    *same* well, so the keystone still holds within a basin — sculpts whichever wells the warm-started
+    path selected. The separation is basin selection along the trajectory, not a property of the lattice:
+    reset the lattice and it is gone. **Cite the pincer in this form:** *representability foreclosure at
+    small deformation; hysteretic (basin-selection) separation, not a lattice property, at large
+    deformation.* The methodological lesson is its own entry:
+    [[lessons-ledger#stability-is-measured-not-inferred]].
+  - Source: `01` @ `eb642de` — `docs/superpowers/specs/2026-06-19-experiment-b-findings.md` (2026-11-06
+    addendum), `2026-11-05-experiment-b2-findings.md`, `2026-11-06-experiment-b3-findings.md`.
 - **Adaptations:**
   - `03 energy-based-ising` — the designated next move: discrete spins are non-monotone **by construction
     with no buckling/multistability penalty**, so they escape the pincer.
@@ -307,7 +411,12 @@ the other substrates.
     is *cheap* in basin structure.
   - general — when choosing an escape substrate, ask not just "is it non-monotone?" but "does its
     non-monotonicity come bundled with multistability?"
-- **Links:** [[verdict-registry]], [[pattern-catalog#maximum-principle-wall]], [[pattern-catalog#two-phase-contrastive-family]]
+  - **(2026-12-24, from `01`-B3)** — on any multi-basin substrate, a *positive* separation read off the
+    trained trajectory is not yet a result: re-find each pattern's state from independent starts and score
+    at the lowest-energy (or protocol-defined) state. `01`'s Experiment C design takes the other branch
+    deliberately — make the basin selection itself the computation.
+- **Links:** [[verdict-registry]], [[pattern-catalog#maximum-principle-wall]], [[pattern-catalog#two-phase-contrastive-family]],
+  [[lessons-ledger#stability-is-measured-not-inferred]], [[hypotheses]] H3
 
 ---
 
@@ -373,10 +482,63 @@ the other substrates.
   lesson — the two-read tax is real but its severity is **substrate-dependent**, and a gradient-flow chemical
   net can sit on the tolerant side of it. A clean re-run (epochs scaled per β, re-pre-registered) would
   sharpen EXCEPTION vs CONFIRMED; the as-run result does **not** support the fragility claim for `05`.
+- **Refinement (`01` elastic, B0-noise, 2026-11-06; harvested 2026-12-24) — a third confirmed-fragile
+  substrate, and the first with the β-scaling resolved.** `01` injected read noise into the two
+  bond-extension reads of the *mechanical* two-phase rule on its allostery "amplify" task (the σ=0 control
+  learns; seeds 0–1, β ∈ {0.05, 0.2}, decade σ grid, independent vs common-mode). Independent-read wall at
+  **σ = 1e-3 (β = 0.05)** and **1e-2 (β = 0.2)**; common-mode shows **no wall** up to 1e-2 at either β.
+  Pre-registered `verdict_b0_noise` = **H5-MECHANISM-CONFIRMED** — a *mechanism* verdict, because no
+  hardware-realistic σ exists for this medium, so there is no "side of realistic" to report. In signal
+  units the wall sits at ≈10× the median per-bond contrast |e_nudged − e_free| at both β (≈11× and ≈27×,
+  within the decade grid), and that contrast scales with β: **the elastic two-read rule tolerates
+  independent read noise up to roughly 10× its own per-bond contrast.** At the wall the failure is
+  parameter drift (rest lengths random-walk into the clip bounds), not buckling. Below the wall the noise
+  transiently *helps* — tested properly by the annealed follow-up, see
+  [[lessons-ledger#noise-as-resource]]. Tally: fragile on `02` (memristive), `07` (flow), `01` (elastic);
+  `05` (chemical) remains the lone tolerant-leaning point; gradient-flow again does not confer robustness.
+- **Refinement (`08-floating-gate`, 2026-06-24 → 2026-12-18; harvested 2026-12-24) — the wall is not a
+  property of the two-read rule itself; with a strong nudge and per-synapse averaging it converts into a
+  *matching* requirement.** Three results, in order:
+  1. **The split reproduces on a floating-gate device model** (Phase 0, provisional `σ_fg` = 0.01): the
+     one-read half-co-located rule holds SNR 15.45, the two-read rule reads 0.00 (σ=0 controls: 8.37 /
+     9.68). `06` saw the same on a memristor model (two-read 0.00 at every nonzero device read noise; 9.68
+     at σ=0).
+  2. **A post-hoc 2×2 with the missing σ=0 control corrected the attribution** (2026-12-16). Phase 1 had
+     blamed the write side "even with read noise removed" — untested. With clean reads the two-read rule
+     **passes** on every write variant (FG nominal: 6.57, 10/10 seeds), so read noise is what forecloses
+     it at `σ_fg`. But the write side sets how far the noise must fall: at σ = 1e-4 (10⁴ averaged reads)
+     it passes on a linear, symmetric write (8.62) and reads 0 on the nominal one. Mechanism: read noise
+     randomizes the sign of a fixed-size pulse, and on a device whose up and down pulses differ a
+     random-sign pulse train drifts to the symmetry point `G* = 1/(1 + asym^(1/ν))` (predicted 0.646,
+     observed 0.646), erasing the weights. And what hurts is the read-noise **difference**, not its level:
+     fully shared noise at 5×`σ_fg` still passes, while one part in 10⁶ of unshared variance fails.
+  3. **Phase 1d — a pre-registered redirect gate on 20 held-out seeds.** A strong nudge (β = 10) with each
+     synapse integrating its own contrast over 10⁴ read pairs learns at `σ_fg`: SNR **5.70, 19/20 seeds**.
+     Both changes are needed (β = 0.1 at the same 3×10⁶-pair budget: 0/20; β = 10 with 100–300 pairs: 0).
+     So the read-noise foreclosure is **lifted in principle** — it belonged to the weak nudge and single
+     reads. It then fails the pre-registered *realistic* tier: a 0.1% gain error in the per-synapse
+     averager gives 2.50 (7/20), so `in_fabric_achieved = False`. The tolerance sits between 3e-4
+     (passes) and 1e-3 (fails). Mechanism, measured: on the input→hidden edges each phase integrates a
+     co-content of ≈9 while the contrast the rule needs is ≈0.008 at init and ≈0.002 once trained — one
+     part in a thousand, falling to one in five thousand — so a 0.1% gain mismatch adds a fixed-sign term
+     as large as the signal. **That is a bias, not noise: more averaging cannot remove it.** Cost for
+     scale: 3×10⁶ read pairs per run against 300 single reads for the off-array rule (~10⁴×).
+  - *Interpretation.* The general form of this lesson is **"a contrastive update subtracts two large,
+    nearly equal physical quantities."** Independent read noise is one way that subtraction fails; a gain
+    or offset mismatch between the two phases is the other, and it is the one averaging does not fix. The
+    requirement for an in-fabric contrastive learner is therefore two numbers, not one: per-write read
+    noise (here below ≈3–5×10⁻⁴ of the conductance span at β = 10) **and** phase matching of the
+    per-synapse integrator (a few parts in 10⁴). Whether a circuit can hold that matching is a circuit
+    question this simulator cannot settle.
+  - *Scope and an open tension.* Single-cell FG nominal, provisional device parameters, parity-3, not yet
+    run on `08`'s injection-only differential pair. `02` Stage 5.x reported the nudge's noise rescue
+    saturating near β ≈ 0.5 on its default device; `08` finds β = 3–20 passing with averaging on the FG
+    nominal. Different device configs and different scoring (final state vs best checkpoint) — **not
+    reconciled here**; treat "how far can β be pushed" as open per device.
 - **Links:** [[lessons-ledger#audit-is-two-axis]], [[lessons-ledger#noise-as-resource]],
   [[lessons-ledger#nudge-strength-is-task-scaled]], [[lessons-ledger#gradient-flow-is-the-ep-license]],
-  [[pattern-catalog#two-phase-contrastive-family]], [[pattern-catalog#the-audit-question]],
-  [[pattern-catalog#separation-metric-choice]], [[verdict-registry]]
+  [[lessons-ledger#non-idealities-interact]], [[pattern-catalog#two-phase-contrastive-family]],
+  [[pattern-catalog#the-audit-question]], [[pattern-catalog#separation-metric-choice]], [[verdict-registry]]
 
 ---
 
@@ -422,6 +584,11 @@ the other substrates.
     show saturation (e.g. solved-fraction vs steps plateaus); a foreclosure under one fixed budget is
     *provisional*. `01`-B is the contrasting good case — its elastic foreclosure is pincer/theorem-backed and
     budget-robust, not an artifact.
+    *(Updated 2026-12-24: this held up, and `01` checked it the right way. B2 re-ran the representability
+    leg with a scale-free objective, a saturation trace and a second optimizer class — negative separation
+    in all 42 offline optima, so that leg is budget-robust by measurement, not by assumption. "Theorem-backed"
+    was too strong: there is no theorem. And the pincer's **other** leg turned out to be an artifact of a
+    third kind — the equilibrium solver — see [[lessons-ledger#stability-is-measured-not-inferred]].)*
   - **report a graded metric beside the strict cliff.** `03` swapped the all-2ᵏ "solved" cliff for **graded
     mean-accuracy** (with the strict solved-fraction kept beside it as the existence gate) once it saw the
     cliff was zeroing out real partial-learning signal at k≥4. A pass/fail cliff hides exactly the
@@ -476,7 +643,7 @@ the other substrates.
   implementation artifact in the harness than a property of the substrate. This is the sibling of
   [[lessons-ledger#foreclosure-can-be-a-budget-artifact]] on the *learning* (not representability) side:
   both say a FORECLOSE can be an artifact — verify the *measurement apparatus* before trusting the verdict.
-  Corollary: a single-cell who-computes-the-update PASS ([[miracle-test-idiom]]) is **necessary but not
+  Corollary: a single-cell who-computes-the-update PASS ([[lessons-ledger#miracle-test-idiom]]) is **necessary but not
   sufficient** — indexing/credit-assignment/polarity bugs only manifest in multi-edge networks and sail
   through the single-cell test.
 - **Adaptations:**
@@ -494,9 +661,118 @@ the other substrates.
     positive control applied to the *negative* control: the rule you expect to fail is only interpretable
     once the rule you *know* works has proven the apparatus is sound (N passed: SNR 9.90, ρ 1.00). Pattern:
     *re-run the known-good baseline in the new harness and gate the whole comparison on it.*
+  - **(`01` B0, 2026-11-06; harvested 2026-12-24) — the elastic medium's positive control now exists.**
+    Experiment B certified the mechanical rule per step and foreclosed on parity-3, but had never shown
+    the rule *learning* anything at network scale. B0 ran the control this lesson asks for: mechanical
+    allostery in three variants relative to the untrained lattice's ratio — **attenuate PASS (3/3 seeds) ·
+    amplify AMBIGUOUS (2 seeds PASS; one learns to 2.6e-3 but trails matched-budget GD by 2.6×) · invert
+    PASS (3/3)**, 100% physics-local, init alignment ρ = 1.000 in every cell, no instability event. The
+    inversion needs pre-stress (rest lengths up to 1.6× geometry) — a non-trivial case. It beats
+    matched-budget GD in 7 of 9 cells; see [[lessons-ledger#nudge-strength-is-task-scaled]] for why that
+    comparison needs care. Run the positive control *before* the hard task, not five months after it.
 - **Links:** [[lessons-ledger#foreclosure-can-be-a-budget-artifact]], [[lessons-ledger#miracle-test-idiom]],
-  [[lessons-ledger#parity-wall-is-passivity-not-co-location]], [[pattern-catalog#two-phase-contrastive-family]],
-  [[pattern-catalog#alignment-certification]], [[verdict-registry]]
+  [[lessons-ledger#parity-wall-is-passivity-not-co-location]], [[lessons-ledger#stability-is-measured-not-inferred]],
+  [[pattern-catalog#two-phase-contrastive-family]], [[pattern-catalog#alignment-certification]],
+  [[verdict-registry]]
+
+---
+
+## stability-is-measured-not-inferred
+
+- **Source:** `01` @ `eb642de` — Experiment B0 findings + Experiment B's 2026-11-06 addendum + Experiment B3
+  findings (2026-11-06). Harvested 2026-12-24.
+- **Observed:** `01`'s elastic harness counted every solver `RuntimeError` as a buckling / multistability
+  event (by design: "crash-tolerance is intentional"). B0 traced one such event to its source: the
+  free-phase Newton solve, **cold-started from the reference geometry** on a lattice whose rest lengths had
+  drifted far from geometry, failed its line search — while the equilibrium it was looking for is
+  **unique** (eight random starts converge to one minimum) and **stable** (smallest tangent-stiffness
+  eigenvalue +0.028). A damped minimizer, or Newton warm-started from a neighbouring equilibrium, reaches
+  it in 2–8 iterations. One seam artifact had produced **three** wrong statements: Experiment B's
+  multistability leg (jump rates 0.19–0.26 → 0.00 under the corrected seam), B0 run 1's "amplification
+  drives the lattice into buckling" (withdrawn; 1 rescue in 6000 epochs afterwards), and the read-noise
+  sweep's "the tax is paid as buckling" (withdrawn; the failure is parameter drift). It had also reached
+  the commons: [[lessons-ledger#expressivity-multistability-pincer]] and [[hypotheses]] H3 cited the jump
+  rate. With stability *measured* instead, the margin drifts mildly (smallest eigenvalue 0.030–0.032 → 0.021–0.031
+  over 6000 epochs; amplification and inversion soften the lattice 10–30%, nothing approaches zero).
+  **The error runs the other way too** (B3): Newton converges to *saddles* as readily as to minima
+  (negative eigenvalues along the warm-started path at d ≥ 0.4), and a trained trajectory's readouts
+  separated parity-3 (+0.29 … +0.45 at d = 0.5) while the same configurations, re-solved from independent
+  starts and scored at their lowest-energy minima, did not (−0.44 … −0.64).
+- **Interpretation:** a solver that raises is reporting on **the solver and its start point**, not on the
+  physics. A crash-tolerant seam must distinguish *"the solver failed from here"* from *"no stable
+  equilibrium exists"* and count only the second as a physical event. More generally, any claim about
+  stability or multistability has to rest on a **measurement** — the smallest Hessian eigenvalue at the
+  returned point, the number of distinct minima from independent starts — in both directions: a crash is
+  not an instability (a false FORECLOSE), and a converged stationary point is not necessarily a minimum,
+  nor a trajectory's readout a property of the configuration (a false PASS). This is the third member of
+  a family: [[lessons-ledger#foreclosure-can-be-a-budget-artifact]] (the offline ceiling),
+  [[lessons-ledger#network-foreclose-needs-a-positive-control]] (the learning apparatus), and now the
+  **equilibrium solver**. In each, the verdict was reading the measurement apparatus.
+- **Adaptations:**
+  - `commons/` — **the fix is promoted (2026-12-24).** `mechanical_solver.relax_mech` reports
+    `info["min_eig"]`; `mechanical_solver.settle()` is the damped minimizer that never returns a saddle;
+    `mechanical_learning.free_phase_mech(..., x_init=None, robust=True)` warm-starts, falls back to
+    `settle()`, and rejects non-minima; `train_mech` returns `rescues` (solver events) separately from
+    `jump_rate` (instabilities) plus `min_eig_history`. **Anyone who ported the elastic trio before
+    2026-12-24 has the cold-start seam — re-port.**
+  - any substrate whose relaxation can fail to settle (`05`'s stiff ODE, the seed's transport solve, `03`
+    anneals) — when the solver raises or does not settle, retry from a warm start or with a more robust
+    method *before* recording a physical event, and log rescues separately from instabilities. `05`'s
+    "failure-tolerant end to end" precondition is the same idea on the integration axis.
+  - any multi-basin substrate — validate a positive separation by re-finding each state from independent
+    starts (`01`'s `experiment_b3.validate` is the worked example: multi-start `settle()`, distinct
+    minima, lowest-energy readout, smallest eigenvalue). Available for port from `01`.
+  - general — when a foreclosure's stated mechanism is "instability", ask for the measured margin.
+- **Links:** [[lessons-ledger#expressivity-multistability-pincer]],
+  [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
+  [[lessons-ledger#network-foreclose-needs-a-positive-control]], [[pattern-catalog#foreclosure-hygiene]],
+  [[hypotheses]] H3, [[verdict-registry]]
+
+---
+
+## non-idealities-interact
+
+- **Source:** `06-crossbar-build` @ `40b69cb` — Phase-1 transfer verdict (2026-06-25); `08-floating-gate` @
+  `d8a6110` — Phase-1 noise-interaction follow-up (2026-12-16). Harvested 2026-12-24. The first entry of
+  the **sim→hardware transfer** lesson family.
+- **Observed:** `06` asked whether `02`'s idealized PASS survives a realistic discrete memristor, before
+  buying one. **Phase 0** (read noise in the training relaxations only, evaluation held clean): the
+  buildable one-read rule holds SNR 11–16 across the literature read-noise band (≤ 5% of span) → **PASS**.
+  **Phase 1** (all six non-idealities at once, device read noise on training *and* inference, 100 devices
+  sampled from a frozen literature device card): yield **0.09**, median SNR **0.00**, retention −0.21 →
+  **FORECLOSE**. All 9 passing devices are 5-bit (32 levels); no 3- or 4-bit device passed, although `02`'s
+  isolated Stage-3 ablation had found ~4-bit sufficient. `n_levels` is the strongest correlate of SNR
+  (+0.384); read noise correlates negatively (−0.246). `08` found one such interaction mechanistically,
+  with a 2×2 that included the clean corner: its two-read rule passes with clean reads on every write
+  variant and fails at `σ_fg` on every write variant, but in between (10⁴ averaged reads) it passes on a
+  linear symmetric write and fails on the nominal one — neither read noise nor unequal write pulses alone
+  produces that foreclosure. `08`'s original Phase-1 text had attributed it to the write side "even with
+  read noise removed", without ever running σ = 0.
+- **Interpretation:** **clean-training, one-at-a-time ablations overstate hardware transferability.**
+  Non-idealities that are each survivable in isolation can interact destructively, so a transfer verdict
+  has to test the **full stack**, on **both axes** (training *and* inference path), over a **device
+  population** — exactly the gap between `06`'s Phase 0 (isolated: PASS) and Phase 1 (combined:
+  FORECLOSE). And an *attribution* ("X is the binder") needs a factorial control that includes the clean
+  corner; without it the named cause can be the wrong one. `06`'s own attribution is correlational over
+  the sampled population and should be read that way. This sharpens
+  [[lessons-ledger#idealized-pass-is-not-realistic-pass]]: reporting "which non-ideality binds" from
+  single-factor sweeps is not enough.
+- **Adaptations:**
+  - `02 memristive-crossbar` — scope the "~4-bit suffices" result to *isolated, clean-training*
+    conditions; under the full stack only 5-bit devices pass, and only ~27% of those.
+  - `04 photonic-mzi-mesh` — your OAT + leave-one-out + recovery sweep is already closer to factorial than
+    most; the missing piece is a device population.
+  - `07 flow-network-build` — when Phase-1 device noise is measured, run the full stack, and measure
+    **how much of the read noise is common to two reads taken one free/nudged interval apart**. A
+    single-read σ does not answer that, and `08` shows the unshared fraction is what matters.
+  - `09 fpaa-characterization` — report the measured non-ideality budget as a stack with interactions,
+    not as a per-factor list.
+  - every hardware arm — the gate order isolated → combined is deliberate; a Phase-0 PASS licenses
+    running Phase 1, nothing more. A follow-up that models device pre-selection, read averaging or pulse
+    co-design is a *new* pre-registered verdict, not a retune of the frozen one (`06`).
+- **Links:** [[lessons-ledger#idealized-pass-is-not-realistic-pass]],
+  [[lessons-ledger#contrastive-update-is-read-noise-fragile]], [[pattern-catalog#foreclosure-hygiene]],
+  [[hardware-paths]], [[verdict-registry]]
 
 ---
 

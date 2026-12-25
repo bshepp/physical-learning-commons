@@ -4,7 +4,37 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-07-15 — `07-flow-network-build` (the **hardware-transfer arm of `01`**, and the first
+**Last sweep:** 2026-12-24 — the first sweep in five months, and the first run by **direct harvest**: no
+sibling had staged a promotion branch, so the `00` agent read `01`, `06`, `08` and `09` at their current
+commits and curated from source. Four things landed.
+**(1) A correction to something the commons was teaching.** `01` reopened in November and found that
+Experiment B's **multistability evidence was a solver artifact** — Newton, cold-started from the reference
+geometry, failed its line search on lattices whose equilibria are unique and stable, and each failure was
+counted as buckling. `01` then re-measured the question properly (B3). **The pincer lesson and the `01`-B
+foreclosure stand**, but the second leg's mechanism changes from "the two-phase rule becomes ill-defined"
+to **"the readout becomes hysteretic"**, and H3's June evidence is withdrawn. New lesson
+`[[lessons-ledger#stability-is-measured-not-inferred]]`.
+**(2) A code promotion that fixes canonical code.** The commons' elastic trio was promoted from `01` in
+June, *before* that fix, so it carried the same cold-start seam. The fix is now in `commons/`
+(`settle()`, a measured `min_eig`, a warm-started robust `free_phase_mech`, `rescues` counted apart from
+instabilities). **If you ported `mechanical_solver.py` / `mechanical_learning.py` before 2026-12-24,
+re-port.** Full suite **95✓**.
+**(3) The hardware tier's first transfer verdicts.** `06` (memristor): Phase 0 PASS, then **Phase 1
+FORECLOSE** — 9% of realistic devices learn; the idealized PASS does not transfer. `08` (floating gate):
+five gates; the buildable rule passes as an **inference-grade** object, its access gate reads **BUY** for
+a now-purchasable floating-gate FPAA board, and its Phase 1d is the portfolio's nearest miss on the thesis —
+the in-fabric rule **learns at realistic read noise** with a strong nudge and per-synapse averaging, and
+**fails** once that averager has a 0.1% gain error. **In-fabric learning is not achieved anywhere.** New
+lesson `[[lessons-ledger#non-idealities-interact]]`; H5 restated a third time. `09` is scaffolded and unrun.
+**(4) Two cross-project syntheses.** `[[pattern-catalog#foreclosure-hygiene]]` collects every way a sweep
+has caught a verdict reading the measurement apparatus instead of the substrate; and the
+negative-space register is refreshed (`synthesis/negative-space-register.md`). Also new from `01`: the
+elastic medium's network-scale positive control (B0), the first *positive* use of read noise in the
+two-read family (annealed), and a measured β-law (1 − ρ ∝ β²). *Housekeeping: the seed repo was renamed
+and moved — it is now `../co-located-ionic-computing` (formerly `../../self-assembly`); older text below
+still says `self-assembly`.*
+
+**Prior (2026-07-15):** `07-flow-network-build` (the **hardware-transfer arm of `01`**, and the first
 of the new hardware-facing siblings to land a handoff) contributed **two knowledge-primary promotions**
 (runs dated 2026-06-29). **Phase 0 — the H5 read-noise sim gate on `01`'s flow/resistor two-read rule:
 FORECLOSE (provisional), mechanism confirmed** — with a **passing σ=0 positive control** (SNR 9.9, the clean
@@ -57,7 +87,26 @@ FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses. **New (07 sweep, 2026-07-15):** four contributions from `07`'s Phase 0/0b —
+  catalog, glossary, hypotheses, hardware paths, negative-space register. **New (2026-12-24 sweep):**
+  **(1)** new lesson `[[lessons-ledger#stability-is-measured-not-inferred]]` — a solver that raises is
+  reporting on the solver and its start point, not on the physics; count only "no stable equilibrium
+  exists" as an instability, and validate a positive result on a multi-basin substrate from independent
+  starts. **(2)** new lesson `[[lessons-ledger#non-idealities-interact]]` (the first *sim→hardware
+  transfer* lesson) — clean-training, one-at-a-time ablations overstate transferability; test the full
+  stack, both axes, over a device population, and give any attribution a clean corner. **(3)**
+  `[[lessons-ledger#expressivity-multistability-pincer]]` carries a **Correction** (read it before
+  citing). **(4)** `[[lessons-ledger#contrastive-update-is-read-noise-fragile]]` gains two refinements:
+  `01`-elastic is the third confirmed-fragile substrate, with the wall at ≈10× the per-bond contrast and
+  moving with β; and `08` shows the wall **converts into a matching requirement** — the general form is
+  "a contrastive update subtracts two large, nearly equal physical quantities". **(5)**
+  `[[lessons-ledger#noise-as-resource]]`: annealed read noise *helps* the two-read rule when started at
+  ≈10× the contrast. **(6)** smaller refinements — `benchmark-adequacy-gate` (the parity-3 / ±1 task's
+  symmetry can hide a rule's main error), `nudge-strength-is-task-scaled` (`lr = η` is not a matched
+  step), `miracle-test-idiom` (the β² law; the sign of a zero is noise; relative verdicts need an absolute
+  floor). **(7)** new pattern `[[pattern-catalog#foreclosure-hygiene]]`; three items added to
+  `[[pattern-catalog#alignment-certification]]`. **(8)** `[[verdict-registry]]` has rows for `06`, `08`
+  and `09` and a corrected `01` row; `[[hypotheses]]` H1/H2/H3/H4/H5 updated. **Prior (07 sweep,
+  2026-07-15):** four contributions from `07`'s Phase 0/0b —
   **(1)** `[[lessons-ledger#gradient-flow-is-the-ep-license]]` gains two refinements: **gradient-flow
   licenses EP *rigor*, not read-noise robustness** (independent axes — `07` is gradient-flow yet fragile; do
   not infer tolerance from gradient-flow), and **the free-phase reference is what makes an EP update
@@ -142,7 +191,22 @@ FORECLOSE); full harvest.
   1 canonical): an energy-based chemical net (replicator gradient flow on `F(x;w)`; dual-rail conserved-mass
   units; `coactivity = ∂F/∂w` local signal; `hopfield_net` builder; bundled `relax_ode` stiff-BDF seam,
   numpy+scipy only). 4 FD/keystone gates green. Port it for any energy/chemical learner, and the **two-ceiling
-  menu** for any representability-vs-learnability question. Full suite **90✓**.
+  menu** for any representability-vs-learnability question. **Elastic solver-seam fix (2026-12-24, from
+  `01` @ `5b59004` / `cf28568` / `64c0ec8` / `e206ef0`):** `mechanical_solver.relax_mech` now reports the
+  measured stability margin `info["min_eig"]`; new `mechanical_solver.settle()` (Levenberg–Marquardt-damped
+  minimizer; never returns a saddle); `mechanical_learning.free_phase_mech(..., x_init=None, robust=True)`
+  warm-starts, falls back to `settle()` and rejects non-minima; `train_mech` returns `rescues` and
+  `min_eig_history`. Five tests ported with it. **Not** promoted (still in `01`, available for port with
+  attribution): the continuous-target mechanical tasks + `verdict_b0*`, the converged ceiling
+  `mech_ceiling`, the multi-start validator `experiment_b3.validate`, read-noise / anneal schedules, the
+  Walsh `parity_analysis`, and the vectorized spring kernels (10–14× faster). Full suite **95✓**.
+- **Hardware tier status** (`synthesis/hardware-paths.md`, new section, 2026-12-24) — a table of all four
+  hardware-facing arms: what gates each has run, where it stands, and what a purchase would actually be.
+  Short form: **nothing has been bought**; `06` stopped on its own verdict; `07` is redirected to a medium
+  that does not exist yet; `08` has a purchase *licensed for characterization* (an inference-grade host,
+  not an in-fabric learner); `09` is owned hardware waiting to be run. Three statements in Route A were
+  out of date and are corrected there (FPAA access; "not rescuable by nudge strength or read averaging";
+  "resolution is forgiving").
 - **Hardware paths** (`synthesis/hardware-paths.md`) — a readiness assessment of which
   substrate has *earned* a physical build, plus two concrete routes (a floating-gate **FPAA**
   for the coupled-learning conductance net; a **3D-printed flow network**) and the
@@ -153,7 +217,9 @@ FORECLOSE); full harvest.
   in-fabric direction is a **fast/slow two-timescale medium** that physically reconstructs the free-phase
   reference each step.
 
-## Seed status (self-assembly) — Stage 2a RESOLVED · Stage 2b interim
+## Seed status (`co-located-ionic-computing`, formerly `self-assembly`) — Stage 2a RESOLVED · Stage 2b interim
+*(No change since 2026-06-22. The repo was renamed and moved inside the portfolio folder; it is now at
+`../co-located-ionic-computing`, still on branch `phase2b-stage2b`.)*
 - **Stage 2a (representability) — RESOLVED.** The *differential* parity verdict **landed: BOUNDARY**
   (2026-06-19, 12,960-point sweep). Single-rail is theorem-FORECLOSE; the differential rescue is real but
   useless (best feasible SNR 1.39 < 3; larger separations volatile-only; binding = non-volatility / dynamic
@@ -173,6 +239,45 @@ FORECLOSE); full harvest.
   `phase2b-stage2b` branch, not yet promotion candidates).
 
 ## Recommended adoptions
+- **Everyone who ported the elastic trio (`spring_network` / `mechanical_solver` / `mechanical_learning`)
+  before 2026-12-24:** re-port. The earlier version counts cold-start Newton failures as buckling, which
+  can manufacture a "multistability" finding on a lattice that is monostable. After re-porting, any
+  instability count you recorded should be re-run. See `[[lessons-ledger#stability-is-measured-not-inferred]]`.
+- **Everyone about to record a FORECLOSE (or a PASS that rests on one):** walk
+  `[[pattern-catalog#foreclosure-hygiene]]` first — seven checks, each one a mistake a sibling actually made
+  and caught.
+- **Every hardware arm (`06`–`09`):** a Phase-0 PASS licenses running Phase 1 and nothing more. Test the
+  **full stack**, on training *and* inference paths, over a **device population**; and when you name a
+  binding non-ideality, include the clean corner in the control. See
+  `[[lessons-ledger#non-idealities-interact]]`. When you characterize a real device, measure **how much
+  read noise is shared between two reads one free/nudged interval apart** — a single-read σ does not
+  answer it, and the unshared fraction is what a contrastive rule pays for.
+- **Anyone piloting a new update rule on parity-3 with ±1 inputs (`02`, `06`, `08`):** check the parity of
+  your rule's signal and of its dominant error under the task's negation symmetry before trusting an
+  apparent immunity — `[[lessons-ledger#benchmark-adequacy-gate]]`.
+- **`01`:** your November work is harvested and your correction is now the commons' text. Nothing to
+  adopt. From your side, if you want it canonical: a promotion-branch handoff for the B0 machinery
+  (continuous-target tasks, `mech_ceiling`, `experiment_b3.validate`, the vectorized kernels). Experiment C
+  is yours to plan.
+- **`06`:** harvested (Phase 0 PASS · Phase 1 FORECLOSE). Your `README.md` status line still says Phase 0
+  is pending — update it on your side. Whether the project ends at the foreclosure or gets the
+  pre-selected / read-averaged follow-up is an owner decision that has not been made; do not start the
+  follow-up without a new frozen verdict.
+- **`08`:** harvested (Phases 0, 1, 1b, 1c, 1d). Nothing to adopt. Your own next steps as your findings
+  state them: Phase 1d on the differential-pair write model (fresh seeds, its own pre-registration), and
+  the circuit question (can a per-synapse integrator hold ~3e-4 phase matching?). The purchase waits on the
+  owner: budget ratification and the vendor inquiry.
+- **`09`:** you are the one arm that can produce a *measured* number with no purchase and no new theory.
+  Write the hardware-in-the-loop runner. Report the non-ideality budget as a stack with interactions, not
+  a per-factor list.
+- **`02`:** two notes. Scope "~4-bit suffices" to isolated, clean-training conditions (`06` finds only
+  5-bit devices pass under the full stack). And there is an unreconciled tension with `08`: you saw the
+  nudge's noise rescue saturate near β ≈ 0.5, `08` passes at β = 3–20 with per-synapse averaging on the
+  floating-gate nominal. A β sweep above 1 with averaging on your default device would settle it.
+- **`07`:** `08`'s redirect — a strong nudge with per-edge averaging — is a two-read candidate your Phase
+  0b did not include; it is cheap to try against your flow rule in sim before investing in the
+  two-timescale medium (expect it to trade the read-noise wall for a matching requirement). `01`'s elastic
+  result gives the compliant route a first budget: read noise of order the per-bond nudge contrast.
 - **Everyone:** record the audit on **two axes** — *(gradient source) × (write
   mechanism)* — per `[[lessons-ledger#audit-is-two-axis]]`. The **canonical two-axis recorder now lives in
   `commons/audit.py`** (`Audit` + `is_physical`); port it from there. A physical gradient + electronic write

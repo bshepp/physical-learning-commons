@@ -1,6 +1,6 @@
 # Glossary
 
-Canonical definitions so all six repos use terms identically.
+Canonical definitions so every repo in the portfolio uses terms identically.
 
 - **Dual-role / co-located** — the signal being processed is the same physical
   event that reshapes the processor; compute and weight-update are one.
@@ -31,3 +31,25 @@ Canonical definitions so all six repos use terms identically.
   (the offline ceiling under-trained, or its scoring crashed): before recording FORECLOSE off
   a ceiling, scale its budget with problem size and confirm the measurement apparatus itself is
   sound (see `lessons-ledger#foreclosure-can-be-a-budget-artifact`).
+- **In-fabric / half-co-located / fully-co-located** — where the update is computed. *In-fabric* (fully
+  co-located): each element forms its own update from quantities at its own terminals and applies it by a
+  physical write. *Half-co-located*: the read and the write are physical, but a host computes the error or
+  gradient (e.g. the sign of one off-array gradient read). On the two-axis audit the first is
+  `(physical, physical)`, the second `(cpu, physical)`.
+- **Inference-grade** — a build or verdict whose weights are physical but whose gradient is computed off
+  the array: `(cpu, physical)`. A real, useful object (an analog inference accelerator that can be
+  trained in the loop), and **not** a co-located learner. `08`'s Phase-1 and Phase-1c PASSes are
+  inference-grade; `09` is inference by construction.
+- **Transfer gate / transfer verdict** — a pre-registered sim gate, run before any purchase, asking
+  whether an idealized PASS survives a device model: Phase 0 isolates read noise in the training
+  relaxations; Phase 1 applies the full non-ideality stack. A Phase-0 PASS licenses Phase 1, nothing more
+  (see `lessons-ledger#non-idealities-interact`).
+- **Rescue vs instability** — a *rescue* is a relaxation that Newton failed from its start point and a
+  damped minimizer then solved: a solver event. An *instability* is a relaxation with no stable
+  equilibrium to find: a physical event. Count them separately, and measure stability (the smallest
+  Hessian eigenvalue) rather than inferring it from failures (see
+  `lessons-ledger#stability-is-measured-not-inferred`).
+- **Hysteretic readout** — on a substrate with several equilibria per input, a readout that depends on
+  which basin the history selected rather than on the configuration alone. A separation that exists only
+  along the trained trajectory, and vanishes when each state is re-found from independent starts, is
+  hysteretic, not learned structure.

@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is `00`, the **meta-project / commons** of the `physical-learning-substrates`
 portfolio — *not* a code-only harness. It records, adapts, and synergizes the
-lessons of siblings `01`–`05` and the `self-assembly` parent line. Read
+lessons of siblings `01`–`09` and the seed line (`co-located-ionic-computing`, formerly
+`self-assembly`). Read
 `README.md`, `SEED.md`, and `docs/superpowers/specs/2026-06-18-meta-project-design.md`
 for the full charter; `BULLETIN.md` is the digest siblings read at session start.
 
@@ -41,7 +42,8 @@ good weights is *representability*, not *learning*.
    + a root `PROMOTION-<NN>.md` *in this repo* (local, unpushed, never touching
    `master`/`BULLETIN.md`) and you review → merge (`--no-ff`) → advertise → delete the
    branch. See the synergy loop. (Siblings are separate repos co-located on disk at
-   `../01-*`…`../05-*` and `../../self-assembly`.)
+   `../01-*`…`../09-*` and `../co-located-ionic-computing` — the seed, formerly
+   `../../self-assembly`; older docs still use that name.)
 
 ## The synergy loop (human-triggered sweep)
 
@@ -57,8 +59,13 @@ The core workflow of this repo. Run at sibling milestones, not continuously:
    **delete the branch**. This is how every promotion has landed so far: `01`
    (coupled-learning + elastic harness), `02` (Stage 3–5 findings), `04` (two-axis
    `audit.py` + field-readout resolution), `03` (noise-arc resolution), `self-assembly`
-   (Stage-2b network learnability + positive-control lesson), and `05` (the energy-based
-   chemical substrate `commons/energy.py` — the first gradient-flow substrate).
+   (Stage-2b network learnability + positive-control lesson), `05` (the energy-based
+   chemical substrate `commons/energy.py` — the first gradient-flow substrate), and `07`
+   (Phase 0 / 0b). The **2026-12-24 sweep is the exception**: no branch was staged, so it
+   ran path (a) end to end — the `00` agent read `01`, `06`, `08` and `09` at their current
+   commits, curated from source, and promoted one narrow code fix (`01`'s elastic
+   solver seam) with its tests. When harvesting directly, promote **corrections** to
+   canonical code, and leave new features for the sibling's own handoff.
 2. **Curate** — human + agent decide what is a real lesson (→ `synthesis/`) or a
    reusable asset (→ generalize into `commons/` with provenance).
 3. **Advertise (down)** — regenerate `BULLETIN.md` (what's newly available + who
@@ -69,7 +76,7 @@ The core workflow of this repo. Run at sibling milestones, not continuously:
 
 ```bash
 pip install -r requirements.txt           # numpy, scipy, pytest
-python -m pytest -q                        # 84 passed, 1 skipped (only `harness` still skips — the last stub)
+python -m pytest -q                        # 95 passed, 1 skipped (only `harness` still skips — the last stub)
 python -m pytest harvest/tests/test_harvest.py::test_name   # single test
 python harvest/harvest.py                  # run a sweep's harvest step → table + harvest_results.json
 ```

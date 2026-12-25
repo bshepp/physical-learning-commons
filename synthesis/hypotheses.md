@@ -6,6 +6,9 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
 - **H1 (gradient alignment transfers):** if `01` confirms the local coupled-learning
   update aligns with the true gradient as β→0, the same β→0 limit should predict
   contrastive-divergence behavior in `03`. Test by comparing alignment curves.
+  - **`01` now supplies its half of the comparison (A2, 2026-11-06):** on a heterogeneous linear resistor
+    net the deviation follows **1 − ρ ∝ β^2.00** over six decades, with no numerical floor. The `03` curve
+    to set beside it is still unrun — H1 stays **OPEN**. See [[lessons-ledger#miracle-test-idiom]].
 - **H2 (noise band is substrate-general) — REFINED (`02`/`03`, 2026-06-21):** the regularizing band is
   **role-specific, not universal.** It reappears as a *resource* for **write** noise in `02` (a dither that
   helps, like the seed's readout noise) and for *computation* in `03` (Boltzmann sampling) — but it does
@@ -14,11 +17,28 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
   bias taxes `03`. So "noise-as-resource" holds for readout/computation but **inverts to a tax on a two-read
   contrastive update.** See [[lessons-ledger#noise-as-resource]],
   [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
-- **H3 (the two-phase rule needs a unique equilibrium) — CONFIRMED (01-B, 2026-06-19):** substrates
-  with multistability (buckling elastic networks) *do* break the contrastive difference — `01`'s
-  Experiment B foreclosed partly via multistability (free/nudged phases lose a shared basin in the
-  buckling regime, worst-seed jump-rate 0.26). Graduated to
-  [[lessons-ledger#expressivity-multistability-pincer]]. Watch for it anywhere relaxation has multiple basins.
+  - **Qualified by `01` (B0-anneal, 2026-11-08):** the inversion is not absolute. **Annealed** read noise
+    in the elastic two-read rule, started at ≈10× the per-bond contrast, ends every seed 4–8× *below* the
+    clean run (NOISE-HELPS at β = 0.05); started at ≈27× it hurts (β = 0.2), and *constant* noise at the
+    same level is a tax. So in the two-read update the band exists but is **schedule- and
+    scale-dependent**: a tax when held, a resource when annealed from the right multiple of the contrast.
+    Three seeds, one task — a pre-registered first data point, not yet a general result.
+- **H3 (the two-phase rule needs a unique equilibrium) — CONFIRMED IN A CORRECTED FORM (01-B3,
+  2026-11-06; the 2026-06-19 evidence is withdrawn):** the original confirmation cited `01`'s Experiment B
+  jump rates (worst seed 0.26) as free/nudged phases losing a shared basin where the lattice buckles.
+  Those jump rates were a **solver artifact** (cold-started Newton failures on lattices with unique,
+  stable equilibria — [[lessons-ledger#stability-is-measured-not-inferred]]); under the corrected solver
+  seam they are all 0.00. `01` then measured multistability directly (B3, multi-start minimization) and
+  the hypothesis holds, restated: with multiple equilibria the rule does **not** become ill-defined — its
+  keystone still holds *within* a basin — but its **readout becomes hysteretic**. At d ≥ 0.3 most
+  patterns have 2–5 minima; the trained trajectory separates parity-3 while the same configurations
+  scored at their lowest-energy minima do not. So what a unique equilibrium buys is that the learned
+  function is a property of the *configuration* rather than of the *path*. Graduated to
+  [[lessons-ledger#expressivity-multistability-pincer]] (see its Correction). Watch for it anywhere
+  relaxation has multiple basins — and note the open branch `01`'s Experiment C design takes: use the
+  basin selection as the computation instead of avoiding it. Its first measurement is a scratch probe on a
+  4-node snap device, not yet a module: the two-phase rule crosses a snap on its own and learns a bistable
+  switch, with alignment ≈ 1 in both wells and degrading to ≈ 0.5 only near the fold.
 - **H4 (compliant flow/mechanical nets escape the wall and are printable):** a *rigid*
   Hagen–Poiseuille flow network is linear → it shares the monotonicity wall. A **compliant**
   channel (deformable wall; cf. the Starling resistor) is **pressure-dependent → nonlinear**, a
@@ -37,6 +57,14 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
     Phase-0b refinement). The open crux sharpens: directed aging learns only if the material **reconstructs
     the current free-phase state** — the diagnosed candidate is a **fast/slow two-timescale** medium where a
     fast mode physically plays the free-relaxation role each step. See [[verdict-registry]] (07 Phase 0b).
+  - **`01` elastic results (2026-11-06) — two numbers and one constraint for the compliant route.** (1)
+    The elastic medium is a working co-located learner on tasks it can represent: B0 learns mechanical
+    allostery at network scale, including a **sign inversion** that needs pre-stress. (2) Its two-read
+    rule tolerates independent read noise only up to ≈10× the per-bond nudge contrast, so a compliant
+    build needs either a read path that good or a single-read / in-fabric-reference rule — the same
+    conclusion `07` reached on flow. (3) The nonlinearity that could escape the wall arrives with
+    multistability, and there the readout is hysteretic (H3): a protocol-free rule must keep the lattice
+    monostable (then parity is unrepresentable) or make basin selection the computation.
 - **H5 (a co-located contrastive update is read-noise-fragile; a single-read update is not) — from `02`,
   2026-06-21:** when a co-located rule computes its update as a *difference of two independent physical
   reads* (free − nudged), read noise in the relaxations is amplified — subtracting two large, nearly-equal
@@ -95,3 +123,27 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
     free-phase-reference finding, [[lessons-ledger#gradient-flow-is-the-ep-license]] Phase-0b). Net:
     single-read read-noise robustness is real; a **thesis-pure in-fabric single-read learner** remains the
     open crux. See [[verdict-registry]] (07 Phase 0b), H4.
+  - **`01` elastic result (B0-noise, 2026-11-06) — mechanism CONFIRMED on a third substrate, with the
+    β-scaling resolved.** Read noise in the two bond-extension reads of the mechanical rule: independent
+    wall at σ = 1e-3 (β = 0.05) and 1e-2 (β = 0.2); common-mode, no wall up to 1e-2. A 4× larger nudge buys
+    the next decade of tolerance, as the `1/β` amplification predicts. A *mechanism* verdict only — no
+    realistic σ exists for the medium. Fragile: `02`, `07`, `01`-elastic. Tolerant-leaning: `05` alone.
+    See [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
+  - **Hardware arms `06` and `08` (2026-06-24/25) — both halves hold on device models.** At literature
+    read noise the one-read rule passes the gate (`06`: SNR 11–16 for σ ≤ 5% of span; `08`: 15.45 at
+    `σ_fg` = 0.01) and the two-read rule reads 0.00 at every nonzero σ in both. Passing this gate did not
+    make either arm buildable as a learner — see the next bullet and
+    [[lessons-ledger#non-idealities-interact]].
+  - **`08` Phase 1d (2026-12-18) — H5 needs restating a third time: the fragility is conditional, and what
+    replaces it is a matching requirement.** With a strong nudge (β = 10) and each synapse averaging its
+    contrast over 10⁴ read pairs, the two-read rule learns at realistic read noise (SNR 5.70, 19/20
+    held-out seeds); a weak nudge with the same averaging, or a strong nudge without it, fails. So the
+    read-noise wall belongs to *weak nudge + single reads*, not to the two-read rule as such. But a 0.1%
+    gain error between the averager's two phases breaks it again (2.50, 7/20), because the rule subtracts
+    two integrals that differ by one part in 10³–10⁴ — a bias averaging cannot remove. **H5, restated:** a
+    co-located contrastive update subtracts two large, nearly equal physical quantities; it fails on
+    whatever does not cancel between them — independent read noise *or* phase mismatch. Robustness to the
+    first can be bought (nudge strength × averaging, at ~10⁴× the reads); the second is a per-synapse
+    circuit specification (a few parts in 10⁴). Open: whether such an integrator exists per synapse, and
+    whether the result carries to `08`'s differential-pair write model. `04`'s H5 predictions remain
+    **OPEN** (no training-relaxation read-noise sweep has been run there).

@@ -36,6 +36,14 @@ on a *linear-net positive control*, and the emergent `relax2` rule tracks its di
 0.90–1.00). The scaling showed a single-cell ρ=1.000 is **necessary, not sufficient**: a network alignment
 FORECLOSE must be checked against that positive control (the same rule on a linear net) — two harness bugs
 faked a foreclosure until the control exposed them. See [[lessons-ledger#network-foreclose-needs-a-positive-control]].
+**Mechanical, at network scale (`01` B0, 2026-11-06):** the elastic rule now has its own positive control —
+it learns mechanical allostery (attenuate / amplify / invert) on a 4×4 lattice, 100% physics-local,
+including a sign inversion that needs pre-stress. The family's instances with a network-scale learning
+result are now resistor/flow (`01`-A), elastic (`01`-B0), spins (`03`), optical medium (`04`), chemical
+energy net (`05`), and memristive (`02`, clean training).
+**What every instance shares, stated once (`08`, 2026-12-18):** the update subtracts two large, nearly
+equal physical quantities. It fails on whatever does not cancel between them — independent read noise, or
+a gain/offset mismatch between the two phases. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 
 ## alignment-certification
 How to certify that a local rule's update *is* the gradient — the measurement discipline
@@ -59,6 +67,15 @@ artifacts:
    Re-run the established PASS rule first and **hard-abort** the whole comparison if it fails
    its σ=0 learning+alignment gate — a vendoring/port bug must not masquerade as a foreclosure
    of the new rule (the positive control applied to the negative control).
+5. **Check the slope, not just the value (`01` A2, 2026-11-06).** On a linear net the deviation
+   follows **1 − ρ ∝ β²** (measured β^2.00 over six decades). A keystone that reports the exponent is a
+   stronger certificate than one that reports "ρ ≈ 1" at a single β.
+6. **Score sign-match only where there is a gradient (`01` A2).** Components whose true gradient is
+   exactly zero (symmetric lattices have them) get a sign from second-order terms — noise. Use a
+   significant-component sign-match (|grad| above a small fraction of the maximum) beside the all-edge one.
+7. **Report the step ratio beside any local-vs-GD comparison (`01`, 2026-11-08).** `|Δθ_local| / |η∇L|`
+   at init is substrate-dependent (≈1.7–2.0 on the resistor net, 0.66 on the elastic lattice); "lr = η" is
+   not a matched step ([[lessons-ledger#nudge-strength-is-task-scaled]]).
 What the certification buys: `07`'s four-rule redirect could attribute an anti-alignment
 (ρ=−0.14) to the *rule's missing free-phase reference* — not to the harness, the task, or
 convergence — because 2–4 excluded every other suspect.
@@ -72,9 +89,12 @@ mechanism on a friendly, representable task instead (01).
 the readout an **odd** function of the input → only **negation-antisymmetric** tasks
 (parity qualifies) are separable — a provable, topology-level pre-check before any
 training. Every escape project that ran (`02`/`03`/`04`) cleared representability.
-**`01`-B refinement (elastic escape FORECLOSED):** the signed/non-monotone *elastic* network did **not**
-clear the wall — an expressivity-vs-multistability **pincer** (the expressive regime buckles; the stable
-regime can't represent parity). Signed state alone is insufficient; the escape must be non-monotone
+**`01`-B refinement (elastic escape FORECLOSED; mechanism corrected 2026-11-06):** the signed/non-monotone
+*elastic* network did **not** clear the wall — an expressivity-vs-multistability **pincer**: the stable
+regime can't represent parity (confirmed budget-robust), and where the parity channel is large the
+landscape is multi-welled, so the rule's separation is hysteretic basin selection rather than a property of
+the lattice (measured by multi-start minimization; the original "the lattice buckles and the rule breaks"
+evidence was a solver artifact). Signed state alone is insufficient; the escape must be non-monotone
 *without* a multistability penalty (→ `03` spins). See [[lessons-ledger#expressivity-multistability-pincer]].
 **Seed refinement (Stage 2b, 2026-06-22):** even a *monotone* task is not automatically representable —
 linearly-separable ones are (majority, SNR ~2000) but *gate-requiring* (not-linearly-separable) monotone
@@ -90,7 +110,11 @@ half-co-located (one-read) rule is unharmed. **Resolved in `03` (2026-06-22):** 
 *hot* schedule (a gentle anneal removes it — 20/20); at the frustrated / low-capacity edge the **same** sampler
 *helps* (deterministic mean-field 3/12 vs stochastic gentle-p-bit 12/12 = **NOISE-HELPS**); but the advantage
 is **bounded — it does not scale with k** (**ADVANTAGE-FLAT**; frustrated-edge gaps +0.30/−0.06/+0.09 over
-k=3/4/5). Noise-as-resource is real but a *frustration-edge* effect, not a difficulty-scaling lever. See
+k=3/4/5). Noise-as-resource is real but a *frustration-edge* effect, not a difficulty-scaling lever.
+**In the two-read update itself (`01`, 2026-11-08):** annealed *read* noise started at ≈10× the per-bond
+contrast ends 4–8× below the clean run on an elastic lattice; started at ≈27× it hurts, and held constant it
+is a tax. The scale that matters is the noise relative to the **contrast**. So the same three regimes `03`
+found — tax, removable by schedule, resource — now appear in a second substrate and a second noise role. See
 [[lessons-ledger#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
 [[lessons-ledger#contrastive-update-is-read-noise-fragile]].
 
@@ -113,6 +137,35 @@ cleared the gate and carried the verdict. The pattern:
   metric-independent mechanism evidence (independent-vs-common-mode gap, β-scaling), never
   the raw multipliers. See [[lessons-ledger#contrastive-update-is-read-noise-fragile]],
   [[hypotheses]] H5.
+
+## foreclosure-hygiene
+"Foreclosure is a valid outcome" is only true of a foreclosure that was reading the substrate. The sweeps
+so far have repeatedly caught a verdict reading the **measurement apparatus** instead — each time on a
+different part of it.
+Before recording a FORECLOSE (or a PASS that rests on one), walk the list:
+1. **The offline ceiling was budget-saturated.** Scale its budget with problem size and show the plateau;
+   report a graded metric beside the strict cliff (`03`; [[lessons-ledger#foreclosure-can-be-a-budget-artifact]]).
+2. **The ceiling and its scoring are failure-tolerant end to end**, and the relaxation horizon matches
+   the slowest mode (`05`; same lesson).
+3. **Any "hold X fixed" control has a convergence gate** — the σ = 0 / noise-free baseline must clear the
+   bar at every swept point (`05`; [[lessons-ledger#nudge-strength-is-task-scaled]]).
+4. **The learning apparatus passes a positive control** — the same rule on a known-good net, and the
+   known-good rule as a hard-abort gate in any comparison (seed, `07`;
+   [[lessons-ledger#network-foreclose-needs-a-positive-control]]). Run it before the hard task (`01` ran
+   its elastic control five months after foreclosing parity).
+5. **A solver failure is not an instability.** Warm-start, fall back to a damped minimizer, count rescues
+   separately, and measure the stability margin; validate a positive result on a multi-basin substrate
+   from independent starts (`01`; [[lessons-ledger#stability-is-measured-not-inferred]]).
+6. **The attribution has a clean corner.** Naming the binding non-ideality needs a factorial control that
+   includes σ = 0; and a *transfer* verdict needs the full stack, both axes, over a device population
+   (`06`, `08`; [[lessons-ledger#non-idealities-interact]]).
+7. **The metric suits the question** — extreme-statistic separation for representability cliffs, a
+   noise-averaging statistic for noise studies ([[pattern-catalog#separation-metric-choice]]) — **and the
+   task does not hide the rule's main error by symmetry** (`08`;
+   [[lessons-ledger#benchmark-adequacy-gate]]).
+The pattern behind the list: every one of these was found because a result looked wrong *and someone ran
+the control anyway*. Two of them (`01`'s solver seam, `08`'s attribution) were corrected by the sibling
+that made the error, in its own findings, with the original kept on record.
 
 ## port-dont-import
 Each project is an independent repo; shared code is copied + adapted with
