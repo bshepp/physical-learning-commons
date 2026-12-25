@@ -97,3 +97,48 @@ def test_local_update_aligns_with_true_gradient_as_beta_shrinks():
     # (01 reports 1.00 / 1.0000); assert that, not a loose margin.
     assert align["sign_match"] == 1.0, f"sign_match not perfect: {align}"
     assert align["rho"] >= 0.999, f"rho too low: {align}"
+
+
+# --- Solver-seam fix, promoted from 01 @ cf28568 / 64c0ec8 / e206ef0 (2026-11-06; harvested 2026-12-24) ---
+# A cold-started Newton failure is NOT a physical instability: the free phase warm-starts, falls back to
+# settle(), rejects saddles, and reports the measured stability margin.
+
+def _snap_net():
+    # pre-compressed two-bar snap cell with no inputs (wells at y = +/- sqrt(1.1^2 - 1), saddle at y = 0)
+    x0 = np.array([[0.0, 0.0], [1.0, 0.0], [2.0, 0.0]])
+    net = SpringNetwork(x0, [(0, 1), (1, 2)], pinned_dofs=[dof(0, 0), dof(0, 1), dof(2, 0), dof(2, 1)],
+                        input_dofs=[], output_dof=dof(1, 1))
+    return net, np.array([1.0, 1.0]), np.array([1.1, 1.1])
+
+
+def test_free_phase_rescues_a_newton_failure_and_flags_it():
+    from mechanical_learning import free_phase_mech
+    net, k, l = _snap_net()
+    near_saddle = net.x0.copy()
+    near_saddle[1, 1] = 0.02
+    with pytest.raises(RuntimeError):
+        free_phase_mech(net, k, l, np.array([]), 1.0, x_init=near_saddle, robust=False)
+    x, info = free_phase_mech(net, k, l, np.array([]), 1.0, x_init=near_saddle)
+    assert info["rescued"] is True and abs(abs(x[1, 1]) - np.sqrt(1.1 ** 2 - 1)) < 1e-6
+    x2, info2 = free_phase_mech(net, k, l, np.array([]), 1.0, x_init=x)   # warm start from the well
+    assert info2["rescued"] is False and x2 == pytest.approx(x, abs=1e-8)
+
+
+def test_free_phase_never_returns_a_saddle():
+    from mechanical_learning import free_phase_mech
+    net, k, l = _snap_net()
+    # started exactly AT the saddle Newton "converges" immediately (zero force); the free phase must reject it
+    x, info = free_phase_mech(net, k, l, np.array([]), 1.0, x_init=net.x0.copy())
+    assert info["rescued"] is True and info["min_eig"] > 0 and abs(abs(x[1, 1]) - np.sqrt(1.1 ** 2 - 1)) < 1e-6
+
+
+def test_train_mech_tracks_the_stability_margin_and_counts_rescues():
+    from mechanical_learning import free_phase_mech, readout, train_mech
+    net, k0, l0 = _small_task()
+    pattern = np.array([1.0, -1.0, 1.0])
+    r0 = readout(net, free_phase_mech(net, k0, l0, pattern, d=0.1)[0])
+    task = {"net": net, "patterns": np.array([pattern]), "labels": np.array([1.0]),
+            "d": 0.1, "target_pos": r0 + 0.05, "target_neg": -(r0 + 0.05)}
+    res = train_mech(task, k0, l0, beta=0.05, eta_k=0.1, eta_l=0.1, epochs=5)
+    assert len(res["min_eig_history"]) == 5 and all(v > 0 for v in res["min_eig_history"])
+    assert res["rescues"] == 0

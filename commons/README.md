@@ -21,8 +21,8 @@ are skipped. The stubs define the interface contract that promotions fill in.
 | `audit.py` | "Who computes the update?" two-axis provenance hook | stub · new (00) | **`04` @75d2748 — Tier 1 (canonical, two-axis)** · `01`'s one-axis `Auditor` kept as a thin adapter (one open `RECONCILE`: migrate callers vs keep shim) |
 | `harness.py` | Generic driver: train, compare, emit verdict | stub · new (00) | — *(deferred **pending sibling input**: it generalizes every project's `experiment_*.py` driver. `03`'s driver family landed (2026-06-22: `experiment.py` + study drivers sharing one `cd_epoch` seam + pre-registered `classify_*` verdicts). `05` landed its **substrate** (`energy.py`) but **deliberately not** its driver (`experiment.py`/`headline_study.py`) this sweep, so the verdict-driver layer is still only `03`-deep. Its `baselines`/`ceilings` code dependency is now **resolved** (the two-ceiling menu landed 2026-06-22), so the wait narrows to the **verdict-driver layer**: `05`'s + `self-assembly`'s drivers + the remaining coupled-learning variants. Still parked — building from `01`+`03` alone would over-fit the integration layer)* |
 | `spring_network.py` | **NEW (elastic):** 2D nonlinear spring energy/force/tangent-stiffness, smoothed tension–compression asymmetry, triangulated lattice | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
-| `mechanical_solver.py` | **NEW (elastic):** vector `relax_mech` (damped Newton + line-search guard), `basin_jump` | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
-| `mechanical_learning.py` | **NEW (elastic):** mechanical two-phase rule for `(k, ℓ)` (keystone ρ=1.0 as β→0) | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
+| `mechanical_solver.py` | **NEW (elastic):** vector `relax_mech` (damped Newton + line-search guard; reports the measured stability margin `min_eig`), `settle` (LM-damped minimizer through indefinite regions; never returns a saddle), `basin_jump` | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** · **solver-seam fix promoted 2026-12-24 from `01` @5b59004 + @e206ef0** (`settle`, `min_eig`) |
+| `mechanical_learning.py` | **NEW (elastic):** mechanical two-phase rule for `(k, ℓ)` (keystone ρ=1.0 as β→0); the free phase warm-starts, falls back to `settle`, and rejects non-minima | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** · **solver-seam fix promoted 2026-12-24 from `01` @cf28568 + @64c0ec8 + @e206ef0** (`free_phase_mech(x_init, robust)`; `train_mech` returns `rescues`, `min_eig_history`). A port made before this date counts cold-start Newton failures as buckling — re-port |
 | `energy.py` | **NEW (energy/chemical):** energy-based chemical net — replicator gradient flow on a free energy `F(x;w)`; dual-rail conserved-mass units, `coactivity = dF/dw` local signal, bundled `relax_ode` stiff-BDF seam, `hopfield_net` builder. The first **gradient-flow** substrate ⇒ EP is rigorous (05 keystone ρ=1.000) | new (energy/chemical extension; stiff seam ← `self-assembly/npp_cell2.py`) | **`05` @d23821d — Tier 1 (canonical, NEW)** · `relax_ode` **kept bundled this sweep** (mirrors `spring_network`; non-invasive — hoist to `solver.py` as a 2nd public seam once a *2nd* ODE/mass-action substrate consumes it, e.g. 05's driven net) |
 
 > **Seed assets are on `main`.** Per `self-assembly/docs/PORTFOLIO_SEED_MANIFEST.md`, the
@@ -45,6 +45,14 @@ are skipped. The stubs define the interface contract that promotions fill in.
 > **gateable-non-ideality device model** (`memristor.py`), and the half-co-located `error_site ×
 > increment_site` audit record. **All seven portfolio repos now have private remotes** — port against the
 > repo, not a stale local copy.
+
+> **`01` (reopened 2026-11) has machinery that is not yet promoted** — available for port from `01` with
+> attribution, and a natural promotion-branch handoff when `01`'s agent stages one: continuous-target
+> mechanical tasks + `verdict_b0` / `verdict_b0_noise` / `verdict_b0_anneal` / `verdict_b3`; the converged
+> L-BFGS ceiling `mech_ceiling`; the multi-start validator `experiment_b3.validate`; read-noise and anneal
+> schedules in `train_mech`; the Walsh `parity_analysis`; and vectorized spring kernels (10–14× faster).
+> The 2026-12-24 sweep promoted only the solver-seam **fix**, because the canonical code carried the
+> defect; new features wait for the sibling.
 
 When code is promoted, replace the stub with the generalized implementation, fill the
 "Ported by" column, and un-skip its test.

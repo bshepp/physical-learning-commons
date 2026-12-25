@@ -13,12 +13,23 @@ Regression notes (do not revert):
     (01 commit 0a49333 removed a fallback that broke basin continuity).
   - train_mech per-pattern except RuntimeError counts instability into jump_rate
     (crash-tolerance); keep it narrow (RuntimeError only, not Exception).
+  - Solver-seam correction (01 @ cf28568 / 64c0ec8 / e206ef0, 2026-11-06; promoted 2026-12-24):
+    the free phase WARM-STARTS from each pattern's previous equilibrium, falls back to settle()
+    when Newton fails, and rejects stationary points that are not minima. Only a failure of
+    settle() too is counted as instability. Before this, cold-start Newton failures on
+    pre-stressed lattices (unique, stable equilibria) were counted as buckling — that is what
+    produced 01-B's June-2026 "multistability" jump rates. Rescues are counted separately
+    ("rescues") and the stability margin is measured ("min_eig_history").
+  - Consequence of the warm start: once the landscape is multi-welled, a trained trajectory's
+    readouts depend on which basin the path selected (01-B3). Validate any positive separation
+    by multi-start minimization (01's experiment_b3.validate) before calling it a property of
+    the lattice.
   - weight clips: k in [1e-2, 1e2], l in [0.1, 5].
   - train_mech records PHYSICS_LOCAL into the audit (headline path only).
 """
 import numpy as np
 from spring_network import bond_extensions, m, dm
-from mechanical_solver import relax_mech, basin_jump
+from mechanical_solver import relax_mech, basin_jump, settle
 from tasks import two_sided_separation
 from audit import PHYSICS_LOCAL
 
@@ -38,9 +49,31 @@ def readout(net, x):
     return float(x[node, dim] - net.x0[node, dim])
 
 
-def free_phase_mech(net, k, l, pattern, d):
-    """Relax to equilibrium with inputs clamped (free phase)."""
-    return relax_mech(net, k, l, _input_clamp(net, pattern, d), x_init=net.x0)
+def free_phase_mech(net, k, l, pattern, d, x_init=None, robust=True):
+    """Relax to equilibrium with inputs clamped (free phase).
+
+    x_init defaults to the reference geometry x0; pass the previous equilibrium to warm-start
+    (the lattice does not reset between epochs). robust=True: if Newton's line search fails from
+    the start point, or Newton returns a stationary point that is not a minimum (measured
+    min_eig < 0), fall back to settle() (LM-damped) and flag it in info["rescued"]. A failure of
+    settle() too is a genuine instability and still raises RuntimeError. robust=False restores
+    the bare raising Newton solve.
+    """
+    clamp = _input_clamp(net, pattern, d)
+    x0 = net.x0 if x_init is None else x_init
+    try:
+        x, info = relax_mech(net, k, l, clamp, x_init=x0)
+        info["rescued"] = False
+        # Newton converges to ANY stationary point; a free phase must be a MINIMUM (measured)
+        if robust and info.get("min_eig", 1.0) < 0:
+            raise RuntimeError("stationary point is not a minimum")
+        return x, info
+    except RuntimeError:
+        if not robust:
+            raise
+        x, info = settle(net, k, l, clamp, x_init=x0)
+        info["rescued"] = True
+        return x, info
 
 
 def nudged_phase_mech(net, k, l, pattern, d, target, beta, x_free):
@@ -85,12 +118,15 @@ def train_mech(task, k0, l0, beta, eta_k, eta_l, epochs,
                k_min=1e-2, k_max=1e2, l_min=0.1, l_max=5.0, audit=None):
     """Run the two-phase mechanical learning rule for `epochs` passes over all patterns.
 
-    Crash-tolerance: per-pattern RuntimeError (singular/indefinite tangent stiffness,
-    failed line search) is counted as an instability event (jump_rate) and the pattern's
-    weight update is skipped. Keep the except narrow (RuntimeError only — genuine bugs
-    must still surface).
+    Crash-tolerance: a per-pattern RuntimeError that survives the free phase's settle()
+    fallback is counted as an instability event (jump_rate) and the pattern's weight update is
+    skipped. Keep the except narrow (RuntimeError only — genuine bugs must still surface).
+    Each pattern's free phase is warm-started from its previous equilibrium.
 
-    Returns dict with keys: k, l, sep_history, jump_rate, readouts.
+    Returns dict with keys: k, l, sep_history, jump_rate, readouts, rescues (free-phase solves
+    that needed the settle() fallback — a solver event, not an instability) and min_eig_history
+    (per epoch, the smallest tangent-stiffness eigenvalue over the free equilibria: the measured
+    stability margin).
     """
     net = task["net"]
     patterns = task["patterns"]
@@ -100,16 +136,23 @@ def train_mech(task, k0, l0, beta, eta_k, eta_l, epochs,
     k = np.array(k0, float)
     l = np.array(l0, float)
     sep_history = []
+    min_eig_history = []
     jumps = 0
     trials = 0
+    rescues = 0
     readouts = np.zeros(len(patterns))
+    x_prev = [None] * len(patterns)          # warm start: each pattern's last free equilibrium
     for _ in range(epochs):
         dk = np.zeros_like(k)
         dl = np.zeros_like(l)
         readouts = np.zeros(len(patterns))
+        epoch_min_eig = float("inf")
         for p in range(len(patterns)):
             try:
-                xf, _ = free_phase_mech(net, k, l, patterns[p], d)
+                xf, info_f = free_phase_mech(net, k, l, patterns[p], d, x_init=x_prev[p])
+                rescues += int(info_f.get("rescued", False))
+                epoch_min_eig = min(epoch_min_eig, info_f.get("min_eig", float("inf")))
+                x_prev[p] = xf
                 readouts[p] = readout(net, xf)
                 xn, _, r_free = nudged_phase_mech(net, k, l, patterns[p], d, targets[p], beta, xf)
                 jumped, _ = basin_jump(xf, xn, expected=abs(beta * (targets[p] - r_free)) + 1e-12)
@@ -119,11 +162,15 @@ def train_mech(task, k0, l0, beta, eta_k, eta_l, epochs,
                 dk += ddk
                 dl += ddl
             except RuntimeError:
-                # Solver failure = instability event; count it and skip this pattern's update
+                # Solver failure (after the settle() fallback) = genuine instability event; count it,
+                # skip this pattern's update, and drop its warm start
                 jumps += 1
                 trials += 1
+                x_prev[p] = None
+        min_eig_history.append(epoch_min_eig)      # the measured stability margin of the free equilibria
         k = np.clip(k + dk / len(patterns), k_min, k_max)
         l = np.clip(l + dl / len(patterns), l_min, l_max)
         sep_history.append(two_sided_separation(readouts, labels))
     return {"k": k, "l": l, "sep_history": sep_history,
-            "jump_rate": jumps / max(trials, 1), "readouts": readouts}
+            "jump_rate": jumps / max(trials, 1), "readouts": readouts,
+            "rescues": rescues, "min_eig_history": min_eig_history}
