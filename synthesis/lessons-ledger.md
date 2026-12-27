@@ -419,7 +419,7 @@ the other substrates.
   - *Not established.* That the 4×4 lattice cannot contain such an element (B trains rest lengths between 0.1
     and 5, so pre-compressed bonds were inside its search space; B and B2 show that descent and a gradient-free
     search did not find a separating configuration there). That the rule **learns** at small deformation:
-    **untested**. That the rule discovers structure: the topology and the stiff driver are supplied, and what is
+    **untested** when this was first staged; run later the same day, see the Update below. That the rule discovers structure: the topology and the stiff driver are supplied, and what is
     learned is mostly the bar pre-compression.
   - *Note on the line "takes the other branch deliberately" under Adaptations below:* Arm 1 as run did not use
     basin selection as the computation. Its PASS bar is order-independence, and every passing device has one
@@ -428,6 +428,19 @@ the other substrates.
     unrepresentable) or make basin selection the computation"), pattern-catalog#maximum-principle-wall and the
     "wall is deeper than passivity" paragraph in verdict-registry.md all predate this; narrow them or leave them
     as dated history? 01 has not edited them.`
+  - *Update (`01`, 2026-12-26, later the same day) — learning at small deformation has been run.*
+    Pre-registered as `01`'s design amendment A13: gates, tuning on separate seeds, the configuration frozen
+    in a commit before the headline, the headline run once on seeds 20–24. *Observed:* at d = 0.134 (bar
+    pre-compression 0.5 %, targets ±0.00384, PASS bar unchanged at a separation of 0.003) the local rule
+    reaches an order-independent parity-3 device from a blank and from an over-compressed start on 5 of 5
+    seeds each: separation +0.0058 to +0.0078 (hand-built reference 0.0077), one state per input, 100 %
+    physics-local, task error never above its starting value. Converged descent passes from all ten starts.
+    The two starts share their stiffness draws (five devices, two starts). A 0.3 % error in the learned
+    parameters loses the PASS in about half of the trials. *Interpretation (the sentence `01` fixed before
+    the run):* neither the deformation amplitude nor the rule is what stood in the way on B's lattice.
+    *Still not established:* that the 4×4 lattice cannot contain such an element; anything about bistable
+    starts at this scale (none exists within the trainer's bounds); noise.
+    Source: `01` @ `86ada15` — same findings file, "Addendum — Stages 5–7".
   - Source: `01` @ `0d4bc77` — `docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`
     (Observed, "Stage 0" and "Stage 2"; Interpretations 2 and 7).
 - **Adaptations:**
@@ -953,8 +966,39 @@ the other substrates.
   large-step transients is not the small-step gradient following that the two-phase theory describes. A
   selection rule that reads only pass count and final error can prefer such a step size. Record the peak error
   along the trajectory beside the verdict. The quiet regime rests on tuning seeds, not on a headline run.
+- **Update (`01` @ `86ada15`, 2026-12-26, Stage 4, design amendment A12):** the headline was repeated once
+  at half the step (η = 1.0) on five seeds nothing had trained on. PASS from both easy starts, 5 of 5 each;
+  the task error, taken at every epoch, never exceeds its starting value in any of the 20 runs, and both
+  starts end at the same device on every seed. So the quiet regime no longer rests on tuning seeds, and the
+  transients at η = 2.0 were a matter of step size. At this step matched descent does as well as the rule.
 - **Adaptations:** every sibling that tunes a step size by final score: log the peak error and report it.
 - **Links:** [[lessons-ledger#nudge-strength-is-task-scaled]], [[lessons-ledger#stability-is-measured-not-inferred]]
+
+---
+
+## a-matched-control-must-match-the-step
+
+- **Source:** `01` @ `86ada15` — Experiment C, Stages 5–7 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`, addendum; design amendment A14; `results/experiment_c/stage7_step_diagnostic.py` with its output); staged 2026-12-26.
+- **Observed:** `01`'s matched-budget descent control uses lr = η for the same number of epochs. Measured at
+  init on a scratch seed, the local update at η = 1 is 1.09 to 1.22 times the size of the gradient on the large
+  snap device, and 0.054 to 0.063 times on the same device scaled to small deformation (ground stiffness at the
+  readout node 1.0 and 0.05). At the small scale the pre-registered control at lr = 3.0 diverged from all ten
+  headline starts (on the scratch seed: error from 1.7 to 188 within ten epochs, ending at a valid device that
+  does not separate), while the local rule at η = 3.0 passed from all ten. On the scratch seed, descent at
+  lr = 0.18 (3.0 × 0.06) learns as well as the rule. No verdict used the control: the converged control passed
+  from every start. The diagnostic was run after the headline and was not pre-registered.
+- **Interpretation:** "same learning rate, same epochs" is a matched budget only when the local update and the
+  gradient are the same size. The alignment check (cosine, ρ, sign-match) does not see the size. A failed
+  nominal-rate control reads as "the local rule beats descent", and here that reading is wrong. The ratio
+  followed the stiffness at the readout node, as a clamped nudge would give; that was seen at two scales only.
+- **Adaptations:** every sibling that compares a contrastive or local rule with matched-budget descent: report
+  the size ratio of the two updates at init beside the alignment, and set the control's rate from it before the
+  run.
+  `RECONCILE(00-agent): the commons' own matched-descent convention (lr = η) carries the same assumption. 01 did
+  not check whether any registry row leaned on a matched control at a soft readout node.`
+- **Links:** [[lessons-ledger#nudge-strength-is-task-scaled]],
+  [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
+  [[lessons-ledger#a-large-step-size-can-hide-inside-a-pass]]
 
 ---
 

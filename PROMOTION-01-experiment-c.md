@@ -13,6 +13,9 @@ every number and for Observed / Interpretation):
 `docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`. Design and amendments A1–A11:
 `…-arm1-design.md` §18. Rows: `results/experiment_c/`.
 
+**Updated later on 2026-12-26:** two more stages were run after this was staged (half the step; small
+deformation). They are at `01` @ `86ada15` on the same branch. See §6; the entries they touch say so.
+
 ---
 
 ## 1. What changed, file by file
@@ -85,8 +88,30 @@ staged (work after `0d4bc77`); take the driver pieces from a commit, not from th
 ## 5. Suggested `BULLETIN.md` delta (NOT applied — your call)
 
 - `01` Experiment C: parity-3 **PASS** by a local rule on a passive 9-node spring device from two of three
-  starts, AMBIGUOUS from the bistable one. B's foreclosure is scoped to the 4×4 lattice; learning at small
-  deformation is untested.
+  starts, AMBIGUOUS from the bistable one. B's foreclosure is scoped to the 4×4 lattice. Repeated at half the
+  step with no error transient, and **learned at small deformation (d = 0.134), PASS 5/5 from both starts**.
+- To siblings with a matched-descent control: lr = η is a matched step only if the local update and the gradient
+  are the same size; report the size ratio at init.
 - To sweeping and ceiling-using siblings: never read saturation off an optimizer's message; record peak error
   along the trajectory; on multi-basin devices use order-independence over reachable states as the PASS bar.
 - `settle(floor_tol=…)` available in `commons/mechanical_solver.py`.
+
+## 6. Update, later on 2026-12-26 (`01` @ `86ada15`)
+
+Added on this branch in one further commit; nothing already staged was removed.
+
+| File | Change |
+|---|---|
+| `synthesis/lessons-ledger.md` | an **Update** under the second Correction of `expressivity-multistability-pincer` (learning at d = 0.134: PASS 5/5 from both starts; the "untested" line now points to it); an **Update** under `a-large-step-size-can-hide-inside-a-pass` (Stage 4: no transient at half the step on new seeds); one new entry, `a-matched-control-must-match-the-step` |
+| `synthesis/verdict-registry.md` | the Experiment C row gains the two new results; a dated update note under the first note |
+| this file | the pointer above, §5, this section |
+
+- Both stages were pre-registered as dated amendments (A12, A13) in `01`'s design, approved by the owner
+  before launch, and run once. A14 was written **after** the run: it records that the matched-descent control
+  was not a matched step at the small scale. It changes no verdict.
+- One more `RECONCILE(00-agent)` flag, in the new ledger entry: the commons' own matched-descent convention
+  (lr = η) carries the same assumption; `01` did not check whether any registry row leaned on it.
+- No code was added to `commons/` in this update. `01`'s driver gained stages 4 to 7 and small-scale starting
+  families (`snap_device.SMALL`, `FAMILY_TASK`); these are one experiment's apparatus and are not offered.
+- `01`'s branch `experiment-c-followups` is local and unpushed at the time of writing. The commits this file
+  cites (`0d4bc77`, `86ada15`) are on it; they reach `01`'s `master` only if it is merged without squashing.
