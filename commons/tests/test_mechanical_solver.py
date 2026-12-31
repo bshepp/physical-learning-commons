@@ -91,3 +91,34 @@ def test_relax_reports_the_measured_stability_margin():
     net_s, k_s, l_s, clamp_s = _snap_cell()
     _, info_s = relax_mech(net_s, k_s, l_s, clamp_s, x_init=net_s.x0.copy())   # started exactly at the saddle
     assert info_s["converged"] and info_s["min_eig"] < 0              # Newton "converges" to the saddle: measured
+
+
+# --- settle(floor_tol=...), ported from 01 @ 0d4bc77 (Experiment C; staged 2026-12-26) --------------------
+
+def test_settle_default_has_no_floor_exit_key_and_opt_in_reports_it():
+    # floor_tol is opt-in: without it settle()'s info is what it was; with it the key is present
+    from mechanical_solver import settle
+    net, k, l, clamp = _snap_cell()
+    start = np.array([[0.0, 0.0], [1.0, 0.3], [2.0, 0.0]])
+    x_a, info_a = settle(net, k, l, clamp, x_init=start)
+    assert "floor_exit" not in info_a
+    x_b, info_b = settle(net, k, l, clamp, x_init=start, floor_tol=1e-6)
+    assert info_b["floor_exit"] is False                       # an ordinary convergence, flagged as such
+    assert x_b == pytest.approx(x_a, abs=1e-12)                # and the same point
+
+
+def test_settle_floor_exit_returns_a_minimum_and_never_a_saddle():
+    # Written for the commons: 01's own test of the stall walks its snap device, which is not ported.
+    # tol=0.0 cannot be met, so every solve ends at the floating-point floor.
+    from mechanical_solver import settle
+    net, k, l, clamp = _snap_cell()
+    well = np.sqrt(1.1 ** 2 - 1.0)
+    start = np.array([[0.0, 0.0], [1.0, 0.3], [2.0, 0.0]])
+    with pytest.raises(RuntimeError):
+        settle(net, k, l, clamp, x_init=start, tol=0.0)
+    x, info = settle(net, k, l, clamp, x_init=start, tol=0.0, floor_tol=1e-6)
+    assert info["floor_exit"] is True and info["min_eig"] > 0
+    assert abs(abs(x[1, 1]) - well) < 1e-5
+    x_s, info_s = settle(net, k, l, clamp, x_init=net.x0.copy(), tol=0.0, floor_tol=1e-6)   # AT the saddle
+    assert info_s["escaped_saddle"] >= 1 and info_s["min_eig"] > 0
+    assert abs(abs(x_s[1, 1]) - well) < 1e-5

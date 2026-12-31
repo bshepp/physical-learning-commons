@@ -403,6 +403,46 @@ the other substrates.
     [[lessons-ledger#stability-is-measured-not-inferred]].
   - Source: `01` @ `eb642de` — `docs/superpowers/specs/2026-06-19-experiment-b-findings.md` (2026-11-06
     addendum), `2026-11-05-experiment-b2-findings.md`, `2026-11-06-experiment-b3-findings.md`.
+- **Second Correction (`01`, 2026-12-25 / 26; staged by `01` 2026-12-26) — the foreclosure in leg (a) is a statement
+  about one lattice, not about passive spring media.** Narrows the scope of the text above; `01`'s B, B2 and
+  B3 measurements stand as they are.
+  - *Observed.* `01`'s Experiment C uses a 9-node, 8-bond Hookean spring device with one pre-compressed two-bar
+    truss. Two hand-built reference devices, in committed and tested code, separate parity-3 with one state per
+    input and one rest state: order-independent separation +0.0153 at d = 0.268 and +0.0077 at d = 0.134, every
+    parameter inside B's bounds (smallest tangent-stiffness eigenvalues 0.185 and 0.047). These are
+    **by-construction** devices, not learning runs. Learning by the local rule was run at **d = 0.6**: from a
+    blank start and an over-compressed start, 5 of 5 seeds each end order-independent (separation +0.030 to
+    +0.034). B's foreclosure was measured at d ≤ 0.2.
+  - *Interpretation.* The wording `01`'s owner adopted on 2026-12-26: **"B's foreclosure is a statement about the
+    4×4 triangulated lattice with a corner readout, under the optimizers tried. It does not extend to passive
+    spring media."**
+  - *Not established.* That the 4×4 lattice cannot contain such an element (B trains rest lengths between 0.1
+    and 5, so pre-compressed bonds were inside its search space; B and B2 show that descent and a gradient-free
+    search did not find a separating configuration there). That the rule **learns** at small deformation:
+    **untested** when this was first staged; run later the same day, see the Update below. That the rule discovers structure: the topology and the stiff driver are supplied, and what is
+    learned is mostly the bar pre-compression.
+  - *Note on the line "takes the other branch deliberately" under Adaptations below:* Arm 1 as run did not use
+    basin selection as the computation. Its PASS bar is order-independence, and every passing device has one
+    state per input.
+    `RECONCILE(00-agent): that Adaptations line, hypotheses.md H3 ("keep the lattice monostable (then parity is
+    unrepresentable) or make basin selection the computation"), pattern-catalog#maximum-principle-wall and the
+    "wall is deeper than passivity" paragraph in verdict-registry.md all predate this; narrow them or leave them
+    as dated history? 01 has not edited them.`
+  - *Update (`01`, 2026-12-26, later the same day) — learning at small deformation has been run.*
+    Pre-registered as `01`'s design amendment A13: gates, tuning on separate seeds, the configuration frozen
+    in a commit before the headline, the headline run once on seeds 20–24. *Observed:* at d = 0.134 (bar
+    pre-compression 0.5 %, targets ±0.00384, PASS bar unchanged at a separation of 0.003) the local rule
+    reaches an order-independent parity-3 device from a blank and from an over-compressed start on 5 of 5
+    seeds each: separation +0.0058 to +0.0078 (hand-built reference 0.0077), one state per input, 100 %
+    physics-local, task error never above its starting value. Converged descent passes from all ten starts.
+    The two starts share their stiffness draws (five devices, two starts). A 0.3 % error in the learned
+    parameters loses the PASS in about half of the trials. *Interpretation (the sentence `01` fixed before
+    the run):* neither the deformation amplitude nor the rule is what stood in the way on B's lattice.
+    *Still not established:* that the 4×4 lattice cannot contain such an element; anything about bistable
+    starts at this scale (none exists within the trainer's bounds); noise.
+    Source: `01` @ `86ada15` — same findings file, "Addendum — Stages 5–7".
+  - Source: `01` @ `0d4bc77` — `docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`
+    (Observed, "Stage 0" and "Stage 2"; Interpretations 2 and 7).
 - **Adaptations:**
   - `03 energy-based-ising` — the designated next move: discrete spins are non-monotone **by construction
     with no buckling/multistability penalty**, so they escape the pincer.
@@ -617,6 +657,24 @@ the other substrates.
   for any sibling running a parallel sweep on the shared 3body infra:** pin the mp start-method explicitly
   (don't trust the AMI's Python default) and make the unit-of-work catch its own divergence; a parallel sweep
   must be fork-explicit *and* failure-tolerant end-to-end. (05 noise findings I-methodological; `crn-findings` O10.)
+- **Extension (`01` Experiment C, 2026-12-25; staged 2026-12-26) — an optimizer's "converged" is not evidence
+  that the ceiling was saturated.**
+  - *Observed.* `01`'s converged-descent control (L-BFGS-B on the adjoint gradient) reported a false negative in
+    two ways. (1) Its tolerances are absolute below a loss of 1: with targets of ±0.0168 the raw loss is about
+    1e-4, and from a bistable start it reported convergence after 3 iterations at task error 1.15, having barely
+    moved. (2) With the objective made scale-free it still printed CONVERGENCE at a non-stationary point: from
+    one bistable seed it stopped after 15 iterations at task error 0.96, and one restart from that very point ran
+    on to 1e-5 and a passing device. The second was found by an independent review after the headline, not by
+    the author. With restart confirmation the control passes from 13 of 15 parity-3 starts (the first draft of
+    the findings had said 12). No Experiment C verdict depended on the control.
+  - *Interpretation.* The saturation precondition above has to be measured from the outcome: make the objective
+    scale-free **and** restart from the best point until a restart stops improving it. Never read saturation off
+    the optimizer's message. A restart that changes nothing still does not prove a global optimum.
+  - *Adaptations.* Any sibling whose ceiling is L-BFGS-B (or another optimizer with absolute tolerances): check
+    the size of the raw loss against the tolerances, and add the restart check before recording a negative.
+    `RECONCILE(00-agent): commons/baselines.representability_ceiling(method="gradient") also hands L-BFGS-B a raw
+    MSE and keeps the best of random restarts, not restarts from the best point. 01 did not test whether any
+    verdict is affected; no code was changed.`
 - **Links:** [[verdict-registry]], [[lessons-ledger#noise-as-resource]],
   [[lessons-ledger#expressivity-multistability-pincer]], [[lessons-ledger#contrastive-update-is-read-noise-fragile]],
   [[pattern-catalog#the-audit-question]]
@@ -830,3 +888,160 @@ the other substrates.
     **measure** the alignment across the drive sweep and report it as a heuristic, never assert it.
 - **Links:** [[pattern-catalog#two-phase-contrastive-family]], [[lessons-ledger#audit-is-two-axis]],
   [[lessons-ledger#miracle-test-idiom]], [[verdict-registry]]
+
+---
+
+## a-cold-start-is-not-a-reset
+
+- **Source:** `01` @ `0d4bc77` — Experiment C, Arm 1 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`); staged 2026-12-26.
+- **Observed:** on a 9-node snap device, applying an input to the as-built shape in one jump can land the device
+  in a **folded** state (the driver bond reversed; the model has no contact). The unexplained "second state" in
+  `01`'s pilot was this.
+- **Interpretation:** "start from the reference geometry" is not the same as resetting the device. On a substrate
+  with more than one equilibrium, operate from a rest state at neutral inputs by quasi-static moves, and treat a
+  folded or otherwise unphysical reachable state as *cannot evaluate* (`01` reports INVALID, never a separation),
+  not as a failure to learn. Same class of artifact as the cold-start Newton failures in
+  [[lessons-ledger#stability-is-measured-not-inferred]].
+- **Adaptations:** any multi-basin substrate (`05` stiff ODE, `03` anneals, compliant flow): define the reset
+  protocol as a physical path, and check that every state it reaches is one the model can vouch for.
+- **Links:** [[lessons-ledger#stability-is-measured-not-inferred]],
+  [[lessons-ledger#order-independence-needs-its-own-validator]]
+
+---
+
+## order-independence-needs-its-own-validator
+
+- **Source:** `01` @ `0d4bc77` — Experiment C, Arm 1 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`); builds on `01`-B3; staged 2026-12-26.
+- **Observed:** `01`'s validator computes every state each input can be found in (closure over all 56
+  input-to-input moves from every rest state, 24 steps per move) and reports the two-sided separation over all
+  of them. On Experiment C's runs, the run's own final readouts equal that number wherever the device has one
+  state per input; they are not a substitute where it has several (in `01`-B3, trained-trajectory readouts
+  separated parity-3 and the lowest-energy states of the same configurations did not). One learned device
+  (bistable start, seed 4) has **two rest states** and a hysteresis loop of width 0.34 under a common sweep, yet
+  exactly one reachable state for each of the eight inputs, and passes. Sequential presentation (one device,
+  inputs in random order) and eight private copies ended at the same parameters on the single-valued starts
+  (largest difference 5e-6 in stiffness, 1.5e-5 in rest length); from the bistable start they disagreed on three
+  of five seeds. The separation does not ask for the target's sign: matched-budget descent met the per-seed PASS
+  condition on all 15 parity-3 starts, but had the target's sign on every input on only 5 of them.
+- **Interpretation:** on a device that can be bistable, a run's own readouts are not evidence, and a
+  lowest-energy readout answers a different question. Make order-independence over all reachable states the PASS
+  bar. This is the hysteron literature's transition-graph test applied to a trained device (not a new test).
+  Order-independence over the task's inputs does not imply a single-valued response to intermediate inputs;
+  where that matters, a stricter bar is needed. If the target's sign matters, require it separately.
+- **Adaptations:** any multi-basin substrate with a small discrete input set: enumerate reachable states under
+  the operating protocol before reporting a separation.
+- **Links:** [[lessons-ledger#expressivity-multistability-pincer]],
+  [[lessons-ledger#stability-is-measured-not-inferred]], [[lessons-ledger#abs-metric-conflates-overlap]]
+
+---
+
+## a-decoupling-solution-can-sit-downhill
+
+- **Source:** `01` @ `0d4bc77` — Experiment C, Arm 1 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`); staged 2026-12-26.
+- **Observed:** from a soft-driver, bistable start, softening the driver spring further disconnects the nonlinear
+  element from the inputs, sends every readout to zero and cuts the task error from 1.2–2.1 to about 1.0. That
+  direction is the gradient at the start (alignment ρ ≥ 0.98), and all 33 small-step tuning cells follow it to
+  the stiffness bound. At the frozen step size (η = 2) outcomes split: 3 of 5 seeds pass in sequence, 4 of 5 per
+  input, 1 of 5 on XOR. Offline descent splits too (matched descent 5 of 5, converged descent 3 of 5). The
+  pre-registered verdict for this start is AMBIGUOUS.
+- **Interpretation:** a trivial solution that switches the computing element off can sit downhill of a
+  multistable start, so descent methods can be drawn to it. What decides which runs escape is **not
+  established**: an early large-step transient was neither necessary nor sufficient.
+- **Adaptations:** wherever a learnable coupling feeds the nonlinear element (stiffness, conductance, coupling
+  J), watch that parameter's trajectory and log when it reaches a bound; an error near the output-zero level is
+  a sign to check. Possible remedies (a floor on the coupling, annealed noise) are untested.
+- **Links:** [[lessons-ledger#nudge-strength-is-task-scaled]], [[lessons-ledger#noise-as-resource]]
+
+---
+
+## a-large-step-size-can-hide-inside-a-pass
+
+- **Source:** `01` @ `0d4bc77` — Experiment C, Arm 1 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`); staged 2026-12-26.
+- **Observed:** `01`'s frozen tuning rule (most passing cells, then lowest error) picked η = 2.0. At that step,
+  six of the ten headline runs from the two easy starts pass through a transient in the first epochs with stored
+  task error peaking at 15 to 450 times its starting value, then PASS. On the three tuning seeds at η ≤ 1, all
+  66 cells from those starts learn with a stored error that never exceeds its starting value. (Errors are stored
+  every 10th epoch, so peaks are lower bounds.)
+- **Interpretation:** an endpoint verdict says nothing about how the run got there, and a PASS reached through
+  large-step transients is not the small-step gradient following that the two-phase theory describes. A
+  selection rule that reads only pass count and final error can prefer such a step size. Record the peak error
+  along the trajectory beside the verdict. The quiet regime rests on tuning seeds, not on a headline run.
+- **Update (`01` @ `86ada15`, 2026-12-26, Stage 4, design amendment A12):** the headline was repeated once
+  at half the step (η = 1.0) on five seeds nothing had trained on. PASS from both easy starts, 5 of 5 each;
+  the task error, taken at every epoch, never exceeds its starting value in any of the 20 runs, and both
+  starts end at the same device on every seed. So the quiet regime no longer rests on tuning seeds, and the
+  transients at η = 2.0 were a matter of step size. At this step matched descent does as well as the rule.
+- **Adaptations:** every sibling that tunes a step size by final score: log the peak error and report it.
+- **Links:** [[lessons-ledger#nudge-strength-is-task-scaled]], [[lessons-ledger#stability-is-measured-not-inferred]]
+
+---
+
+## a-matched-control-must-match-the-step
+
+- **Source:** `01` @ `86ada15` — Experiment C, Stages 5–7 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`, addendum; design amendment A14; `results/experiment_c/stage7_step_diagnostic.py` with its output); staged 2026-12-26.
+- **Observed:** `01`'s matched-budget descent control uses lr = η for the same number of epochs. Measured at
+  init on a scratch seed, the local update at η = 1 is 1.09 to 1.22 times the size of the gradient on the large
+  snap device, and 0.054 to 0.063 times on the same device scaled to small deformation (ground stiffness at the
+  readout node 1.0 and 0.05). At the small scale the pre-registered control at lr = 3.0 diverged from all ten
+  headline starts (on the scratch seed: error from 1.7 to 188 within ten epochs, ending at a valid device that
+  does not separate), while the local rule at η = 3.0 passed from all ten. On the scratch seed, descent at
+  lr = 0.18 (3.0 × 0.06) learns as well as the rule. No verdict used the control: the converged control passed
+  from every start. The diagnostic was run after the headline and was not pre-registered.
+- **Interpretation:** "same learning rate, same epochs" is a matched budget only when the local update and the
+  gradient are the same size. The alignment check (cosine, ρ, sign-match) does not see the size. A failed
+  nominal-rate control reads as "the local rule beats descent", and here that reading is wrong. The ratio
+  followed the stiffness at the readout node, as a clamped nudge would give; that was seen at two scales only.
+- **Adaptations:** every sibling that compares a contrastive or local rule with matched-budget descent: report
+  the size ratio of the two updates at init beside the alignment, and set the control's rate from it before the
+  run.
+  `RECONCILE(00-agent): the commons' own matched-descent convention (lr = η) carries the same assumption. 01 did
+  not check whether any registry row leaned on a matched control at a soft readout node.`
+- **Links:** [[lessons-ledger#nudge-strength-is-task-scaled]],
+  [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
+  [[lessons-ledger#a-large-step-size-can-hide-inside-a-pass]]
+
+---
+
+## default-path-unchanged-is-tested-against-old-code
+
+- **Source:** `01` @ `0d4bc77` — Experiment C, Arm 1 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`), design amendment A11 and `01`'s `CLAUDE.md`; staged 2026-12-26.
+- **Observed:** a `01` test that pinned the control's iteration counts passed on Windows and failed on Linux with
+  the same numpy and scipy (32 against 40 iterations on a near-buckling case). The test that holds on both runs
+  a frozen copy of the old function beside the new one in the same process and asks for bit equality.
+- **Interpretation:** "the default path is unchanged" is a claim to test against the old code, not against stored
+  numbers; stored expected numbers are not portable near buckling.
+- **Adaptations:** `commons/` and every sibling adding an opt-in argument to a solver or optimizer: compare old
+  and new in one process for the change under test.
+- **Links:** [[lessons-ledger#stability-is-measured-not-inferred]]
+
+---
+
+## a-pool-that-loses-a-worker-must-say-so
+
+- **Source:** `01` @ `0d4bc77` — Experiment C, Arm 1 (`docs/superpowers/specs/2026-12-25-experiment-c-arm1-findings.md`), design amendment A11; staged 2026-12-26.
+- **Observed:** `multiprocessing.Pool` waits for ever for a cell whose worker process was killed. `01` found this
+  in review (it did not happen in any run) and replaced the pool with one pipe per worker, so the parent knows
+  which cell a dead process held, records it as an errored row and starts a new process. Tested on Windows
+  (spawned processes) and Linux (forked).
+- **Interpretation:** on a paid instance a silent hang is hours of nothing until the watchdog. A sweep driver has
+  to survive both a cell that raises and a worker that dies.
+- **Adaptations:** any sibling running parallel sweeps on the shared infra.
+  `RECONCILE(00-agent): fold this into the 05 "parallelism axis" refinement under
+  foreclosure-can-be-a-budget-artifact, or keep it separate?`
+- **Links:** [[lessons-ledger#foreclosure-can-be-a-budget-artifact]]
+
+---
+
+## coupled-learning-is-not-the-ep-theorem
+
+- **Source:** `01` @ `0d4bc77` — Experiment C design amendment A3; staged 2026-12-26.
+- **Observed:** `01`'s rule clamps the output a fraction β of the way to the target, which is coupled learning.
+  Equilibrium propagation applies a soft force on the output. Alignment with the adjoint gradient at
+  initialization was measured (ρ ≥ 0.999 where gated, 0.983–1.000 from the bistable start), not assumed.
+- **Interpretation:** "the local update equals the true gradient as β → 0" is a theorem for equilibrium
+  propagation; for coupled learning it is an empirical property to be measured. `01` cites McGinnis, Li & Mori
+  2026 (preprint, linear circuits) and Scellier et al. 2023; the commons has not checked those sources.
+- **Adaptations:** name the rule you run, and measure alignment rather than citing the theorem.
+  `RECONCILE(00-agent): glossary.md ("Gradient-flow substrate / EP-license") and
+  gradient-flow-is-the-ep-license speak of "EP/coupled-learning rigor" as one thing. Qualify that wording?`
+- **Links:** [[lessons-ledger#gradient-flow-is-the-ep-license]], [[lessons-ledger#miracle-test-idiom]]
