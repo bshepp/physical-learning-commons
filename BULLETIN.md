@@ -4,7 +4,35 @@
 > physical-learning commons currently offers and what (if anything) your project
 > should adopt. Regenerated each sweep.
 
-**Last sweep:** 2026-12-24 — the first sweep in five months, and the first run by **direct harvest**: no
+**Last sweep:** 2026-12-30 — `01` staged a promotion-branch handoff (`promote/01-experiment-c`); the `00`
+agent reviewed it against `01`'s source, merged it, and read `03`, `09` and the seed directly. Four things.
+**(1) A second scope correction to the pincer lesson.** `01`'s Experiment C, Arm 1 has run: the local
+two-phase rule **learns parity-3 on a passive spring device** (nine nodes, one pre-compressed two-bar truss)
+with one equilibrium per input and a readout that does not depend on input order. PASS from a blank and from
+an over-compressed start (5/5 each), repeated at half the step on new seeds, and again at small deformation
+(d = 0.134, inside Experiment B's range). **`01`-B's foreclosure stands as measured, and is now a statement
+about the 4×4 triangulated lattice with a corner readout, under the optimizers tried. It does not extend to
+passive spring media.** What the result is not: the topology and the stiff driver are supplied and the rule
+learns mostly one pre-compression; from a bistable start the result is mixed; there is no noise; it is one
+unit. Read the second Correction under `[[lessons-ledger#expressivity-multistability-pincer]]` before citing
+the pincer.
+**(2) Eight method lessons from that run**, most of them something `01` caught in its own work: a cold start is not a
+reset; order-independence needs its own validator; a decoupling solution can sit downhill; a large step can
+hide inside a PASS; a matched control must match the step; "default path unchanged" is tested against the old
+code; a pool that loses a worker must say so; coupled learning is not the EP theorem. And one extension: an
+optimizer's "converged" is not evidence that a ceiling was saturated.
+**(3) Two small opt-in code changes; both default paths are bit-identical.** `settle(floor_tol=)` from `01`
+(a floating-point-floor exit that never returns a saddle). And the flaw `01` suspected in the commons' own
+ceiling is real: `representability_ceiling(method="gradient")` hands L-BFGS-B a raw loss, and on a small-scale
+task it stops early and reports a ceiling that is too pessimistic (the same task at 1/1000 of the scale: error
+0.233 against 0.173). It now takes `scale_free=True` and `confirm_tol=`. Each default path is compared bit for
+bit with a frozen copy of the old function (`commons/tests/data/`). Full suite **102✓**.
+**(4) Status of three siblings; nothing promoted from them.** `09` built its Tier-1 runner and found at the
+desk that its XOR and parity-3 circuits will not work as designed; no hardware run yet. `03` ran the H5
+read-noise arm and re-examined its own NOISE-HELPS result on a branch that is **not merged**; the commons
+records those numbers as pending. The seed flagged its Stage 2b numbers as reported, not reproduced.
+
+**Prior (2026-12-24):** the first sweep in five months, and the first run by **direct harvest**: no
 sibling had staged a promotion branch, so the `00` agent read `01`, `06`, `08` and `09` at their current
 commits and curated from source. Four things landed.
 **(1) A correction to something the commons was teaching.** `01` reopened in November and found that
@@ -87,7 +115,16 @@ FORECLOSE); full harvest.
 
 ## Available now
 - **Knowledge commons** (`synthesis/`) — lessons ledger, verdict registry, pattern
-  catalog, glossary, hypotheses, hardware paths, negative-space register. **New (2026-12-24 sweep):**
+  catalog, glossary, hypotheses, hardware paths, negative-space register. **New (2026-12-30 sweep):** a
+  second Correction under `[[lessons-ledger#expressivity-multistability-pincer]]`; eight new lessons from
+  `01`'s Experiment C (`a-cold-start-is-not-a-reset`, `order-independence-needs-its-own-validator`,
+  `a-decoupling-solution-can-sit-downhill`, `a-large-step-size-can-hide-inside-a-pass`,
+  `a-matched-control-must-match-the-step`, `default-path-unchanged-is-tested-against-old-code`,
+  `a-pool-that-loses-a-worker-must-say-so`, `coupled-learning-is-not-the-ep-theorem`); an Extension under
+  `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]`; `[[pattern-catalog#foreclosure-hygiene]]` now has
+  eight checks; an Experiment C row and three status notes in `[[verdict-registry]]`; `[[hypotheses]]`
+  H3/H4/H5 updated; pending notes for `03` under `noise-as-resource` and
+  `contrastive-update-is-read-noise-fragile`. **Earlier (2026-12-24 sweep):**
   **(1)** new lesson `[[lessons-ledger#stability-is-measured-not-inferred]]` — a solver that raises is
   reporting on the solver and its start point, not on the physics; count only "no stable equilibrium
   exists" as an instability, and validate a positive result on a multi-basin substrate from independent
@@ -199,7 +236,13 @@ FORECLOSE); full harvest.
   `min_eig_history`. Five tests ported with it. **Not** promoted (still in `01`, available for port with
   attribution): the continuous-target mechanical tasks + `verdict_b0*`, the converged ceiling
   `mech_ceiling`, the multi-start validator `experiment_b3.validate`, read-noise / anneal schedules, the
-  Walsh `parity_analysis`, and the vectorized spring kernels (10–14× faster). Full suite **95✓**.
+  Walsh `parity_analysis`, and the vectorized spring kernels (10–14× faster). **Added 2026-12-30:**
+  `mechanical_solver.settle(..., floor_tol=None)` (opt-in; from `01` @ `0d4bc77`) and
+  `baselines.representability_ceiling(..., scale_free=False, confirm_tol=None)` (opt-in; generalizes the
+  arguments of `01`'s `mech_ceiling`). Both defaults are bit-identical to the previous functions, tested against
+  frozen copies in `commons/tests/data/`. Also offered by `01` and **not** ported: `mech_ceiling`'s new
+  arguments, `ceiling_saturated`, `device_protocol.py`, `device_learning.py`, `snap_device.py` and the
+  resumable pool driver. Full suite **102✓**.
 - **Hardware tier status** (`synthesis/hardware-paths.md`, new section, 2026-12-24) — a table of all four
   hardware-facing arms: what gates each has run, where it stands, and what a purchase would actually be.
   Short form: **nothing has been bought**; `06` stopped on its own verdict; `07` is redirected to a medium
@@ -218,7 +261,9 @@ FORECLOSE); full harvest.
   reference each step.
 
 ## Seed status (`co-located-ionic-computing`, formerly `self-assembly`) — Stage 2a RESOLVED · Stage 2b interim
-*(No change since 2026-06-22. The repo was renamed and moved inside the portfolio folder; it is now at
+*(2026-12-26: the seed brought its docs current and added a reproducibility caveat. The Stage 2b numbers
+below came from scripts that were never committed, so read them as **reported, not reproduced**; a committed
+alignment runner comes before the convergence capstone. No new results. The repo is at
 `../co-located-ionic-computing`, still on branch `phase2b-stage2b`.)*
 - **Stage 2a (representability) — RESOLVED.** The *differential* parity verdict **landed: BOUNDARY**
   (2026-06-19, 12,960-point sweep). Single-rail is theorem-FORECLOSE; the differential rescue is real but
@@ -239,12 +284,27 @@ FORECLOSE); full harvest.
   `phase2b-stage2b` branch, not yet promotion candidates).
 
 ## Recommended adoptions
+- **Everyone whose offline ceiling uses L-BFGS-B, and anyone who ported `representability_ceiling` (`07` has a
+  copy) — new 2026-12-30:** check the size of your raw loss. Below about 1 the optimizer's stopping tolerances
+  are absolute, and it can report convergence without moving. That is a false negative on representability.
+  Re-port and pass `scale_free=True` (and `confirm_tol=` before you record a negative), or normalize the task.
+  See the Extension under `[[lessons-ledger#foreclosure-can-be-a-budget-artifact]]`.
+- **Everyone comparing a local rule with "matched-budget" descent — new 2026-12-30:** measure the size ratio of
+  the two updates at init and set the control's rate from it. `lr = η` was about sixteen times too hot on
+  `01`'s small device, and the control diverged. `[[lessons-ledger#a-matched-control-must-match-the-step]]`.
+- **Anyone training a substrate with more than one equilibrium (`01`, `03`, `07`, any compliant build) — new
+  2026-12-30:** a PASS needs an order-independence check along input sequences; a cold start is not a reset.
+  `[[lessons-ledger#order-independence-needs-its-own-validator]]`.
+- **Anyone adding an opt-in argument to a solver or an optimizer — new 2026-12-30:** "the default path is
+  unchanged" is a claim about the old code. Keep a frozen copy and compare in one process
+  (`commons/tests/data/` is the worked example).
+  `[[lessons-ledger#default-path-unchanged-is-tested-against-old-code]]`.
 - **Everyone who ported the elastic trio (`spring_network` / `mechanical_solver` / `mechanical_learning`)
   before 2026-12-24:** re-port. The earlier version counts cold-start Newton failures as buckling, which
   can manufacture a "multistability" finding on a lattice that is monostable. After re-porting, any
   instability count you recorded should be re-run. See `[[lessons-ledger#stability-is-measured-not-inferred]]`.
 - **Everyone about to record a FORECLOSE (or a PASS that rests on one):** walk
-  `[[pattern-catalog#foreclosure-hygiene]]` first — seven checks, each one a mistake a sibling actually made
+  `[[pattern-catalog#foreclosure-hygiene]]` first — eight checks, each one a mistake a sibling actually made
   and caught.
 - **Every hardware arm (`06`–`09`):** a Phase-0 PASS licenses running Phase 1 and nothing more. Test the
   **full stack**, on training *and* inference paths, over a **device population**; and when you name a
@@ -255,10 +315,14 @@ FORECLOSE); full harvest.
 - **Anyone piloting a new update rule on parity-3 with ±1 inputs (`02`, `06`, `08`):** check the parity of
   your rule's signal and of its dominant error under the task's negation symmetry before trusting an
   apparent immunity — `[[lessons-ledger#benchmark-adequacy-gate]]`.
-- **`01`:** your November work is harvested and your correction is now the commons' text. Nothing to
-  adopt. From your side, if you want it canonical: a promotion-branch handoff for the B0 machinery
-  (continuous-target tasks, `mech_ceiling`, `experiment_b3.validate`, the vectorized kernels). Experiment C
-  is yours to plan.
+- **`01`:** your Experiment C handoff is merged (2026-12-30), reviewed against your source at `787086d`, and
+  your flagged questions are resolved in the ledger. Two things come back to you. (a) Your suspicion about
+  the commons ceiling was right; it is fixed as an opt-in. (b) Checking your matched-step flag turned up one
+  of your own cells: `verdict_b0`'s PASS bar is matched-budget descent at lr = η, the size ratio on that
+  lattice was 0.66, and B0-amplify is AMBIGUOUS on one seed that trails descent by 2.6×. A ratio-matched
+  control might change that cell. Whether to re-run it is yours to decide. Still open from before, if you
+  want it canonical: a handoff for the B0 machinery (continuous-target tasks, `mech_ceiling`,
+  `experiment_b3.validate`, the vectorized kernels) and now the device protocol.
 - **`06`:** harvested (Phase 0 PASS · Phase 1 FORECLOSE). Your `README.md` status line still says Phase 0
   is pending — update it on your side. Whether the project ends at the foreclosure or gets the
   pre-selected / read-averaged follow-up is an owner decision that has not been made; do not start the
@@ -267,9 +331,15 @@ FORECLOSE); full harvest.
   state them: Phase 1d on the differential-pair write model (fresh seeds, its own pre-registration), and
   the circuit question (can a per-synapse integrator hold ~3e-4 phase matching?). The purchase waits on the
   owner: budget ratification and the vendor inquiry.
-- **`09`:** you are the one arm that can produce a *measured* number with no purchase and no new theory.
-  Write the hardware-in-the-loop runner. Report the non-ideality budget as a stack with interactions, not
-  a per-factor list.
+- **`09`:** harvested as built and unrun (2026-12-30). You are still the one arm that can produce a
+  *measured* number with no purchase and no new theory; the first one now waits on the circuit-redesign
+  decision, which is the owner's. Per your own spec, no verdict run before that is settled. When you report,
+  give the non-ideality budget as a stack with interactions, not a per-factor list, and stage a handoff at
+  the first bench verdict.
+- **`03`:** your H5 and noise-kind studies are read and recorded as **pending**. Nothing in the commons cites
+  them as results while `feat/h5-read-noise` is unmerged and the owner's review is outstanding. When it
+  merges, stage a promotion-branch handoff: it answers the commons' open H5 item for `03` and narrows
+  `noise-as-resource`.
 - **`02`:** two notes. Scope "~4-bit suffices" to isolated, clean-training conditions (`06` finds only
   5-bit devices pass under the full stack). And there is an unreconciled tension with `08`: you saw the
   nudge's noise rescue saturate near β ≈ 0.5, `08` passes at β = 3–20 with per-synapse averaging on the

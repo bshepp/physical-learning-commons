@@ -248,3 +248,74 @@ def test_representability_ceiling_separation_with_labels():
                                    labels=labels, n_restarts=2, maxiter=80)
     assert "separation" in res and np.isfinite(res["separation"])
     assert res["weights"].shape[0] == len(task.net.edges)
+
+
+# ---------------------------------------------------------------------------
+# representability_ceiling(scale_free=, confirm_tol=) — resolves the RECONCILE in
+# PROMOTION-01-experiment-c (2026-12-30). 01 found that L-BFGS-B's tolerances are absolute below a
+# loss of 1, so a small-scale task "converges" without moving; the same holds for this function.
+# ---------------------------------------------------------------------------
+
+def _scaled_regression(seed, s):
+    """A linear resistor net is scale-free: scaling inputs and targets by s leaves the task, and its
+    normalized error at any weights, unchanged. So a representability ceiling must not depend on s."""
+    from tasks import Task
+    t = regression_task(seed=seed)
+    return Task("regression", t.net, t.inputs * s, t.targets * s)
+
+
+def test_representability_ceiling_scale_free_does_not_depend_on_the_task_scale():
+    from baselines import representability_ceiling
+    for seed in (0, 1, 2):
+        big = _scaled_regression(seed, 1.0)
+        small = _scaled_regression(seed, 1e-3)
+        e_big = representability_ceiling(big.net, big, method="gradient", scale_free=True)["error"]
+        e_small = representability_ceiling(small.net, small, method="gradient", scale_free=True)["error"]
+        assert e_small == pytest.approx(e_big, rel=1e-3), (
+            f"seed {seed}: the same task at scale 1e-3 gave ceiling {e_small:.4f} vs {e_big:.4f}")
+
+
+def test_representability_ceiling_scale_free_repairs_a_small_scale_false_negative():
+    # The measured flaw (seed 1, scale 1e-3): the raw-loss path stops early and reports a ceiling
+    # about a third worse than the one the same task has at scale 1. scale_free reaches that one.
+    from baselines import representability_ceiling
+    ref = _scaled_regression(1, 1.0)
+    e_ref = representability_ceiling(ref.net, ref, method="gradient")["error"]
+    raw = _scaled_regression(1, 1e-3)
+    e_raw = representability_ceiling(raw.net, raw, method="gradient")["error"]
+    fixed = _scaled_regression(1, 1e-3)
+    e_fixed = representability_ceiling(fixed.net, fixed, method="gradient", scale_free=True)["error"]
+    assert e_raw > 1.2 * e_ref               # the default path's false negative, as measured
+    assert e_fixed == pytest.approx(e_ref, rel=1e-3)
+
+
+def test_representability_ceiling_confirm_tol_restarts_from_the_best_point_and_reports_it():
+    from baselines import representability_ceiling
+    a = _scaled_regression(2, 1.0)
+    plain = representability_ceiling(a.net, a, method="gradient", scale_free=True)
+    assert "confirmed" not in plain and "confirmations" not in plain      # opt-in: keys absent by default
+    b = _scaled_regression(2, 1.0)
+    conf = representability_ceiling(b.net, b, method="gradient", scale_free=True, confirm_tol=1e-3)
+    assert conf["confirmed"] is True and conf["confirmations"] >= 1
+    assert conf["error"] <= plain["error"] * (1 + 1e-9)                    # a restart can only improve it
+
+
+def test_representability_ceiling_default_path_is_bit_identical_to_the_old_function():
+    # "The default path is unchanged" is tested against the old code, in one process.
+    import importlib.util
+    import pathlib
+    from baselines import representability_ceiling
+    path = pathlib.Path(__file__).parent / "data" / "baselines_at_143ee73.py"
+    spec = importlib.util.spec_from_file_location("baselines_at_143ee73", path)
+    old = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(old)
+    for seed in (0, 1, 2):
+        for s in (1.0, 1e-2):
+            for method, kw in (("gradient", {}), ("gradient", {"n_restarts": 2, "maxiter": 50}),
+                               ("de", {"n_restarts": 1, "maxiter": 20})):
+                ta, tb = _scaled_regression(seed, s), _scaled_regression(seed, s)
+                ra = old.representability_ceiling(ta.net, ta, method=method, seed=seed, **kw)
+                rb = representability_ceiling(tb.net, tb, method=method, seed=seed, **kw)
+                assert set(ra) == set(rb)
+                assert ra["error"] == rb["error"]
+                assert ra["weights"].tobytes() == rb["weights"].tobytes()

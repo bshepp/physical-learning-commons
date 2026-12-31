@@ -346,7 +346,8 @@ def learnability_ceiling(inputs, labels, *, n_hid=8, n_restarts=20, epochs=4000,
 
 def representability_ceiling(network, task, *, method="gradient", score="error",
                              labels=None, n_restarts=4, maxiter=300,
-                             p_min=1e-3, p_max=10.0, seed=0) -> dict:
+                             p_min=1e-3, p_max=10.0, seed=0,
+                             scale_free=False, confirm_tol=None, max_confirm=8) -> dict:
     """REPRESENTABILITY ceiling — the best score reachable by offline-optimizing the network's
     OWN weights through its forward map. Answers "can *this* substrate express/separate the
     task?" Multi-restart to escape local optima (a guard against a budget-artifact false
@@ -363,7 +364,31 @@ def representability_ceiling(network, task, *, method="gradient", score="error",
       score="error"      : normalized MSE (`task_error`) vs `task.targets` — LOWER is better (default).
       score="separation" : two-sided `separation` vs `labels` (required; single-output) — HIGHER is better.
 
-    Returns dict {<score>: float, "weights": (E,) array, "method": str, "score": str}.
+    Two opt-in arguments for method="gradient" (defaults leave the function exactly as it was;
+    tests/test_baselines.py compares it bit for bit with a frozen copy of the old one). They
+    generalize 01's mech_ceiling(scale_free=, confirm_tol=) (01 @ 0d4bc77, Experiment C) onto this
+    ceiling, and resolve the RECONCILE in PROMOTION-01-experiment-c:
+
+      scale_free=True  : hand L-BFGS-B the loss divided by 0.5 * mean(|target|^2), which is O(1) at
+                         the trivial output. L-BFGS-B's stopping tolerances are ABSOLUTE below a
+                         loss of 1, so on a small-scale task the raw-MSE path stops early or does
+                         not move at all, and reports a ceiling that is too pessimistic — a false
+                         negative on representability. Measured here 2026-12-30: the same linear
+                         task at scale 1e-3 gave error 0.233 on the raw path against 0.173 at
+                         scale 1 (regression_task seed 1). **If your raw loss is well below 1, pass
+                         scale_free=True, or normalize the task to O(1), or use method="de".**
+      confirm_tol=x    : an optimizer's "converged" is not evidence of saturation (01 saw L-BFGS-B
+                         report CONVERGENCE at a non-stationary point). After each start's first
+                         stop, restart from its end point with fresh quasi-Newton memory until a
+                         restart improves the loss by no more than x (relative), at most
+                         max_confirm times. The result then also carries "confirmed" (True if the
+                         best start's chain ended that way) and "confirmations" (restarts it used).
+                         A restart that changes nothing still does not prove a global optimum.
+
+    method="de" already optimizes the normalized score and ignores both.
+
+    Returns dict {<score>: float, "weights": (E,) array, "method": str, "score": str}
+    (+ "confirmed", "confirmations" when confirm_tol is given with method="gradient").
     """
     from scipy.optimize import minimize, differential_evolution
     from tasks import two_sided_separation, task_error
@@ -389,20 +414,43 @@ def representability_ceiling(network, task, *, method="gradient", score="error",
         return task_error(out, task.targets)
 
     best = None
+    best_confirm = None          # (confirmed, confirmations) of the best start, when confirm_tol is set
     if method == "gradient":
+        scale = 1.0
+        if scale_free:
+            tgt = np.asarray(task.targets, float)
+            scale = 1.0 / (0.5 * float(np.mean(np.sum(tgt ** 2, axis=1))) + 1e-300)
+
         def fun_and_grad(w):
             network.weights = np.asarray(w, float)
             out = _free_phase_batched(network, task.inputs)[:, out_idx]
             L = 0.5 * float(np.mean(np.sum((out - task.targets) ** 2, axis=1)))
+            if scale_free:
+                return scale * L, scale * adjoint_gradient(network, task)
             return L, adjoint_gradient(network, task)
         for s in range(seed, seed + n_restarts):
             rng = np.random.default_rng(s)
             w0 = rng.uniform(p_min, p_max, E)
             r = minimize(fun_and_grad, w0, jac=True, method="L-BFGS-B",
                          bounds=bounds, options={"maxiter": maxiter})
+            confirmed, confirmations = False, 0
+            if confirm_tol is not None:
+                # never read saturation off the optimizer's message: restart from the end point
+                # (fresh quasi-Newton memory) until a restart stops improving the loss
+                while confirmations < max_confirm:
+                    r2 = minimize(fun_and_grad, r.x, jac=True, method="L-BFGS-B",
+                                  bounds=bounds, options={"maxiter": maxiter})
+                    confirmations += 1
+                    gain = float(r.fun) - float(r2.fun)
+                    if r2.fun < r.fun:
+                        r = r2
+                    if gain <= confirm_tol * max(abs(float(r.fun)) + gain, 1e-300):
+                        confirmed = True
+                        break
             sc = score_at(r.x)
             if best is None or better(sc, best[0]):
                 best = (sc, np.asarray(r.x))
+                best_confirm = (confirmed, confirmations)
     else:   # differential_evolution
         sign = -1.0 if higher_better else 1.0      # DE minimizes; flip when higher-is-better
         for s in range(seed, seed + n_restarts):
@@ -415,7 +463,10 @@ def representability_ceiling(network, task, *, method="gradient", score="error",
                 best = (sc, np.asarray(r.x))
 
     network.weights = best[1]
-    return {score: float(best[0]), "weights": best[1], "method": method, "score": score}
+    result = {score: float(best[0]), "weights": best[1], "method": method, "score": score}
+    if method == "gradient" and confirm_tol is not None:
+        result["confirmed"], result["confirmations"] = bool(best_confirm[0]), int(best_confirm[1])
+    return result
 
 
 # ---------------------------------------------------------------------------

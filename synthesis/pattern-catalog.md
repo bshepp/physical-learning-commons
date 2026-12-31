@@ -75,7 +75,9 @@ artifacts:
    significant-component sign-match (|grad| above a small fraction of the maximum) beside the all-edge one.
 7. **Report the step ratio beside any local-vs-GD comparison (`01`, 2026-11-08).** `|Δθ_local| / |η∇L|`
    at init is substrate-dependent (≈1.7–2.0 on the resistor net, 0.66 on the elastic lattice); "lr = η" is
-   not a matched step ([[lessons-ledger#nudge-strength-is-task-scaled]]).
+   not a matched step ([[lessons-ledger#nudge-strength-is-task-scaled]]). On `01`'s snap device at small
+   deformation the ratio is 0.06, and the nominal-rate control diverged while descent at the matched rate
+   learned as well as the rule ([[lessons-ledger#a-matched-control-must-match-the-step]]).
 What the certification buys: `07`'s four-rule redirect could attribute an anti-alignment
 (ρ=−0.14) to the *rule's missing free-phase reference* — not to the harness, the task, or
 convergence — because 2–4 excluded every other suspect.
@@ -96,6 +98,12 @@ landscape is multi-welled, so the rule's separation is hysteretic basin selectio
 the lattice (measured by multi-start minimization; the original "the lattice buckles and the rule breaks"
 evidence was a solver artifact). Signed state alone is insufficient; the escape must be non-monotone
 *without* a multistability penalty (→ `03` spins). See [[lessons-ledger#expressivity-multistability-pincer]].
+**Scope narrowed (`01` Experiment C, 2026-12-26; merged 2026-12-30):** "the elastic network did not clear the
+wall" is a statement about `01`-B's 4×4 triangulated lattice with a corner readout, under the optimizers tried.
+A 9-node spring device with one pre-compressed truss is passive, has one equilibrium per input, and separates
+parity-3; the local rule learns it, including inside B's deformation range. So an elastic escape exists when
+the non-monotone element is built in. Not shown: a lattice finding such an element, or learning without a
+supplied topology. See the second Correction under [[lessons-ledger#expressivity-multistability-pincer]].
 **Seed refinement (Stage 2b, 2026-06-22):** even a *monotone* task is not automatically representable —
 linearly-separable ones are (majority, SNR ~2000) but *gate-requiring* (not-linearly-separable) monotone
 tasks foreclose on **read-nonlinearity strength** (an expressivity limit distinct from the dynamic-range
@@ -145,6 +153,9 @@ different part of it.
 Before recording a FORECLOSE (or a PASS that rests on one), walk the list:
 1. **The offline ceiling was budget-saturated.** Scale its budget with problem size and show the plateau;
    report a graded metric beside the strict cliff (`03`; [[lessons-ledger#foreclosure-can-be-a-budget-artifact]]).
+   An optimizer's "converged" message is not the plateau: compare the raw loss with the optimizer's absolute
+   tolerances and restart from the best point until a restart stops helping (`01` Experiment C; the commons
+   ceiling takes `scale_free=` and `confirm_tol=` since 2026-12-30).
 2. **The ceiling and its scoring are failure-tolerant end to end**, and the relaxation horizon matches
    the slowest mode (`05`; same lesson).
 3. **Any "hold X fixed" control has a convergence gate** — the σ = 0 / noise-free baseline must clear the
@@ -155,7 +166,10 @@ Before recording a FORECLOSE (or a PASS that rests on one), walk the list:
    its elastic control five months after foreclosing parity).
 5. **A solver failure is not an instability.** Warm-start, fall back to a damped minimizer, count rescues
    separately, and measure the stability margin; validate a positive result on a multi-basin substrate
-   from independent starts (`01`; [[lessons-ledger#stability-is-measured-not-inferred]]).
+   from independent starts (`01`; [[lessons-ledger#stability-is-measured-not-inferred]]). For a PASS on such a
+   substrate, also drive the device along input sequences: a cold start is not a reset, and
+   order-independence needs its own validator (`01` Experiment C;
+   [[lessons-ledger#a-cold-start-is-not-a-reset]], [[lessons-ledger#order-independence-needs-its-own-validator]]).
 6. **The attribution has a clean corner.** Naming the binding non-ideality needs a factorial control that
    includes σ = 0; and a *transfer* verdict needs the full stack, both axes, over a device population
    (`06`, `08`; [[lessons-ledger#non-idealities-interact]]).
@@ -163,6 +177,11 @@ Before recording a FORECLOSE (or a PASS that rests on one), walk the list:
    noise-averaging statistic for noise studies ([[pattern-catalog#separation-metric-choice]]) — **and the
    task does not hide the rule's main error by symmetry** (`08`;
    [[lessons-ledger#benchmark-adequacy-gate]]).
+8. **A matched control matches the step, not the nominal rate.** Measure the size ratio of the local update
+   to the gradient at init and set the descent control's rate from it. A control that fails at lr = η reads
+   as "the rule beats descent" and may only mean the control was run too hot, by a factor of about sixteen on `01`'s small device (`01`
+   Experiment C;
+   [[lessons-ledger#a-matched-control-must-match-the-step]]).
 The pattern behind the list: every one of these was found because a result looked wrong *and someone ran
 the control anyway*. Two of them (`01`'s solver seam, `08`'s attribution) were corrected by the sibling
 that made the error, in its own findings, with the original kept on record.

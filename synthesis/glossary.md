@@ -16,8 +16,11 @@ Canonical definitions so every repo in the portfolio uses terms identically.
 - **Free phase / nudged phase** — the two relaxations of the contrastive rule:
   inputs clamped/outputs free, then outputs nudged a small step β toward target.
 - **Gradient-flow substrate / EP-license** — a substrate whose dynamics *descend* an
-  energy/Lyapunov function. This structure is what licenses EP/coupled-learning rigor:
-  the local contrast **is** the true gradient (ρ→1 as β→0). A *driven* / non-variational
+  energy/Lyapunov function. This structure is what licenses equilibrium-propagation rigor:
+  the local contrast **is** the true gradient (ρ→1 as β→0). *(Qualified 2026-12-30, from `01`: the theorem
+  is for EP's soft force on the output. Coupled learning clamps the output part-way to the target; its
+  alignment has been ρ→1 wherever the portfolio measured it, and that is a measurement, not the theorem —
+  see `lessons-ledger#coupled-learning-is-not-the-ep-theorem`.)* A *driven* / non-variational
   steady state (sustained source, non-reciprocal coupling) voids the guarantee — the local
   update is then merely *correlated* with the gradient (a heuristic), even at 100%
   physics-local. "Gradient flow?" is the gate to check before trusting a contrastive update
@@ -53,3 +56,11 @@ Canonical definitions so every repo in the portfolio uses terms identically.
   which basin the history selected rather than on the configuration alone. A separation that exists only
   along the trained trajectory, and vanishes when each state is re-found from independent starts, is
   hysteretic, not learned structure.
+- **Order-independence (of a readout)** — a trained device's output for an input is the same whichever
+  input came before it. On a substrate with more than one equilibrium this is a separate property from
+  separation and needs its own validator: drive the device along input sequences. A cold start from the
+  as-built shape is not a reset (`lessons-ledger#order-independence-needs-its-own-validator`,
+  `lessons-ledger#a-cold-start-is-not-a-reset`).
+- **Matched step** — an offline-descent control whose rate is set from the measured size ratio of the local
+  update to the gradient at init, as opposed to the nominal `lr = η`
+  (`lessons-ledger#a-matched-control-must-match-the-step`).

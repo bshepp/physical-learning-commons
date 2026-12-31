@@ -40,7 +40,7 @@ reviews and merges). `00` never edits a sibling's code or findings.
 
 ## Status
 
-Active. Last sweep: **2026-12-24**. Every `commons/` module is **Tier 1 canonical** (filled
+Active. Last sweep: **2026-12-30**. Every `commons/` module is **Tier 1 canonical** (filled
 from a sibling) except `harness`, the last stub: `constitutive` / `network` / `solver` /
 `coupled_learning` / `tasks` / `baselines` (two-ceiling menu) / `audit` (two-axis), the
 elastic trio (`spring_network` / `mechanical_solver` / `mechanical_learning` — carrying
@@ -48,11 +48,11 @@ elastic trio (`spring_network` / `mechanical_solver` / `mechanical_learning` —
 **gradient-flow** substrate (from `05`).
 
 Where the portfolio stands: the simulation siblings each have a result (seed BOUNDARY +
-Stage-2b interim; `01` A-PASS / B-FORECLOSE, plus a mechanical network-scale PASS on
-friendly tasks; `02`/`03`/`04`/`05` PASS). The hardware-facing siblings have run their
+Stage-2b interim; `01` A-PASS / B-FORECLOSE on its 4×4 lattice, a mechanical network-scale PASS on
+friendly tasks, and since 2026-12-26 a PASS learning parity-3 on a one-snap-unit spring device; `02`/`03`/`04`/`05` PASS). The hardware-facing siblings have run their
 pre-registered **sim gates and bought nothing**: `06` foreclosed at its transfer gate, `07`
 is redirected, `08` passes as an inference-grade object with a purchase licensed for
-characterization, `09` (owned hardware) is scaffolded and unrun. **In-fabric learning is
+characterization, `09` (owned hardware) has its Tier-1 runner built and no hardware run yet. **In-fabric learning is
 not achieved on any hardware model.** See `BULLETIN.md` for the per-sibling scoreboard and
 `synthesis/hardware-paths.md` for the hardware tier.
 
@@ -60,7 +60,7 @@ not achieved on any hardware model.** See `BULLETIN.md` for the per-sibling scor
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q        # 95 passed, 1 skipped (only `harness` skips — it's the last stub)
+python -m pytest -q        # 102 passed, 1 skipped (only `harness` skips — it's the last stub)
 python harvest/harvest.py  # run a harvest sweep (prints a table + writes JSON)
 ```
 

@@ -15,7 +15,7 @@ when it stresses a regime the sim only idealized.
 |---|---|---|---|---|
 | `01` resistor (coupled learning) | clean PASS (physics-local, ρ→1 as β→0) | **proven** (Dillavou 2022, discrete electronics) | yes (decentralized local update) | **earned** — but a plain reproduction teaches little |
 | `01` flow (Hagen–Poiseuille) | shares `01`-resistor math | 3D-printable scaffold | yes | **earned + novel object** (rare in hardware) |
-| `01`/B compliant / mechanical | parity-3 FORECLOSE (representability at small deformation, hysteretic at large); **B0 PASS on mechanical allostery at network scale**, incl. a sign inversion (2026-11-06) | 3D-printable (compliant mechanisms) | yes, via directed aging | **most novel + thesis-pure; speculative** — the elastic rule is now shown to *learn* on friendly tasks, but its two-read form tolerates read noise only to ≈10× the per-bond contrast |
+| `01`/B compliant / mechanical | parity-3 FORECLOSE **on the 4×4 lattice** (representability at small deformation, hysteretic at large); **parity-3 learned on a one-snap-unit spring device, order-independently, down to d = 0.134 (Experiment C, 2026-12-26)**; **B0 PASS on mechanical allostery at network scale**, incl. a sign inversion (2026-11-06) | 3D-printable (compliant mechanisms) | yes, via directed aging | **most novel + thesis-pure; speculative** — the elastic rule is now shown to *learn* on friendly tasks, but its two-read form tolerates read noise only to ≈10× the per-bond contrast |
 | `03` Ising / oscillator | compute PASS; learning = p-bit noise-tax | cheap bench build (LC / ring-osc / p-bit) | compute only (learning weak) | buildable **compute demo**, not a learning test |
 | `02` memristive crossbar | PASS half- **and** fully-co-located (clean training); fully-co-located **forecloses under noisy training** (~100× below realistic read noise) | RRAM fab barrier (or FPAA, below) | half (CPU error sign) **or** full (on-array contrast) | **hold** — FPAA fine for the *half*-co-located route; the *in-fabric* learner hits a read-noise wall (below). **Its two hardware arms have now run their sim gates — see "Hardware tier status" below** |
 | `04` photonic MZI | PASS parity2 / AMBIGUOUS fields | photonic-foundry barrier | co-located (medium) | hold (high barrier) |
@@ -44,7 +44,7 @@ portfolio is the Anadigm FPAA that was already owned.
 | `06` crossbar-build | discrete memristor (e.g. a Knowm board) | Phase 0 PASS · Phase 1 **FORECLOSE** | **stopped by its own gate** — 9% of literature-sampled devices learn; only 5-bit devices pass | nothing, as it stands. A purchase would need a *new* pre-registered verdict for a pre-selected (≥ 5-bit), read-averaged, pulse-co-designed device |
 | `07` flow-network-build | 3D-printed flow net | Phase 0 FORECLOSE (provisional) · Phase 0b FORECLOSE (provisional), diagnostic | **redirected** — do not print the two-read rule; needs a fast/slow two-timescale medium that does not exist yet | nothing yet; the open item is a physics problem (H4), then a Phase-1 device-noise measurement |
 | `08` floating-gate | analog floating-gate array | Phase 0 PASS · Phase 1 PASS (inference-grade) · 1b **BUY** · 1c PASS (inference-grade) · 1d PASS idealized only | **a purchase is licensed, for characterization** — the Okika OTC2902K ($2,499 list; price and toolset facts are secondary-sourced and need re-verifying). In-fabric learning **not** achieved | the board is a **characterization instrument and inference-grade host**: it would turn every provisional `08` number into a measured one and host a learner whose gradient is computed off the array. It does not make an in-fabric learner — that path is a custom cell |
-| `09` fpaa-characterization | Anadigm AN231E04, switched-capacitor (**owned**) | none — scaffolded, frozen Tier-1 verdict, runner unwritten | **ready to start; costs nothing** | nothing to buy. Inference only, by construction: it gives the first *measured* non-ideality budget and the baseline `06`/`08` must beat |
+| `09` fpaa-characterization | Anadigm AN231E04, switched-capacitor (**owned**) | none on hardware — the Tier-1 protocol, runner, twin, adapter and calibration are written and pass against a simulated chip (2026-12-25) | **waiting on an owner decision** *(updated 2026-12-30)*: a desk review found the XOR and parity-3 circuits will not work as designed, and a redesign is proposed; costs nothing | nothing to buy. Inference only, by construction: it gives the first *measured* non-ideality budget and the baseline `06`/`08` must beat |
 
 Three things this table changes in the routes below:
 - **Route A's "GT FPAA is research-grade (access + toolchain)" is out of date.** The Georgia Tech / Hasler
@@ -145,6 +145,14 @@ Three things this table changes in the routes below:
   readout is hysteretic — so a compliant parity build must either stay monostable (then parity is
   unrepresentable) or make basin selection the computation (`01`'s proposed Experiment C; a first probe
   shows the rule crossing a snap on its own). See [[hypotheses]] H3/H4.
+  **(5) Narrowed 2026-12-26 (Experiment C, Arm 1; merged 2026-12-30).** Point (4) describes the 4×4 lattice. A
+  purpose-built device (nine nodes, one pre-compressed two-bar truss, a stiff driver) stays monostable *and*
+  represents parity-3, and the local rule learns it from a blank start, order-independently, at d = 0.6 and at
+  d = 0.134. For a printed build this replaces "can a compliant medium host parity at all" with three numbers
+  to engineer against. The learned pre-compression is 0.5% at small deformation. A 0.3% error in the learned
+  values loses the result in about half of the trials there (the large device survives 1%). The output is
+  about 5.6% of the input amplitude, so one unit cannot drive another. The simulation has no noise, friction
+  or contact, and nothing is shown for a lattice of such units.
 
 ## The fork both routes share
 Both force the same question — **where does the weight-update physically happen?** Controller-

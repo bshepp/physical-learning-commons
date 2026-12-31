@@ -124,6 +124,19 @@ the other substrates.
   gradient flow is slow (its clean runs had not plateaued at 6000 epochs). Caveats: three seeds, one task,
   one lattice; a schedule sweep (anneal from a fixed ~10× multiple of the measured contrast at each β) is
   the natural follow-up.
+- **Pending — not yet a commons result (`03` @ `a7d7600`, branch `feat/h5-read-noise`, unmerged; read
+  2026-12-30).** `03` re-examined its own NOISE-HELPS and gentle-anneal results in two pre-registered studies.
+  They were designed, registered and run by `03`'s agent on 2026-12-25 while the owner was away, and the
+  owner's review is outstanding. *As its findings report them:* at the frustrated edge (parity-3, H = 3) a
+  **noiseless** learner fed exact Boltzmann statistics solves 24/24 seeds, the same as the p-bit sampler, and
+  zero-mean noise added to naive mean-field statistics does not help at any of four levels (best 5/24, against
+  7/24 with none). Verdict `CORRECT-STATISTICS`: what the sampler contributed was the right statistics, and
+  the noise was not the ingredient. The mean-field learner, read out the way it was trained, solves 19/24 at
+  H = 3, so part of June's contrast was a scoring mismatch. The gentle anneal's benefit is real (60/60 against
+  48/60, p = 0.0003) and is not specific to temperature: a coupling-scale schedule alone gives 60/60 and a
+  constant step of the ramp's mean size gives 57/60. Verdict `EITHER-SUFFICES`. **If the branch merges as
+  written, "`03`: noise helps at the frustrated edge" above narrows to "correct sampling statistics help".**
+  Cite neither reading until `03` merges; then `03` should stage a handoff.
 - **Links:** [[pattern-catalog#noise-as-resource]], [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
   [[lessons-ledger#contrastive-update-is-read-noise-fragile]], [[verdict-registry]]
 
@@ -424,10 +437,11 @@ the other substrates.
   - *Note on the line "takes the other branch deliberately" under Adaptations below:* Arm 1 as run did not use
     basin selection as the computation. Its PASS bar is order-independence, and every passing device has one
     state per input.
-    `RECONCILE(00-agent): that Adaptations line, hypotheses.md H3 ("keep the lattice monostable (then parity is
-    unrepresentable) or make basin selection the computation"), pattern-catalog#maximum-principle-wall and the
-    "wall is deeper than passivity" paragraph in verdict-registry.md all predate this; narrow them or leave them
-    as dated history? 01 has not edited them.`
+    *Resolved (`00`, 2026-12-30): narrowed, with the old text kept as dated history.* That Adaptations line,
+    [[hypotheses]] H3 and H4, [[pattern-catalog#maximum-principle-wall]], the `01` row and the "wall is deeper
+    than passivity" paragraph in [[verdict-registry]], the `01`-B row of [[negative-space-register]] and the
+    compliant bullet in [[hardware-paths]] each carry a dated scope note. The sentence they shared, "stay
+    monostable and parity is unrepresentable", is true of B's lattice and is not true of spring media in general.
   - *Update (`01`, 2026-12-26, later the same day) — learning at small deformation has been run.*
     Pre-registered as `01`'s design amendment A13: gates, tuning on separate seeds, the configuration frozen
     in a commit before the headline, the headline run once on seeds 20–24. *Observed:* at d = 0.134 (bar
@@ -454,7 +468,9 @@ the other substrates.
   - **(2026-12-24, from `01`-B3)** — on any multi-basin substrate, a *positive* separation read off the
     trained trajectory is not yet a result: re-find each pattern's state from independent starts and score
     at the lowest-energy (or protocol-defined) state. `01`'s Experiment C design takes the other branch
-    deliberately — make the basin selection itself the computation.
+    deliberately — make the basin selection itself the computation. *(As run, 2026-12-25: Arm 1 did not take
+    that branch. Its PASS bar is order-independence and every passing device has one state per input; see the
+    second Correction above. Basin selection as the computation is still unrun.)*
 - **Links:** [[verdict-registry]], [[pattern-catalog#maximum-principle-wall]], [[pattern-catalog#two-phase-contrastive-family]],
   [[lessons-ledger#stability-is-measured-not-inferred]], [[hypotheses]] H3
 
@@ -575,6 +591,17 @@ the other substrates.
     saturating near β ≈ 0.5 on its default device; `08` finds β = 3–20 passing with averaging on the FG
     nominal. Different device configs and different scoring (final state vs best checkpoint) — **not
     reconciled here**; treat "how far can β be pushed" as open per device.
+- **Pending — not yet a commons result (`03` @ `a7d7600`, the same unmerged branch; read 2026-12-30).** `03`
+  ran the H5 arm the commons listed as untested: read noise injected into both training phases of its
+  contrastive rule (parity-3, H = 5, 24 seeds per cell; every noise level is assumed, none is a measured
+  device figure). *As reported:* zero-mean independent read noise is tolerated: 24/24 through σ = 0.3 and 23/24
+  at σ = 1.0 in correlation units (full span −1 … +1), collapsing at 3.0 (9/24). Verdict `H5-TOLERANT`. A
+  **static offset between the two read paths** binds about ten times sooner: held through 0.03, 15/24 at 0.1,
+  4/24 at 0.3. Verdict `BIAS-BINDS-FIRST`. `03`'s reading: its data phase clamps the output fully, so the
+  contrast starts large and the update is averaged over presentations and epochs; this is not a small-nudge
+  difference of two nearly equal reads. The offset result agrees in direction with `08`'s restatement of H5 as
+  a matching requirement. Same standing as the note under [[lessons-ledger#noise-as-resource]]:
+  agent-registered, owner review outstanding, unmerged.
 - **Links:** [[lessons-ledger#audit-is-two-axis]], [[lessons-ledger#noise-as-resource]],
   [[lessons-ledger#nudge-strength-is-task-scaled]], [[lessons-ledger#gradient-flow-is-the-ep-license]],
   [[lessons-ledger#non-idealities-interact]], [[pattern-catalog#two-phase-contrastive-family]],
@@ -657,6 +684,8 @@ the other substrates.
   for any sibling running a parallel sweep on the shared 3body infra:** pin the mp start-method explicitly
   (don't trust the AMI's Python default) and make the unit-of-work catch its own divergence; a parallel sweep
   must be fork-explicit *and* failure-tolerant end-to-end. (05 noise findings I-methodological; `crn-findings` O10.)
+  *(A third failure on the same axis, a worker that dies while the pool waits forever, is its own entry:
+  [[lessons-ledger#a-pool-that-loses-a-worker-must-say-so]].)*
 - **Extension (`01` Experiment C, 2026-12-25; staged 2026-12-26) — an optimizer's "converged" is not evidence
   that the ceiling was saturated.**
   - *Observed.* `01`'s converged-descent control (L-BFGS-B on the adjoint gradient) reported a false negative in
@@ -672,9 +701,15 @@ the other substrates.
     the optimizer's message. A restart that changes nothing still does not prove a global optimum.
   - *Adaptations.* Any sibling whose ceiling is L-BFGS-B (or another optimizer with absolute tolerances): check
     the size of the raw loss against the tolerances, and add the restart check before recording a negative.
-    `RECONCILE(00-agent): commons/baselines.representability_ceiling(method="gradient") also hands L-BFGS-B a raw
-    MSE and keeps the best of random restarts, not restarts from the best point. 01 did not test whether any
-    verdict is affected; no code was changed.`
+    *Resolved (`00`, 2026-12-30): tested, the flaw is real, fixed as an opt-in.* A linear resistor task is
+    scale-free, so its ceiling should not change when inputs and targets are multiplied by a constant. On the
+    raw-MSE path it does: `regression_task(seed=1)` gives a ceiling error of 0.173 at scale 1 and 0.233 at scale
+    1e-3 (raw loss at the start 2.6e-2 and 2.6e-8); seeds 0 and 2 move the same way by less.
+    `representability_ceiling` now takes `scale_free=True` (normalized objective; the three seeds then agree
+    across scales to 1e-3) and `confirm_tol=` (restart from the end point until a restart stops helping). The
+    default path is unchanged and is compared bit for bit with a frozen copy of the old function. No recorded
+    verdict is affected: a search of `01`–`09` and the seed finds no runner that calls this function (`07`
+    carries a copy and does not call it).
 - **Links:** [[verdict-registry]], [[lessons-ledger#noise-as-resource]],
   [[lessons-ledger#expressivity-multistability-pincer]], [[lessons-ledger#contrastive-update-is-read-noise-fragile]],
   [[pattern-catalog#the-audit-question]]
@@ -886,6 +921,13 @@ the other substrates.
     non-reciprocal coupling) voids the EP guarantee *even when the audit is 100% clean*.
   - general — when porting EP to a new substrate, first ask "gradient flow?"; if "driven / non-variational,"
     **measure** the alignment across the drive sweep and report it as a heuristic, never assert it.
+- **Qualification (`01`, staged 2026-12-26; curated 2026-12-30) — "EP / coupled-learning's guarantee" runs two
+  rules together.** The gradient theorem belongs to equilibrium propagation: a soft force on the output of a
+  system that descends an energy. Coupled learning clamps the output a fraction β of the way to the target.
+  Its agreement with the gradient is an empirical property, and every sibling that runs it has measured it
+  (ρ→1 as β→0 on `01`'s resistor, flow and elastic media) and none has derived it. Gradient flow is still the
+  gate to check first. Passing it licenses the *theorem* only for the rule the theorem covers; for the other,
+  measure. See [[lessons-ledger#coupled-learning-is-not-the-ep-theorem]].
 - **Links:** [[pattern-catalog#two-phase-contrastive-family]], [[lessons-ledger#audit-is-two-axis]],
   [[lessons-ledger#miracle-test-idiom]], [[verdict-registry]]
 
@@ -994,8 +1036,22 @@ the other substrates.
 - **Adaptations:** every sibling that compares a contrastive or local rule with matched-budget descent: report
   the size ratio of the two updates at init beside the alignment, and set the control's rate from it before the
   run.
-  `RECONCILE(00-agent): the commons' own matched-descent convention (lr = η) carries the same assumption. 01 did
-  not check whether any registry row leaned on a matched control at a soft readout node.`
+  *Resolved (`00`, 2026-12-30): checked. The convention sits inside two PASS conditions, at ratios much
+  milder than this one.* `tasks.verdict` (Experiment A) and `01`'s `verdict_b0` both define PASS as "local error
+  ≤ 1.15 × the matched-budget descent error", with descent run at lr = η. The size ratio at init was 1.7–2.0 on
+  the resistor net (the rule takes the larger step, so the bar is the easier one) and 0.66 on the elastic
+  lattice (the rule takes the smaller step, so the bar is the harder one); see
+  [[lessons-ledger#nudge-strength-is-task-scaled]]. One recorded cell has that bar as its binding term:
+  B0-amplify is AMBIGUOUS because one seed learns to 2.6e-3 and trails descent by 2.6×. Whether a ratio-matched
+  control changes that cell, or Experiment A's margin, has not been run; it is `01`'s to decide and is
+  advertised in the bulletin. No recorded FORECLOSE rests on a matched control: `01`-B's representability leg
+  is carried by B2's converged optima. But the function can produce one: `tasks.verdict` returns FORECLOSE
+  whenever the local error exceeds 1.15 × the baseline it is handed, so a nominal-rate baseline that is too
+  cool for the rule would read as a foreclosure of the rule. Its docstring now says to hand it a ratio-matched
+  or converged baseline. `commons/harness.py`, the last stub, already takes `eta` and `lr` as
+  separate arguments; whoever promotes it should keep them separate. *Reviewer's precision note:* the
+  1.09–1.22 and 0.054–0.063 above are the rest-length block at β = 0.002 and 0.1. Over both parameter blocks and
+  β up to 0.5 the same diagnostic reads 0.92–1.27 and 0.043–0.064.
 - **Links:** [[lessons-ledger#nudge-strength-is-task-scaled]],
   [[lessons-ledger#foreclosure-can-be-a-budget-artifact]],
   [[lessons-ledger#a-large-step-size-can-hide-inside-a-pass]]
@@ -1026,8 +1082,11 @@ the other substrates.
 - **Interpretation:** on a paid instance a silent hang is hours of nothing until the watchdog. A sweep driver has
   to survive both a cell that raises and a worker that dies.
 - **Adaptations:** any sibling running parallel sweeps on the shared infra.
-  `RECONCILE(00-agent): fold this into the 05 "parallelism axis" refinement under
-  foreclosure-can-be-a-budget-artifact, or keep it separate?`
+  *Resolved (`00`, 2026-12-30): kept separate.* The `05` refinement is about a pool that silently ran
+  sequentially and a cell that raised. This one is about a worker that died and a pool that waited forever.
+  Same family (a sweep driver must survive its own failures and say what happened), a different failure and a
+  different fix. The `05` refinement under [[lessons-ledger#foreclosure-can-be-a-budget-artifact]] now points
+  here.
 - **Links:** [[lessons-ledger#foreclosure-can-be-a-budget-artifact]]
 
 ---
@@ -1042,6 +1101,8 @@ the other substrates.
   propagation; for coupled learning it is an empirical property to be measured. `01` cites McGinnis, Li & Mori
   2026 (preprint, linear circuits) and Scellier et al. 2023; the commons has not checked those sources.
 - **Adaptations:** name the rule you run, and measure alignment rather than citing the theorem.
-  `RECONCILE(00-agent): glossary.md ("Gradient-flow substrate / EP-license") and
-  gradient-flow-is-the-ep-license speak of "EP/coupled-learning rigor" as one thing. Qualify that wording?`
+  *Resolved (`00`, 2026-12-30): qualified.* [[glossary]] and
+  [[lessons-ledger#gradient-flow-is-the-ep-license]] now say that gradient-flow structure is what the
+  equilibrium-propagation theorem needs, and that for coupled learning the alignment is measured, not derived.
+  The two cited sources are still unchecked by the commons.
 - **Links:** [[lessons-ledger#gradient-flow-is-the-ep-license]], [[lessons-ledger#miracle-test-idiom]]

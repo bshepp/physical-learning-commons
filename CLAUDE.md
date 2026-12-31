@@ -61,7 +61,7 @@ The core workflow of this repo. Run at sibling milestones, not continuously:
    `audit.py` + field-readout resolution), `03` (noise-arc resolution), `self-assembly`
    (Stage-2b network learnability + positive-control lesson), `05` (the energy-based
    chemical substrate `commons/energy.py` — the first gradient-flow substrate), and `07`
-   (Phase 0 / 0b). The **2026-12-24 sweep is the exception**: no branch was staged, so it
+   (Phase 0 / 0b), and `01` again (Experiment C, staged 2026-12-26, merged 2026-12-30). The **2026-12-24 sweep is the exception**: no branch was staged, so it
    ran path (a) end to end — the `00` agent read `01`, `06`, `08` and `09` at their current
    commits, curated from source, and promoted one narrow code fix (`01`'s elastic
    solver seam) with its tests. When harvesting directly, promote **corrections** to
@@ -76,7 +76,7 @@ The core workflow of this repo. Run at sibling milestones, not continuously:
 
 ```bash
 pip install -r requirements.txt           # numpy, scipy, pytest
-python -m pytest -q                        # 95 passed, 1 skipped (only `harness` still skips — the last stub)
+python -m pytest -q                        # 102 passed, 1 skipped (only `harness` still skips — the last stub)
 python -m pytest harvest/tests/test_harvest.py::test_name   # single test
 python harvest/harvest.py                  # run a sweep's harvest step → table + harvest_results.json
 ```

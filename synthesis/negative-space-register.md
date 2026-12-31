@@ -64,6 +64,12 @@ Almost every not-done item traces to one of these. They are stated in
   runners and `06`'s frozen literature device card are sibling-shaped so far).
 - **No sibling staged a promotion branch for this sweep.** The 2026-12-24 harvest was
   done by the `00` agent reading the siblings directly (harvest path (a)).
+- **New 2026-12-30 — offered by `01`'s Experiment C handoff, deliberately not ported:**
+  `mech_ceiling(free_states=, scale_free=, confirm_tol=)`, `ceiling_saturated`,
+  `device_protocol.py`, `device_learning.py`, `snap_device.py` and the resumable pool
+  driver. They stay in `01` until a second consumer needs them. What did come across:
+  the opt-in `settle(floor_tol=)`, and the commons' own ceiling gained `scale_free=` /
+  `confirm_tol=` after `01`'s flag about it was tested and found real.
 
 **Interpretation.** The commons has no findings of its own to test — by charter
 it harvests, it doesn't generate. Its negative space is constraint #5: *nothing
@@ -83,7 +89,7 @@ pursued elsewhere, the last column says where.
 |---|---|---|---|
 | seed | single-rail parity-3 | **theorem** — passive monotone ⇒ max-principle ⇒ output monotone ⇒ can't separate parity | the escape substrates (`03`/`04`/`05`) |
 | seed | differential parity-3 | BOUNDARY at a non-volatility cusp (best feasible SNR 1.39 < 3); 6× dynamic range inert | — |
-| `01`-B | elastic parity-3 | **pincer, both legs measured** — unrepresentable where minima are unique (d ≤ 0.2; negative separation in all 42 offline optima); where the parity channel is large (d ≥ 0.3) the lattice is multi-welled and the rule's separation is hysteretic basin selection, not a lattice property. *The June "lattice buckles" evidence was a solver artifact and is withdrawn.* See [[lessons-ledger#expressivity-multistability-pincer]] | `03` (spins); `01`'s proposed Experiment C (use the bistability) |
+| `01`-B | elastic parity-3 **on the 4×4 triangulated lattice, corner readout** *(scope narrowed 2026-12-26)* | **pincer, both legs measured** — unrepresentable where minima are unique (d ≤ 0.2; negative separation in all 42 offline optima); where the parity channel is large (d ≥ 0.3) the lattice is multi-welled and the rule's separation is hysteretic basin selection, not a lattice property. *The June "lattice buckles" evidence was a solver artifact and is withdrawn.* See [[lessons-ledger#expressivity-multistability-pincer]] | `03` (spins). **`01` Experiment C, Arm 1 — PASS on a purpose-built snap device** with one state per input (it did not use the bistability). CLOSED for the lattice, not for spring media |
 | `02` | fully-co-located contrastive parity-3 under training read noise | read-noise-fragile — forecloses **~100× below realistic** device noise (the two-read update, weak nudge, single reads). See [[lessons-ledger#contrastive-update-is-read-noise-fragile]] | `08` Phase 1d (strong nudge + per-synapse averaging) |
 | `05` | autocatalysis parity-3 | BOUNDARY — no hidden-layer credit assignment in a single-layer mass-action net | — |
 | `03` | noise-as-resource at parity-k≥4 | ADVANTAGE-FLAT — the noise edge does **not** scale with k (edge gaps +0.30/−0.06/+0.09 over k=3/4/5). See [[lessons-ledger#noise-as-resource]] | — |
@@ -106,9 +112,12 @@ project accepted the result and changed course on it.
 **Observed**, per project:
 
 - **`01`** — coupled oscillators deferred to `03`; no hardware (constraint #1; its
-  hardware arm is `07`). **Since November:** *Experiment C* (learning on a medium that
-  embraces bistability) is a design draft with one scratch probe — not planned, not
-  implemented. A *stability-regularized local rule* was downgraded: its motivation
+  hardware arm is `07`). **Since November:** *Experiment C* was a design draft with one scratch probe.
+  **Arm 1 has since been run (2026-12-25/26; merged here 2026-12-30)** and passed on a
+  purpose-built device; see [[verdict-registry]]. Still scoped out by `01`'s design:
+  Arm 2 (the two-timescale medium), multi-unit architectures, snap cells embedded in
+  B's lattice, read noise, hardware realism; and no novelty claim until two close
+  papers are read. A *stability-regularized local rule* was downgraded: its motivation
   was the buckling that turned out to be the solver artifact. Read-noise follow-ups
   left unrun: an anneal from a fixed ~10× multiple of the measured contrast at each β,
   and a schedule sweep. B0's scope is one lattice (4×4), one I/O placement, one β and
@@ -141,8 +150,10 @@ project accepted the result and changed course on it.
   Phase-2a inference-grade build) is to be frozen only after a *measured* transfer
   verdict. The custom-cell (MPW) route to an in-fabric learner is not started. The
   same vendor's FlexAnalog boards are excluded — they are the switched-capacitor part.
-- **`09`** — scaffolded only: the hardware-in-the-loop runner (digital twin → deploy →
-  SPSA fine-tune) is unwritten; Tier 2 (analog-native task) and Tier 3 (tiny ML
+- **`09`** — *(updated 2026-12-30)* the Tier-1 runner (digital twin → deploy → SPSA
+  fine-tune) is written and passes against a simulated chip. **No hardware run has
+  been made**, and the XOR and parity-3 circuits wait on a redesign the owner has to
+  approve (found by desk review, not measured). Tier 2 (analog-native task) and Tier 3 (tiny ML
   benchmark) are gated and their classifiers unfrozen; the fidelity tolerance is
   pre-registered but uncalibrated (`TOL_CONFIRMED = False`).
 - **seed** — Stage-2b convergence capstone deferred (below).
@@ -158,7 +169,7 @@ project accepted the result and changed course on it.
 |---|---|---|
 | `01`-resistor/flow two-read rule | **closed since last register** — CONFIRMED-fragile (`07` Phase 0) | moved to §3 |
 | `01`-elastic two-read rule | mechanism **tested** (H5-MECHANISM-CONFIRMED; wall ∝ β) — *side of realistic* **untestable** | no realistic σ exists for a printed/compliant lattice; needs a device number |
-| `03` | **untested** | its noise work was sampling noise and temperature schedule, not read noise in the two-phase training relaxations |
+| `03` | **run, pending review** *(2026-12-30)* | reported `H5-TOLERANT` to zero-mean read noise and `BIAS-BINDS-FIRST` for a static offset between the two reads — on an unmerged branch, agent-registered, owner review outstanding. Stays OPEN here until `03` merges |
 | `04`-Arm 3 (two-read) vs Arm 2 (single-read) | **untested** | existing noise is write-side only; predictions stay OPEN |
 | `05`-C clean re-test (epochs ∝ β) | **AMBIGUOUS-leaning-EXCEPTION, confounded** | fixed-budget under-trained the low-β slices |
 | `05`-D molecular noise on the *energy* net | **untested-by-confound** | the driven net can't separate XOR even offline |
@@ -179,7 +190,13 @@ Open questions the sweep surfaced:
   `08` passes at β = 3–20 with averaging. Different devices and scoring; unreconciled.
 - **Annealed read noise as a resource** — one pre-registered data point (`01`: helps
   at β = 0.05, hurts at β = 0.2; three seeds, one task). Generality open.
-- **Basin selection as computation** (`01` Experiment C) — one scratch probe.
+- **Basin selection as computation** — still one scratch probe. `01`'s Experiment C
+  Arm 1 passed without it (one state per input), so this branch is untested, not
+  foreclosed.
+- **New from Experiment C (2026-12-30):** does a *lattice* of snap units learn, and can
+  a lattice find such an element when it is not supplied? Learning from a bistable
+  start is unreliable and its mechanism is not established (3 PASS, 1 NONE,
+  1 INVALID). No noise has been put on the device. All `01`'s.
 
 Cross-substrate hypotheses still open ([[hypotheses]]):
 - **H1** — does the β→0 gradient-alignment limit transfer `01`→`03`? `01` has supplied
@@ -194,10 +211,15 @@ Cross-substrate hypotheses still open ([[hypotheses]]):
   provisional: `σ_dev` (`06`), `σ_realistic_flow` (`07`), `σ_fg` and every write-side
   parameter (`08`, `params_confirmed = False`). No device has been characterized.
 - `09` is the only arm that needs no purchase and no new theory to produce a
-  measurement, and it has not been run.
+  measurement, and it has not been run. *(2026-12-30: its runner is written; the first
+  measurement now waits on a circuit-redesign decision, not on code.)*
 - **seed Stage-2b convergence capstone deferred** — direction aligns (sign-match
   0.90–1.00) but magnitude doesn't (ρ ≈ 0.3 < 0.8 bar); positivity projection,
   corrected tiny `lr`, and the polarity-blindness fix are built-but-unrun.
+- **seed Stage-2b numbers are not reproducible from committed code** *(the seed's own
+  caveat, 2026-12-26)* — the alignment, representability and convergence figures came
+  from uncommitted scripts. Re-measuring them with a committed runner comes before
+  the capstone.
 
 **Interpretation.** The single largest thing the portfolio is *not* doing is still
 **measuring any hardware at all** — every physical claim is simulation. Last
@@ -214,6 +236,11 @@ matched to a few parts in 10⁴, or an update that does not subtract two large
 numbers. Everything else in this register is a decision, not a to-do.
 
 ---
+
+*Updated 2026-12-30 — a targeted update, not a full re-audit: the `01`-B row, the
+`01` / `09` / seed entries and the `03` H5 arm, after merging `01`'s Experiment C
+handoff and reading `03` (@ `a7d7600`, unmerged), `09` (@ `1ed88ad`) and the seed
+(@ `de80945`). Everything else stands as compiled below.*
 
 *Compiled 2026-12-24 during the sweep that harvested `01` (@ `eb642de`), `06`
 (@ `40b69cb`), `08` (@ `d8a6110`) and `09` (@ `882e62a`); supersedes the 2026-06-25

@@ -122,3 +122,57 @@ def test_settle_floor_exit_returns_a_minimum_and_never_a_saddle():
     x_s, info_s = settle(net, k, l, clamp, x_init=net.x0.copy(), tol=0.0, floor_tol=1e-6)   # AT the saddle
     assert info_s["escaped_saddle"] >= 1 and info_s["min_eig"] > 0
     assert abs(abs(x_s[1, 1]) - well) < 1e-5
+
+
+# --- default path of settle() vs the pre-floor_tol function (review of promote/01-experiment-c, 2026-12-30) ---
+
+def _frozen(name):
+    """Load a frozen copy of an old commons module from tests/data (see its README)."""
+    import importlib.util
+    import pathlib
+    path = pathlib.Path(__file__).parent / "data" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_settle_default_path_is_bit_identical_to_the_pre_floor_tol_function():
+    # "The default path is unchanged" is a claim about the old code: run both in one process.
+    from spring_network import triangulated_lattice
+    from mechanical_solver import settle
+    old_settle = _frozen("mechanical_solver_at_143ee73").settle
+
+    def run(fn, *a, **kw):
+        try:
+            x, info = fn(*a, **kw)
+            return ("ok", x.tobytes(), sorted((k, repr(v)) for k, v in info.items()))
+        except RuntimeError as e:
+            return ("raise", str(e)[:28])
+
+    cases = []
+    net, k, l, clamp = _snap_cell()
+    for y in (-0.5, -0.02, 0.0, 1e-9, 0.02, 0.3, 0.5):       # through, at and beside the saddle
+        s = net.x0.copy()
+        s[1, 1] = y
+        cases.append((net, k, l, clamp, s))
+    for trial in range(12):                                   # pre-stressed lattices, stiffness contrast 1e4
+        X, E = triangulated_lattice(3, 3)
+        lat = SpringNetwork(X, E, pinned_dofs=[dof(1, 0), dof(1, 1), dof(0, 0)],
+                            input_dofs=[dof(0, 1), dof(2, 1)], output_dof=dof(8, 1))
+        g = np.random.default_rng(100 + trial)
+        kk = 10 ** g.uniform(-2, 2, len(E))
+        ll = default_rest_lengths(lat) * g.uniform(0.6, 1.5, len(E))
+        cl = {d: X.reshape(-1)[d] for d in lat.pinned_dofs}
+        for d in lat.input_dofs:
+            cl[d] = X.reshape(-1)[d] + g.uniform(-0.5, 0.5)
+        cases.append((lat, kk, ll, cl, X + g.normal(0, 0.15, X.shape)))
+
+    n_returned = 0
+    for (nt, kk, ll, cl, s) in cases:
+        for kw in ({}, {"max_iter": 12}, {"tol": 1e-12}):
+            a = run(old_settle, nt, kk, ll, cl, x_init=s, **kw)
+            b = run(settle, nt, kk, ll, cl, x_init=s, **kw)
+            assert a == b
+            n_returned += (a[0] == "ok")
+    assert n_returned >= 20          # the comparison is not vacuous: most cases return a point

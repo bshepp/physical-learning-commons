@@ -71,7 +71,13 @@ def verdict(local_error, baseline_error, sign_match, rho,
     # Canonical signature (..., sign_match, rho) — confirmed 2026-06-21 (the stub's `alignment`
     # form was superseded; 01's explicit pair is the accepted commons API).
     """PASS: local rule reaches the offline baseline AND its update aligns with the true
-    gradient. FORECLOSE: local rule cannot reach the baseline. AMBIGUOUS: otherwise."""
+    gradient. FORECLOSE: local rule cannot reach the baseline. AMBIGUOUS: otherwise.
+
+    Caution (2026-12-30, from 01's Experiment C): the verdict is only as good as `baseline_error`.
+    "Matched-budget descent at lr = eta" is a matched step only when the local update and the
+    gradient are the same size; the ratio at init has measured 1.7-2.0 (01's resistor net), 0.66
+    (its elastic lattice) and 0.06 (its snap device at small deformation). Hand this a ratio-matched or converged baseline, and report the ratio
+    (synthesis/lessons-ledger.md#a-matched-control-must-match-the-step)."""
     learns = local_error <= baseline_error * (1.0 + tol)
     aligned = (sign_match >= sm_thresh) and (rho >= rho_thresh)
     if learns and aligned:

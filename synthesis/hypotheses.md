@@ -39,6 +39,12 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
   basin selection as the computation instead of avoiding it. Its first measurement is a scratch probe on a
   4-node snap device, not yet a module: the two-phase rule crosses a snap on its own and learns a bistable
   switch, with alignment ≈ 1 in both wells and degrading to ≈ 0.5 only near the fold.
+  *(Update 2026-12-26, merged 2026-12-30: Experiment C's Arm 1, as run, did not take that branch. It learned
+  parity-3 on a snap device that keeps one state per input and scored it with an order-independence bar. H3 is
+  not weakened by it: every PASS there is on a single-valued device, and from a bistable start the rule was
+  unreliable (3 PASS, 1 NONE, 1 INVALID). One passing device is bistable at rest and still has one state at
+  each of the eight task inputs. So what the rule needs is a unique equilibrium at the inputs it is trained and
+  read on; `01` notes that intermediate inputs would need a stricter bar. See [[verdict-registry]].)*
 - **H4 (compliant flow/mechanical nets escape the wall and are printable):** a *rigid*
   Hagen–Poiseuille flow network is linear → it shares the monotonicity wall. A **compliant**
   channel (deformable wall; cf. the Starling resistor) is **pressure-dependent → nonlinear**, a
@@ -65,6 +71,12 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
     conclusion `07` reached on flow. (3) The nonlinearity that could escape the wall arrives with
     multistability, and there the readout is hysteretic (H3): a protocol-free rule must keep the lattice
     monostable (then parity is unrepresentable) or make basin selection the computation.
+    *(Narrowed 2026-12-26, from `01` Experiment C; merged 2026-12-30: the parenthesis holds for B's 4×4
+    triangulated lattice and not for spring media. A monostable spring device with one pre-compressed truss
+    represents parity-3, and the local rule learns it, at d = 0.134. The compliant route therefore has a third
+    option: build the non-monotone element in and keep one state per input. Its price is precision. At that
+    scale a 0.3% error in the learned values loses the result in about half of the trials, and the output is
+    under 6% of the input amplitude at either scale.)*
 - **H5 (a co-located contrastive update is read-noise-fragile; a single-read update is not) — from `02`,
   2026-06-21:** when a co-located rule computes its update as a *difference of two independent physical
   reads* (free − nudged), read noise in the relaxations is amplified — subtracting two large, nearly-equal
@@ -147,3 +159,11 @@ once. Each should eventually graduate to a project's spec or to the verdict regi
     circuit specification (a few parts in 10⁴). Open: whether such an integrator exists per synapse, and
     whether the result carries to `08`'s differential-pair write model. `04`'s H5 predictions remain
     **OPEN** (no training-relaxation read-noise sweep has been run there).
+  - **`03` (2026-12-25) — run, pending review; not counted yet.** On an unmerged branch (`03` @ `a7d7600`),
+    registered and run by `03`'s agent with the owner's review outstanding: zero-mean read noise in both
+    training phases is tolerated to σ = 1.0 in correlation units (`H5-TOLERANT`), and a static offset between
+    the two read paths binds about ten times sooner (`BIAS-BINDS-FIRST`, held through 0.03). If it stands, it
+    is a second substrate where H5's first clause fails as stated (after `05`), for a stated reason: the
+    data phase clamps the output fully, so the rule does not subtract two nearly equal reads. And it is a
+    second substrate (after `08`) where the binding term is a mismatch between the two phases. That would fit
+    the third restatement above without changing it. See the 2026-12-30 note in [[verdict-registry]].

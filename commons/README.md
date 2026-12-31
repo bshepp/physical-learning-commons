@@ -17,7 +17,7 @@ are skipped. The stubs define the interface contract that promotions fill in.
 | `solver.py` | The `relax(network, clamp)` equilibrium seam | stub · port `self-assembly/stage2_solver.py` (`solve_batched`, `assemble_laplacian`) | **`01` @cc8d8be — Tier 1 (canonical)** |
 | `coupled_learning.py` | Two-phase contrastive local update (keystone ρ=1.0 as β→0) | stub · port `self-assembly/eqprop_core.py` | **`01` @cc8d8be — Tier 1 (canonical)** |
 | `tasks.py` | Allostery + regression + parity tasks, verdict/verdict_b | stub · port `self-assembly/stage1_network.py` (`parity3_data`, `separation`, `verdict`, `margin`) | **`01` @cc8d8be — Tier 1 (canonical)** · two-sided `separation` confirmed identical to `self-assembly`'s (2026-06-21) |
-| `baselines.py` | Adjoint gradient + offline_train + alignment + elastic IFT adjoint + **two-ceiling menu** (`representability_ceiling` / `learnability_ceiling`) | port `self-assembly/stage2_grad.py` (IFT) + `02`'s `ceilings.py` | **`01` @cc8d8be + `02` @95868e7 — Tier 1 (canonical)** · **graduated 2026-06-22** — 02's two-ceiling menu merged (sgd→learnability, jacobian+de→representability), the RECONCILE is resolved |
+| `baselines.py` | Adjoint gradient + offline_train + alignment + elastic IFT adjoint + **two-ceiling menu** (`representability_ceiling` / `learnability_ceiling`) | port `self-assembly/stage2_grad.py` (IFT) + `02`'s `ceilings.py` | **`01` @cc8d8be + `02` @95868e7 — Tier 1 (canonical)** · **graduated 2026-06-22** — 02's two-ceiling menu merged (sgd→learnability, jacobian+de→representability), the RECONCILE is resolved · **2026-12-30:** opt-in `representability_ceiling(scale_free=, confirm_tol=)` — generalizes the arguments of `01`'s `mech_ceiling` (@0d4bc77); the raw-loss default under-converges on small-scale tasks; default path bit-identical, tested against `tests/data/baselines_at_143ee73.py` |
 | `audit.py` | "Who computes the update?" two-axis provenance hook | stub · new (00) | **`04` @75d2748 — Tier 1 (canonical, two-axis)** · `01`'s one-axis `Auditor` kept as a thin adapter (one open `RECONCILE`: migrate callers vs keep shim) |
 | `harness.py` | Generic driver: train, compare, emit verdict | stub · new (00) | — *(deferred **pending sibling input**: it generalizes every project's `experiment_*.py` driver. `03`'s driver family landed (2026-06-22: `experiment.py` + study drivers sharing one `cd_epoch` seam + pre-registered `classify_*` verdicts). `05` landed its **substrate** (`energy.py`) but **deliberately not** its driver (`experiment.py`/`headline_study.py`) this sweep, so the verdict-driver layer is still only `03`-deep. Its `baselines`/`ceilings` code dependency is now **resolved** (the two-ceiling menu landed 2026-06-22), so the wait narrows to the **verdict-driver layer**: `05`'s + `self-assembly`'s drivers + the remaining coupled-learning variants. Still parked — building from `01`+`03` alone would over-fit the integration layer)* |
 | `spring_network.py` | **NEW (elastic):** 2D nonlinear spring energy/force/tangent-stiffness, smoothed tension–compression asymmetry, triangulated lattice | new (elastic extension) | **`01` @cc8d8be — Tier 1 (canonical, NEW)** |
@@ -53,6 +53,13 @@ are skipped. The stubs define the interface contract that promotions fill in.
 > schedules in `train_mech`; the Walsh `parity_analysis`; and vectorized spring kernels (10–14× faster).
 > The 2026-12-24 sweep promoted only the solver-seam **fix**, because the canonical code carried the
 > defect; new features wait for the sibling.
+>
+> **2026-12-30 — `01`'s Experiment C handoff (merged).** Ported: the opt-in `settle(floor_tol=)`. Added in
+> the commons after testing a flaw `01` flagged: `representability_ceiling(scale_free=, confirm_tol=)`.
+> Offered and **not** ported (still in `01`, available with attribution): `mech_ceiling(free_states=,
+> scale_free=, confirm_tol=)`, `ceiling_saturated`, `device_protocol.py`, `device_learning.py`,
+> `snap_device.py`, and the resumable pool driver. `tests/data/` holds frozen copies of old functions so a
+> test can ask for bit equality between an old default path and a new one.
 
 When code is promoted, replace the stub with the generalized implementation, fill the
 "Ported by" column, and un-skip its test.
